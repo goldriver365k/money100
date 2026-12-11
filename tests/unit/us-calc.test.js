@@ -175,3 +175,30 @@ describe('US 시니어 계산', () => {
     assert.equal(rmd({ age: 80, balance: -5 }), null);
   });
 });
+
+import { overtime, federalTax, selfEmployment } from '../../site/us/us-calc.js';
+describe('US 급여·세금 추가', () => {
+  test('초과근무: $20 × 46시간 = 800 + 6×30 = 980', () => {
+    const r = overtime({ hourly: 20, hours: 46 });
+    assert.equal(r.regularPay, 800); assert.equal(r.overtimePay, 180); assert.equal(r.total, 980); assert.equal(r.overtimeRate, 30);
+    assert.equal(overtime({ hourly: 20, hours: 40 }).overtimePay, 0);
+    assert.equal(overtime({ hourly: 20, hours: 200 }), null);
+  });
+  test('연방 소득세: 단독 $60,000 → 과세표준 43,900, 세금 5,020, 한계세율 12%', () => {
+    const r = federalTax({ income: 60000, status: 'single' });
+    assert.equal(r.taxable, 43900); assert.equal(r.tax, 5020); assert.equal(r.marginalRate, 12); assert.equal(r.effectiveRate, 8.37);
+    assert.equal(federalTax({ income: 10000, status: 'single' }).tax, 0);
+    assert.equal(federalTax({ income: 10000, status: 'x' }), null);
+  });
+  test('자영업세: 순이익 100,000 → 소득 92,350, 사회보장 11,451.40, 메디케어 2,678.15, 합계 14,129.55', () => {
+    const r = selfEmployment({ netProfit: 100000 });
+    assert.equal(r.earnings, 92350); assert.equal(r.socialSecurity, 11451.4); assert.equal(r.medicare, 2678.15); assert.equal(r.total, 14129.55);
+  });
+  test('자영업세: 급여가 상한을 채우면 사회보장 0, 400달러 미만 면제', () => {
+    const r = selfEmployment({ netProfit: 50000, wages: 200000 });
+    assert.equal(r.socialSecurity, 0); assert.equal(r.medicare, cents2(50000 * 0.9235 * 0.029));
+    assert.equal(selfEmployment({ netProfit: 400 }).belowMinimum, true);
+    assert.equal(selfEmployment({ netProfit: -1 }), null);
+  });
+});
+const cents2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;

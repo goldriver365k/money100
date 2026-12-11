@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Sales Tax and Discount Calculator | HelloLife365</title>
+  <meta name="description" content="Calculate the final price with sales tax and a discount. Enter the price, your local tax rate and any percent off.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sales Tax and Discount Calculator | HelloLife365">
+  <meta property="og:description" content="Calculate the final price with sales tax and a discount. Enter the price, your local tax rate and any percent off.">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/us/us-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/us">HelloLife365 · Life Calculator</a>
+    <a class="switch" id="to-korea" href="/?country=kr" lang="ko">한국 버전 · Korea version</a>
+  </header>
+  <nav class="cat-nav" aria-label="Calculator categories">
+    <a href="/us">All calculators</a>
+    <a href="/us#seniors">Seniors</a>
+    <a href="/us#work">Work & Pay</a>
+    <a href="/us#taxes" aria-current="page">Taxes</a>
+    <a href="/us#home">Home & Loans</a>
+    <a href="/us#everyday">Everyday</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/us">All calculators</a> › <a href="/us#taxes">Taxes</a></p>
+    <p class="badges"><span class="badge cat-taxes">Taxes</span><span class="badge plain">2026 U.S. rules</span></p>
+    <h1>Sales Tax &amp; Discount</h1>
+    <p class="lead">Find the final price after a discount and sales tax.</p>
+
+    <section class="card" id="calc" aria-label="Sales Tax &amp; Discount Calculator">
+      <p class="hint">Sales tax differs by state and city. Enter the rate shown on your receipt or your local rate.</p>
+      <form class="calc" data-calc="sales" novalidate>
+        <label>Price before tax ($)<input name="price" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Discount (%) <span class="opt">optional</span><input name="discountPct" inputmode="decimal" autocomplete="off" placeholder="20"></label>
+        <label>Sales tax rate (%)<input name="taxPct" inputmode="decimal" autocomplete="off" placeholder="8.25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">How to use it</h2>
+      <ol>
+        <li>Enter the price before tax.</li>
+        <li>Enter any discount percent (optional).</li>
+        <li>Enter your local sales tax rate from your receipt.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Example</h2>
+      <p>$100 with 20% off and 8.25% tax: discount $20.00, tax $6.60, you pay $86.60.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Common questions</h2>
+      <details class="faq"><summary>Is the tax added before or after the discount?</summary><p>Stores usually take the discount first, then add tax. This calculator does the same.</p></details>
+      <details class="faq"><summary>What is my tax rate?</summary><p>It differs by state and city. Look at a recent receipt.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Related calculators</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-everyday" href="/us/tip-calculator"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg></span><span class="us-card-body"><span class="us-card-cat">Everyday</span><span class="us-card-title">Tip &amp; Split the Bill Calculator</span><span class="us-card-desc">Work out the tip and split the bill between people.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-taxes" href="/us/federal-income-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg></span><span class="us-card-body"><span class="us-card-cat">Taxes</span><span class="us-card-title">Federal Income Tax Calculator</span><span class="us-card-desc">Estimate your 2026 federal income tax from your yearly income.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-taxes" href="/us/self-employment-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Taxes</span><span class="us-card-title">Self-Employment Tax Calculator</span><span class="us-card-desc">Estimate Social Security and Medicare tax if you work for yourself.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">These are estimates for general information only. Real bills, taxes, rates and fees can differ. This page is not tax, legal, or financial advice.</p>
+  </main>
+</body>
+</html>
