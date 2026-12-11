@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>Giá nhà (đồng)<input name="price" inputmode="numeric" autocomplete="off" placeholder="3000000000"></label>
+        <label>Số tiền trả trước (đồng)<input name="down" inputmode="numeric" autocomplete="off" placeholder="900000000"></label>
+        <label>Lãi suất mỗi năm (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="8,5"></label>
+        <label>Thời gian vay (năm)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Cơ sở tính toán</summary>
+          <ul>
+            <li>Trả góp đều hằng tháng (niên kim), lãi suất cố định trong suốt thời gian vay.</li>
+            <li>Chưa tính phí, bảo hiểm, thuế. Lãi suất thả nổi sau thời gian ưu đãi sẽ làm khoản trả thay đổi. Điều kiện thực tế do ngân hàng quyết định.</li>
+          </ul>
+        </details>
+      </form>

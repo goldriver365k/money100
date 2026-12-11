@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>Lương tháng (đồng)<input name="monthly" inputmode="numeric" autocomplete="off" placeholder="10400000"></label>
+        <label>Giờ làm thêm ngày thường<input name="weekdayHours" inputmode="decimal" autocomplete="off" placeholder="10"></label>
+        <label>Giờ làm thêm ngày nghỉ hằng tuần<input name="restHours" inputmode="decimal" autocomplete="off" placeholder="8"></label>
+        <label>Giờ làm thêm ngày lễ, Tết<input name="holidayHours" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Cơ sở tính toán</summary>
+          <ul>
+            <li>Bộ luật Lao động, Điều 98: làm thêm ngày thường ít nhất 150%; ngày nghỉ hằng tuần ít nhất 200%; ngày lễ, Tết ít nhất 300% (chưa kể tiền lương của ngày lễ, Tết).</li>
+            <li>Lương giờ = lương tháng ÷ 208 giờ. Chưa tính phần làm đêm.</li>
+          </ul>
+        </details>
+      </form>
