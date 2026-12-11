@@ -1,0 +1,18 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>ทิศทางการคำนวณ</legend>
+          <div class="pills" role="group" aria-label="ทิศทางการคำนวณ">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">ไม่รวม VAT → รวม VAT</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">รวม VAT → ไม่รวม VAT</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>จำนวนเงิน (บาท)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>หลักการคำนวณ</summary>
+          <ul>
+            <li>ภาษีมูลค่าเพิ่ม 7% (อัตรา 6.3% รวมภาษีท้องถิ่น) ครม. ขยายเวลาคงอัตรานี้ไปถึง 30 ก.ย. 2570 (<a href="https://www.rd.go.th/" rel="noopener">กรมสรรพากร</a>)</li>
+            <li>มีสินค้าและบริการบางประเภทที่ได้รับยกเว้น VAT ตรวจสอบกับกรมสรรพากร</li>
+          </ul>
+        </details>
+      </form>

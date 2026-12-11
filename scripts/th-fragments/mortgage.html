@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>ราคาบ้าน (บาท)<input name="price" inputmode="numeric" autocomplete="off" placeholder="3000000"></label>
+        <label>เงินดาวน์ (บาท)<input name="down" inputmode="numeric" autocomplete="off" placeholder="300000"></label>
+        <label>ดอกเบี้ยต่อปี (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="5.5"></label>
+        <label>ระยะเวลากู้ (ปี)<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>หลักการคำนวณ</summary>
+          <ul>
+            <li>ผ่อนเท่ากันทุกเดือน โดยสมมติว่าดอกเบี้ยคงที่ตลอดสัญญา</li>
+            <li>ไม่รวมค่าธรรมเนียม ประกัน และค่าใช้จ่ายอื่น ดอกเบี้ยลอยตัวหลังช่วงโปรโมชันจะทำให้ค่างวดเปลี่ยน เงื่อนไขจริงขึ้นกับธนาคาร</li>
+          </ul>
+        </details>
+      </form>
