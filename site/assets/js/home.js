@@ -15,7 +15,7 @@ const searchStatus = document.getElementById('search-status');
 const activeQuery = document.getElementById('active-query');
 const queryText = document.getElementById('query-text');
 const heroSearch = search.closest('.hero-search');
-const LABEL = { all: '전체', labor: '노동·급여', tax: '세금·보험', realty: '주거·부동산' };
+const LABEL = { all: '전체', labor: '노동·급여', tax: '세금·보험', realty: '주거·부동산', senior: '시니어' };
 const MAX_SUGGEST = 6;
 const MOBILE_SHOW = 4; // 모바일 '전체' 보기에서 분야별로 먼저 보여 줄 개수
 const mobile = window.matchMedia('(max-width: 599px)');
@@ -40,7 +40,7 @@ function renderSuggest(ts, found) {
     const li = document.createElement('li');
     li.className = 'suggest-none';
     li.append(`‘${search.value.trim()}’에 맞는 계산기가 없습니다. 분야에서 골라 보세요: `);
-    for (const key of ['labor', 'tax', 'realty']) {
+    for (const key of ['labor', 'tax', 'realty', 'senior']) {
       const a = document.createElement('a');
       a.href = `#${key}`;
       a.className = `suggest-cat-link cat-${key}`;
@@ -87,7 +87,7 @@ function closeSuggest() { suggest.hidden = true; }
 function applyCollapse(active) {
   grid.querySelectorAll('.more-item').forEach((n) => n.remove());
   if (!active) return;
-  for (const key of ['labor', 'tax', 'realty']) {
+  for (const key of ['labor', 'tax', 'realty', 'senior']) {
     if (expanded.has(key)) continue;
     const list = items.filter((it) => it.dataset.category === key && !it.hidden);
     if (list.length <= MOBILE_SHOW) continue;

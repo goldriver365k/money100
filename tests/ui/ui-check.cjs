@@ -23,7 +23,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const WIDTHS = [360, 390, 768, 1440];
 const MOBILE = [360, 390];
 const PAGES = [
-  { key: 'home', path: '/', title: '급여·세금·부동산 계산기 30종 | 생활계산서', h1: '생활에 필요한 계산을 한곳에서' },
+  { key: 'home', path: '/', title: '급여·세금·부동산·시니어 계산기 33종 | 생활계산서', h1: '생활에 필요한 계산을 한곳에서' },
   { key: 'salary', path: '/salary-proration', title: '월급 일할계산기 — 중도 입사·퇴사 급여 계산 | 생활계산서', h1: '월급 일할계산기' },
   { key: 'whp', path: '/weekly-holiday-pay', title: '주휴수당 계산기 — 주 15시간·변동 근무 판독 | 생활계산서', h1: '주휴수당 계산기' },
 ];
@@ -156,29 +156,27 @@ const foldOpen = (p) => p.evaluate(() => document.querySelector('details.basis-f
       const allCards = await p.locator('.calc-item').count();
       const soonLinks = await p.locator('.calc-item[data-status="soon"] a').count();
       const soonLabels = await p.locator('.calc-item[data-status="soon"] .status-soon').count();
-      check('home', w, `계산기 30종: 이용 가능 ${LIVE.length}개만 링크, 준비 중 ${30 - LIVE.length}개는 링크 없음·‘준비 중’ 표시`, allCards === 30 && cardCount === LIVE.length && soonLinks === 0 && soonLabels === 30 - LIVE.length,
+      check('home', w, `계산기 ${CATALOG.length}종: 이용 가능 ${LIVE.length}개만 링크, 준비 중 ${CATALOG.length - LIVE.length}개는 링크 없음·‘준비 중’ 표시`, allCards === CATALOG.length && cardCount === LIVE.length && soonLinks === 0 && soonLabels === CATALOG.length - LIVE.length,
         `카드 ${allCards} · 링크 ${cardCount} · 준비 중 링크 ${soonLinks} · 준비 중 표시 ${soonLabels}`);
       const cols = await p.evaluate(() => getComputedStyle(document.getElementById('calc-grid')).gridTemplateColumns.split(' ').length);
       const expectCols = w >= 720 ? 2 : 1; // 확정 시안: PC 2열·모바일 1열
       const first = await p.evaluate(() => document.querySelector('.calc-item .card-title').textContent);
       check('home', w, `카드 ${expectCols}열·노동·급여 1번(연봉 실수령액) 맨 앞`, cols === expectCols && first === '연봉 실수령액 계산기', `${cols}열 · 첫 카드 ${first}`);
       // 카드 디자인(Impeccable 검토 반영): 흰 바탕 + 분야 색 아이콘·분야 이름·버튼, 번호·'이용 가능' 표시 없음, 미구현 '이용 가능' 금지
-      const design = await p.evaluate((liveWant) => {
+      const design = await p.evaluate(([liveWant, catOrder, names]) => {
         const items = [...document.querySelectorAll('.calc-item')];
-        const catWant = { labor: ['노동·급여', 'rgb(21, 84, 214)', 'rgb(227, 238, 255)'], tax: ['세금·보험', 'rgb(103, 40, 205)', 'rgb(240, 232, 255)'], realty: ['주거·부동산', 'rgb(0, 122, 75)', 'rgb(225, 249, 239)'] };
-        const catOrder = [...Array(10).fill('labor'), ...Array(10).fill('tax'), ...Array(10).fill('realty')];
+        const catWant = { labor: ['노동·급여', 'rgb(21, 84, 214)', 'rgb(227, 238, 255)'], tax: ['세금·보험', 'rgb(103, 40, 205)', 'rgb(240, 232, 255)'], realty: ['주거·부동산', 'rgb(0, 122, 75)', 'rgb(225, 249, 239)'], senior: ['시니어', 'rgb(161, 74, 0)', 'rgb(255, 240, 220)'] };
         const whiteCard = items.every((it) => getComputedStyle(it.querySelector('.calc-card')).backgroundColor === 'rgb(255, 255, 255)');
         const catOk = items.every((it, i) => { const k = catOrder[i]; const b = it.querySelector('.card-cat'); const ico = getComputedStyle(it.querySelector('.card-ico'));
           return it.dataset.category === k && b.textContent === catWant[k][0] && getComputedStyle(b).color === catWant[k][1] && ico.color === catWant[k][1] && ico.backgroundColor === catWant[k][2]; });
         const btnOk = items.every((it) => it.dataset.status !== 'live' || (it.querySelector('a.calc-card') && !it.querySelector('.card-btn') && it.querySelector('.card-go'))); // 카드 전체가 링크, 버튼 대신 꺾쇠
         const soonLive = items.filter((it) => it.dataset.status === 'soon' && it.textContent.includes('이용 가능')).length;
         const noise = document.querySelectorAll('.card-no, .status-live').length;
-        const names = ['연봉 실수령액', '월급 실수령액', '퇴직금', '주휴수당', '시급', '실업급여', '연차수당', '야간·연장·휴일수당', '월급 일할', '육아휴직급여', '4대보험', '종합소득세', '부가세', '연말정산 환급금', '3.3% 프리랜서 세금', '소득세', '건강보험료', '국민연금', '증여세', '상속세', '대출이자', '취득세', '양도소득세', '중개수수료', '전월세 전환', 'DSR 대출한도', '재산세', '평수', '청약가점', '전세보증금 안전'].map((n) => (n === '월급 일할' ? '월급 일할계산기' : `${n} 계산기`));
         const liveOk = items.filter((it) => it.dataset.status === 'live').map((it) => it.querySelector('.card-title').textContent).join() === liveWant.join();
         const namesOk = items.every((it, i) => it.querySelector('.card-title').textContent === names[i]);
-        const chipOk = ['labor', 'tax', 'realty'].every((k) => getComputedStyle(document.querySelector(`.chip[data-filter="${k}"]`)).color === catWant[k][1]);
+        const chipOk = ['labor', 'tax', 'realty', 'senior'].every((k) => getComputedStyle(document.querySelector(`.chip[data-filter="${k}"]`)).color === catWant[k][1]);
         return { whiteCard, catOk, btnOk, liveOk, namesOk, chipOk, soonLive, noise, preview: !!document.querySelector('.hero-preview, .preview-card'), dupes: !!document.querySelector('.eyebrow, .hero-stat, .section-desc') };
-      }, LIVE);
+      }, [LIVE, CATALOG.map((c) => c.cat), CATALOG.map((c) => c.name)]);
       check('home', w, '카드: 흰 바탕·분야 색 아이콘·분야 이름·카드 전체 링크(꺾쇠), 번호·이용 가능 표시 없음, 미구현 이용 가능 0',
         design.whiteCard && design.catOk && design.btnOk && design.liveOk && design.namesOk && design.chipOk && design.soonLive === 0 && design.noise === 0 && !design.preview && !design.dupes,
         JSON.stringify(design));
@@ -207,7 +205,7 @@ const foldOpen = (p) => p.evaluate(() => document.querySelector('details.basis-f
       await p.click('.chip[data-filter="all"]');
       const s4 = await p.locator('.calc-item:not([hidden])').count();
       const more = await p.locator('.more-btn').count(); // 모바일(600px 미만) '전체': 분야별 4개 + 더 보기
-      const wantAll = w < 600 ? 12 : 30;
+      const wantAll = w < 600 ? 15 : CATALOG.length;
       check('home', w, '검색(주휴→1개, 없는 말→안내)·분야별 보기(부동산→10개)·전체 복귀',
         s1.length === 1 && s1[0].includes('주휴수당') && s2.n === 0 && s2.empty && s3.length === 10 && s4 === wantAll && more === (w < 600 ? 3 : 0),
         `주휴 ${s1.length}개 · 없는 말 ${s2.n}개(안내 ${s2.empty}) · 부동산 ${s3.length}개 · 전체 ${s4}개 · 더 보기 ${more}개`);
