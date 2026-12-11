@@ -35,6 +35,8 @@ export const PAGES = [
   { path: '/pyeong', file: 'pyeong/index.html', priority: '0.8', public: true },
   { path: '/subscription-points', file: 'subscription-points/index.html', priority: '0.8', public: true },
   { path: '/jeonse-safety', file: 'jeonse-safety/index.html', priority: '0.8', public: true },
+  // 미국판 생활 계산기: 공개 검수 전이라 사이트맵 제외·noindex (검수 후 public: true)
+  { path: '/us', file: 'us/index.html', priority: '0.7', public: false },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

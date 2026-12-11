@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/geo-redirect.js"></script>
   <script src="/assets/js/analytics.js" async></script>
   <!-- 검색엔진 소유확인 (네이버·구글): 값은 site.config.json 의 siteVerification, 운영 빌드에서 채움 -->
   <!-- verify:start --><!-- verify:end -->
@@ -39,6 +40,7 @@
   <header class="site-header">
     <div class="container container-wide header-inner">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>생활계산서</a>
+      <a class="lang-link" href="/?country=us" lang="en">English (U.S.)</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">메뉴</span></button>
       <nav class="main-nav" id="site-nav" aria-label="주요 메뉴">
         <ul class="nav-list">

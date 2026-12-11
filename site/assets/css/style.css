@@ -1320,3 +1320,7 @@ a.calc-card:hover .card-go, a.calc-card:focus-visible .card-go { background: var
 
 /* 로고: 그라데이션 육각형 (사용자 제공 이미지) */
 .brand-mark { background: url("/assets/icons/logo-mark.png") center / contain no-repeat; border-radius: 0; box-shadow: none; width: 36px; height: 36px; }
+
+/* 나라 바꾸기 링크(헤더): 미국판으로 가는 작은 링크 */
+.lang-link{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;margin-left:auto;margin-right:8px;font-size:.875rem;font-weight:600;color:inherit;border:1px solid currentColor;border-radius:8px;text-decoration:none;opacity:.85}
+.lang-link:hover{opacity:1}

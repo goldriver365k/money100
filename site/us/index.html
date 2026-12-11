@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Everyday Calculators for Life in the U.S. | HelloLife365</title>
+  <meta name="description" content="Free, easy calculators for everyday life in the U.S.: tip and split the bill, sales tax and discounts, mortgage and car loan payments, hourly and yearly pay, unit conversion, and savings.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Everyday Calculators for Life in the U.S.">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/us/us-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to calculators</a>
+  <header class="top">
+    <span class="brand">HelloLife365 · Life Calculator</span>
+    <a class="switch" id="to-korea" href="/?country=kr" lang="ko">한국 버전 · Korea version</a>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Everyday calculators for life in the U.S.</h1>
+    <p class="lead">Pick what you need. Type in your numbers and the answer appears right away.</p>
+
+    <nav class="chips" aria-label="Calculators">
+      <a href="#tip">Tip &amp; split</a>
+      <a href="#sales">Sales tax</a>
+      <a href="#home">Home &amp; car loan</a>
+      <a href="#pay">Hourly ⇄ yearly pay</a>
+      <a href="#units">Units</a>
+      <a href="#save">Savings</a>
+    </nav>
+
+    <!-- 1. 팁 -->
+    <section class="card" id="tip" aria-labelledby="h-tip">
+      <h2 id="h-tip">Tip &amp; split the bill</h2>
+      <form class="calc" data-calc="tip" novalidate>
+        <label>Bill amount ($)<input name="bill" inputmode="decimal" autocomplete="off" placeholder="84.50"></label>
+        <fieldset><legend>Tip</legend>
+          <div class="pills" role="group" aria-label="Tip percent">
+            <button type="button" data-set="tipPct" data-val="15">15%</button>
+            <button type="button" data-set="tipPct" data-val="18">18%</button>
+            <button type="button" data-set="tipPct" data-val="20">20%</button>
+            <button type="button" data-set="tipPct" data-val="25">25%</button>
+          </div>
+          <label>Tip percent (%)<input name="tipPct" inputmode="decimal" value="20" autocomplete="off"></label>
+        </fieldset>
+        <label>Number of people<input name="people" inputmode="numeric" value="1" autocomplete="off"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 2. 판매세 -->
+    <section class="card" id="sales" aria-labelledby="h-sales">
+      <h2 id="h-sales">Sales tax &amp; discount</h2>
+      <p class="hint">Sales tax differs by state and city. Enter the rate shown on your receipt or your local rate.</p>
+      <form class="calc" data-calc="sales" novalidate>
+        <label>Price before tax ($)<input name="price" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Discount (%) <span class="opt">optional</span><input name="discountPct" inputmode="decimal" autocomplete="off" placeholder="20"></label>
+        <label>Sales tax rate (%)<input name="taxPct" inputmode="decimal" autocomplete="off" placeholder="8.25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 3. 주택·자동차 대출 -->
+    <section class="card" id="home" aria-labelledby="h-home">
+      <h2 id="h-home">Home &amp; car loan payment</h2>
+      <div class="tabs" role="tablist" aria-label="Loan type">
+        <button type="button" role="tab" id="tab-mortgage" aria-selected="true" aria-controls="panel-mortgage" data-tab="mortgage">Home (mortgage)</button>
+        <button type="button" role="tab" id="tab-loan" aria-selected="false" aria-controls="panel-loan" data-tab="loan" tabindex="-1">Car or other loan</button>
+      </div>
+      <form class="calc" id="panel-mortgage" role="tabpanel" aria-labelledby="tab-mortgage" data-calc="mortgage" novalidate>
+        <label>Home price ($)<input name="homePrice" inputmode="decimal" autocomplete="off" placeholder="400000"></label>
+        <label>Down payment ($)<input name="downPayment" inputmode="decimal" autocomplete="off" placeholder="80000"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="6.5"></label>
+        <label>Loan length<select name="years"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></label>
+        <label>Property tax (% of price per year) <span class="opt">optional</span><input name="propertyTaxPct" inputmode="decimal" autocomplete="off" placeholder="1.2"></label>
+        <label>Home insurance ($ per year) <span class="opt">optional</span><input name="insuranceYear" inputmode="decimal" autocomplete="off" placeholder="1800"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+      <form class="calc" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" data-calc="loan" hidden novalidate>
+        <label>Loan amount ($)<input name="principal" inputmode="decimal" autocomplete="off" placeholder="25000"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="7"></label>
+        <label>Loan length (years)<input name="years" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 4. 시급/연봉 -->
+    <section class="card" id="pay" aria-labelledby="h-pay">
+      <h2 id="h-pay">Hourly ⇄ yearly pay <span class="opt">before taxes</span></h2>
+      <form class="calc" data-calc="pay" novalidate>
+        <label>I know my<select name="mode"><option value="hourly" selected>Hourly pay ($ per hour)</option><option value="yearly">Yearly pay ($ per year)</option></select></label>
+        <label>Amount ($)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="25"></label>
+        <label>Hours per week<input name="hoursPerWeek" inputmode="decimal" value="40" autocomplete="off"></label>
+        <label>Weeks worked per year<input name="weeksPerYear" inputmode="decimal" value="52" autocomplete="off"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 5. 단위 -->
+    <section class="card" id="units" aria-labelledby="h-units">
+      <h2 id="h-units">Unit converter</h2>
+      <form class="calc" data-calc="units" novalidate>
+        <label>What are you converting?<select name="category"></select></label>
+        <label>Amount<input name="value" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+        <label>From<select name="from"></select></label>
+        <label>To<select name="to"></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 6. 저축 -->
+    <section class="card" id="save" aria-labelledby="h-save">
+      <h2 id="h-save">Savings growth</h2>
+      <p class="hint">Interest is added every month (monthly compounding).</p>
+      <form class="calc" data-calc="save" novalidate>
+        <label>Starting amount ($)<input name="initial" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+        <label>Add each month ($)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="200"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="4"></label>
+        <label>Years<input name="years" inputmode="decimal" autocomplete="off" placeholder="10"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <p class="note">These are estimates for general information only. Real bills, taxes, rates and fees can differ. This page is not tax, legal, or financial advice.</p>
+  </main>
+</body>
+</html>
