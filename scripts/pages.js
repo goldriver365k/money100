@@ -101,6 +101,12 @@ export const PAGES = [
   { path: '/id/kpr', file: 'id/kpr/index.html', priority: '0.6', public: true },
   { path: '/id/ppn', file: 'id/ppn/index.html', priority: '0.6', public: true },
   { path: '/id/tabungan', file: 'id/tabungan/index.html', priority: '0.6', public: true },
+  { path: '/th', file: 'th/index.html', priority: '0.7', public: true },
+  { path: '/th/elderly-allowance', file: 'th/elderly-allowance/index.html', priority: '0.6', public: true },
+  { path: '/th/social-security-pension', file: 'th/social-security-pension/index.html', priority: '0.6', public: true },
+  { path: '/th/overtime', file: 'th/overtime/index.html', priority: '0.6', public: true },
+  { path: '/th/home-loan', file: 'th/home-loan/index.html', priority: '0.6', public: true },
+  { path: '/th/vat', file: 'th/vat/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

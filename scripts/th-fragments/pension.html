@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="pension" novalidate>
+        <label>ค่าจ้างเฉลี่ย 60 เดือนสุดท้าย (บาท)<input name="avgWage" inputmode="decimal" autocomplete="off" placeholder="17500"></label>
+        <label>จำนวนเดือนที่ส่งเงินสมทบ<input name="months" inputmode="numeric" autocomplete="off" placeholder="240"></label>
+        <p class="hint full">ต้องส่งเงินสมทบอย่างน้อย 180 เดือน และอายุครบ 55 ปีบริบูรณ์ จึงมีสิทธิรับบำนาญชราภาพ</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>หลักการคำนวณ</summary>
+          <ul>
+            <li>บำนาญชราภาพ = 20% ของค่าจ้างเฉลี่ย 60 เดือนสุดท้าย และเพิ่ม 1.5% ทุก 12 เดือนที่ส่งเกิน 180 เดือน (<a href="https://www.sso.go.th/" rel="noopener">สำนักงานประกันสังคม</a>)</li>
+            <li>เพดานค่าจ้างที่ใช้คำนวณเงินสมทบตั้งแต่ 1 ม.ค. 2569 คือ 17,500 บาท เครื่องมือนี้ใช้เพดานนี้กับค่าจ้างที่ท่านกรอก</li>
+            <li>ตัวเลขเป็นการประมาณ กรุณาตรวจสอบกับสำนักงานประกันสังคมก่อนตัดสินใจ</li>
+          </ul>
+        </details>
+      </form>

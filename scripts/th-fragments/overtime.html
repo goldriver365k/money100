@@ -1,0 +1,13 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>เงินเดือน (บาท)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="24000"></label>
+        <label>ชั่วโมงทำงานล่วงเวลา<input name="hours" inputmode="decimal" autocomplete="off" placeholder="10"></label>
+        <p class="hint full">คำนวณเฉพาะการทำล่วงเวลาในวันทำงานปกติ วันหยุดมีอัตราอื่น</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>หลักการคำนวณ</summary>
+          <ul>
+            <li>ค่าจ้างต่อชั่วโมง = เงินเดือน ÷ 30 ÷ 8 และค่าล่วงเวลาวันทำงานปกติจ่าย 1.5 เท่า (พ.ร.บ.คุ้มครองแรงงาน)</li>
+            <li>ผลลัพธ์เป็นจำนวนก่อนหักภาษีและประกันสังคม ตรวจสอบกับนายจ้างหรือกรมสวัสดิการและคุ้มครองแรงงาน</li>
+          </ul>
+        </details>
+      </form>
