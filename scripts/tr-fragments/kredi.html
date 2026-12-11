@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="kredi" novalidate>
+        <label>Konut fiyatı (₺)<input name="price" inputmode="decimal" autocomplete="off" placeholder="3.000.000"></label>
+        <label>Peşinat (₺)<input name="down" inputmode="decimal" autocomplete="off" placeholder="600.000"></label>
+        <label>Aylık faiz oranı (%)<input name="rate" inputmode="decimal" autocomplete="off" placeholder="2,5"></label>
+        <label>Vade (ay)<input name="months" inputmode="numeric" autocomplete="off" value="120"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Hesaplama dayanağı</summary>
+          <ul>
+            <li>Eşit taksitli (annüite) kredi, aylık sabit faiz oranı ile hesaplanır.</li>
+            <li>KKDF, BSMV, dosya masrafı ve sigorta dahil değildir; gerçek taksit bankaya göre değişir.</li>
+          </ul>
+        </details>
+      </form>

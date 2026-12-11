@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="kdv" novalidate>
+        <fieldset><legend>Hesap yönü</legend>
+          <div class="pills" role="group" aria-label="Hesap yönü">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">KDV ekle</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">KDV ayır</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Tutar (₺)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1.000"></label>
+        <label>KDV oranı<select name="rate"><option value="1">%1</option><option value="10">%10</option><option value="20" selected>%20</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Hesaplama dayanağı</summary>
+          <ul>
+            <li>Genel oran %20; bazı mal ve hizmetlerde %10 ve %1 uygulanır (<a href="https://www.gib.gov.tr/" rel="noopener">GİB</a>).</li>
+            <li>Ürününüze hangi oranın uygulandığını kontrol edin.</li>
+          </ul>
+        </details>
+      </form>

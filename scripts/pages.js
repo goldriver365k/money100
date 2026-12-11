@@ -131,6 +131,12 @@ export const PAGES = [
   { path: '/ru/ndfl', file: 'ru/ndfl/index.html', priority: '0.6', public: true },
   { path: '/ru/ipoteka', file: 'ru/ipoteka/index.html', priority: '0.6', public: true },
   { path: '/ru/nds', file: 'ru/nds/index.html', priority: '0.6', public: true },
+  { path: '/tr', file: 'tr/index.html', priority: '0.7', public: true },
+  { path: '/tr/kidem-tazminati', file: 'tr/kidem-tazminati/index.html', priority: '0.6', public: true },
+  { path: '/tr/fazla-mesai', file: 'tr/fazla-mesai/index.html', priority: '0.6', public: true },
+  { path: '/tr/gelir-vergisi', file: 'tr/gelir-vergisi/index.html', priority: '0.6', public: true },
+  { path: '/tr/konut-kredisi', file: 'tr/konut-kredisi/index.html', priority: '0.6', public: true },
+  { path: '/tr/kdv', file: 'tr/kdv/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
