@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>基本养老金计算器：基础养老金与个人账户养老金 | HelloLife365</title>
+  <meta name="description" content="基础养老金 =（社平工资 + 指数化月平均缴费工资）÷ 2 × 缴费年限 × 1%。加上个人账户养老金，估算每月能领多少。免费、简单。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="基本养老金计算器：基础养老金与个人账户养老金 | HelloLife365">
+  <meta property="og:description" content="基础养老金 =（社平工资 + 指数化月平均缴费工资）÷ 2 × 缴费年限 × 1%。加上个人账户养老金，估算每月能领多少。免费、简单。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/cn/cn-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="top">
+    <a class="brand" href="/cn">HelloLife365 · 生活计算器</a>
+  </header>
+  <nav class="cat-nav" aria-label="计算器分类">
+    <a href="/cn">全部计算器</a>
+    <a href="/cn#seniors" aria-current="page">老年人</a>
+    <a href="/cn#work">工作与工资</a>
+    <a href="/cn#home">住房与金钱</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/cn">全部计算器</a> › <a href="/cn#seniors">老年人</a></p>
+    <p class="badges"><span class="badge cat-seniors">老年人</span><span class="badge plain">中国规则 2026</span></p>
+    <h1>每月养老金估算</h1>
+    <p class="lead">输入社平工资、本人缴费工资和缴费年限。</p>
+
+    <section class="card" id="calc" aria-label="基本养老金估算">
+      <form class="calc" data-calc="pension" novalidate>
+        <label>退休上年度当地社平工资（元/月）<input name="avgWage" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+        <label>本人指数化月平均缴费工资（元/月）<input name="indexed" inputmode="decimal" autocomplete="off" placeholder="8000"></label>
+        <label>累计缴费年限（年）<input name="years" inputmode="decimal" autocomplete="off" placeholder="30"></label>
+        <label>个人账户储存额（元，选填）<input name="account" inputmode="decimal" autocomplete="off" placeholder="100000"></label>
+        <label>个人账户计发月数（选填）<input name="months" inputmode="numeric" autocomplete="off" placeholder="139"></label>
+        <p class="hint full">计发月数：60岁退休为139，55岁为170，50岁为195（国发〔2005〕38号）。其他年龄请查官方表格。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>基础养老金 = （当地社平工资 + 本人指数化月平均缴费工资）÷ 2 × 缴费年限 × 1%。</li>
+            <li>个人账户养老金 = 个人账户储存额 ÷ 计发月数。</li>
+            <li>按月领取养老金至少需缴费15年。过渡性养老金、调整待遇等未计入，实际金额以社保经办机构核定为准（<a href="https://www.mohrss.gov.cn/" rel="noopener">人社部</a>）。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使用方法</h2>
+      <ol>
+        <li>输入当地上年度社平工资和本人指数化月平均缴费工资。</li>
+        <li>输入累计缴费年限。</li>
+        <li>如有，输入个人账户储存额和计发月数，查看估算结果。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">示例</h2>
+      <p>社平工资10,000元、缴费工资8,000元、缴费30年、个人账户100,000元（计发月数139）：基础养老金约¥2,700.00，个人账户养老金约¥719.42，合计约¥3,419.42/月。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">常见问题</h2>
+      <details class="faq"><summary>至少缴费多少年才能按月领取？</summary><p>目前为15年；2030年起逐步提高到20年。</p></details>
+      <details class="faq"><summary>为什么与实际领取不同？</summary><p>过渡性养老金、地方政策和每年的待遇调整未计入，请以社保经办机构核定为准。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">相关计算器</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-seniors" href="/cn/retirement-age"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="us-card-body"><span class="us-card-cat">老年人</span><span class="us-card-title">法定退休年龄计算器</span><span class="us-card-desc">输入出生年月，查看延迟后的法定退休年龄与退休时间。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/cn/income-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">工作与工资</span><span class="us-card-title">个人所得税计算器</span><span class="us-card-desc">估算全年个税、每月平均个税和税后收入。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/cn/overtime"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">工作与工资</span><span class="us-card-title">加班费计算器</span><span class="us-card-desc">按工作日150%、休息日200%、节假日300%计算加班费。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">所有结果仅为估算，官方数据以社保经办机构、税务部门和您的银行为准，不构成法律、税务或理财建议。</p>
+  </main>
+</body>
+</html>

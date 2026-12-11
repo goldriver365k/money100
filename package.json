@@ -18,6 +18,6 @@
     "preview": "node scripts/serve.js --dir dist",
     "verify:production": "node scripts/build.js --production && E2E_DIR=dist E2E_PRODUCTION=1 node tests/e2e/run.cjs",
     "test:calc-ui": "node tests/ui/calc-pages.cjs",
-    "gen": "node scripts/gen-calculators.js && node scripts/gen-us.js && node scripts/gen-tw.js && node scripts/gen-jp.js && node scripts/gen-de.js && node scripts/gen-es.js && node scripts/gen-pt.js && node scripts/gen-fr.js && node scripts/gen-vn.js && node scripts/gen-id.js && node scripts/gen-th.js && node scripts/gen-in.js"
+    "gen": "node scripts/gen-calculators.js && node scripts/gen-us.js && node scripts/gen-tw.js && node scripts/gen-jp.js && node scripts/gen-de.js && node scripts/gen-es.js && node scripts/gen-pt.js && node scripts/gen-fr.js && node scripts/gen-vn.js && node scripts/gen-id.js && node scripts/gen-th.js && node scripts/gen-in.js && node scripts/gen-cn.js"
   }
 }

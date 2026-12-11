@@ -1,0 +1,22 @@
+      <form class="calc" data-calc="retire" novalidate>
+        <fieldset><legend>退休类别</legend>
+          <div class="pills" role="group" aria-label="退休类别">
+            <button type="button" data-set="category" data-val="man" aria-pressed="true">男职工（原60岁）</button>
+            <button type="button" data-set="category" data-val="woman55" aria-pressed="false">女干部·管理岗（原55岁）</button>
+            <button type="button" data-set="category" data-val="woman50" aria-pressed="false">女工人·操作岗（原50岁）</button>
+          </div>
+          <input type="hidden" name="category" value="man">
+        </fieldset>
+        <label>出生年份<input name="year" inputmode="numeric" autocomplete="off" placeholder="1970"></label>
+        <label>出生月份<input name="month" inputmode="numeric" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>自2025年1月1日起用15年时间，男职工从60岁逐步延至63岁，女职工从50岁、55岁分别逐步延至55岁、58岁（<a href="https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm" rel="noopener">中国政府网</a>）。</li>
+            <li>男职工和原55岁的女职工每4个月延迟1个月；原50岁的女职工每2个月延迟1个月。</li>
+            <li>2030年起，按月领取养老金的最低缴费年限由15年逐步提高到20年，每年提高6个月。本页的最低缴费年限按此规则推算。</li>
+            <li>具体退休时间以人社部门公布的对照表和单位核定为准。</li>
+          </ul>
+        </details>
+      </form>

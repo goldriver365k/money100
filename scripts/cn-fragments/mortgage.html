@@ -1,0 +1,21 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <fieldset><legend>还款方式</legend>
+          <div class="pills" role="group" aria-label="还款方式">
+            <button type="button" data-set="method" data-val="annuity" aria-pressed="true">等额本息</button>
+            <button type="button" data-set="method" data-val="principal" aria-pressed="false">等额本金</button>
+          </div>
+          <input type="hidden" name="method" value="annuity">
+        </fieldset>
+        <label>房价（元）<input name="price" inputmode="decimal" autocomplete="off" placeholder="3000000"></label>
+        <label>首付（元）<input name="down" inputmode="decimal" autocomplete="off" placeholder="900000"></label>
+        <label>年利率（%）<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3.5"></label>
+        <label>贷款年限（年）<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>等额本息：每月还款额固定。等额本金：每月还本金固定，利息逐月递减，月供逐月减少。</li>
+            <li>贷款利率以银行实际利率为准（参考中国人民银行授权公布的LPR）。公积金贷款、手续费、保险等未计入。</li>
+          </ul>
+        </details>
+      </form>

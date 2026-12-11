@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>加班费计算器：150%、200%、300% | HelloLife365</title>
+  <meta name="description" content="小时工资 = 月工资 ÷ 21.75 ÷ 8。工作日150%、休息日200%、法定节假日300%，快速算出加班费。免费、简单。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="加班费计算器：150%、200%、300% | HelloLife365">
+  <meta property="og:description" content="小时工资 = 月工资 ÷ 21.75 ÷ 8。工作日150%、休息日200%、法定节假日300%，快速算出加班费。免费、简单。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/cn/cn-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="top">
+    <a class="brand" href="/cn">HelloLife365 · 生活计算器</a>
+  </header>
+  <nav class="cat-nav" aria-label="计算器分类">
+    <a href="/cn">全部计算器</a>
+    <a href="/cn#seniors">老年人</a>
+    <a href="/cn#work" aria-current="page">工作与工资</a>
+    <a href="/cn#home">住房与金钱</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/cn">全部计算器</a> › <a href="/cn#work">工作与工资</a></p>
+    <p class="badges"><span class="badge cat-work">工作与工资</span><span class="badge plain">中国规则 2026</span></p>
+    <h1>加班费计算</h1>
+    <p class="lead">输入月工资和各类加班小时数。</p>
+
+    <section class="card" id="calc" aria-label="加班费计算器">
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>月工资（元）<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="8700"></label>
+        <label>工作日加班（小时）<input name="weekday" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>休息日加班（小时）<input name="rest" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>法定节假日加班（小时）<input name="holiday" inputmode="decimal" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>小时工资 = 月工资 ÷ 21.75天 ÷ 8小时。</li>
+            <li>工作日加班不低于150%，休息日加班（不能补休时）不低于200%，法定节假日加班不低于300%（《劳动法》第44条）。</li>
+            <li>综合计算工时制、不定时工作制等特殊情形不适用，请以单位约定和当地规定为准。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使用方法</h2>
+      <ol>
+        <li>输入月工资。</li>
+        <li>输入工作日、休息日、法定节假日的加班小时数。</li>
+        <li>查看小时工资和加班费合计。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">示例</h2>
+      <p>月工资8,700元（小时工资¥50.00），工作日10小时、休息日8小时、法定节假日8小时：加班费合计¥2,750.00。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">常见问题</h2>
+      <details class="faq"><summary>月计薪天数是多少？</summary><p>按21.75天计算。</p></details>
+      <details class="faq"><summary>休息日加班一定付200%吗？</summary><p>不能安排补休时才支付不低于200%的工资。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">相关计算器</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/cn/income-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">工作与工资</span><span class="us-card-title">个人所得税计算器</span><span class="us-card-desc">估算全年个税、每月平均个税和税后收入。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/cn/pension"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">老年人</span><span class="us-card-title">基本养老金估算</span><span class="us-card-desc">用社平工资、缴费工资和缴费年限估算每月养老金。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/cn/mortgage"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">住房与金钱</span><span class="us-card-title">房贷月供计算器</span><span class="us-card-desc">等额本息与等额本金，计算月供、总利息。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">所有结果仅为估算，官方数据以社保经办机构、税务部门和您的银行为准，不构成法律、税务或理财建议。</p>
+  </main>
+</body>
+</html>

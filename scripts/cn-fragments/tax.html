@@ -1,0 +1,16 @@
+      <form class="calc" data-calc="tax" novalidate>
+        <label>每月税前工资（元）<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="20000"></label>
+        <label>每月“五险一金”个人缴纳（元）<input name="insurance" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>每月专项附加扣除合计（元）<input name="extra" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>年终奖（几个月工资）<input name="bonus" inputmode="decimal" autocomplete="off" value="0"></label>
+        <p class="hint full">年终奖并入综合所得合并计算（简化口径）。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>应纳税所得额 = 年收入 − 6万元基本减除费用 − 专项扣除 − 专项附加扣除。</li>
+            <li>综合所得税率：3%、10%、20%、25%、30%、35%、45%，分7级超额累进（<a href="https://www.chinatax.gov.cn/" rel="noopener">国家税务总局</a>）。</li>
+            <li>本页按全年汇算口径估算，不含其他扣除和单独计税的项目。</li>
+          </ul>
+        </details>
+      </form>

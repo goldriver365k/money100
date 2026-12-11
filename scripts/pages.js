@@ -113,6 +113,12 @@ export const PAGES = [
   { path: '/in/gratuity', file: 'in/gratuity/index.html', priority: '0.6', public: true },
   { path: '/in/emi', file: 'in/emi/index.html', priority: '0.6', public: true },
   { path: '/in/gst', file: 'in/gst/index.html', priority: '0.6', public: true },
+  { path: '/cn', file: 'cn/index.html', priority: '0.7', public: true },
+  { path: '/cn/retirement-age', file: 'cn/retirement-age/index.html', priority: '0.6', public: true },
+  { path: '/cn/pension', file: 'cn/pension/index.html', priority: '0.6', public: true },
+  { path: '/cn/income-tax', file: 'cn/income-tax/index.html', priority: '0.6', public: true },
+  { path: '/cn/overtime', file: 'cn/overtime/index.html', priority: '0.6', public: true },
+  { path: '/cn/mortgage', file: 'cn/mortgage/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
