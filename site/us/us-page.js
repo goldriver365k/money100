@@ -1,6 +1,6 @@
 /* 미국판 생활 계산기 화면 연결. 계산은 us-calc.js, 여기서는 입력 읽기·결과 표시·나라 기억만 한다. */
 import { tip, salesTax, loan, mortgage, payFromHourly, payFromYearly, convert, UNITS } from './us-calc.js';
-import { savings, paycheck } from './us-calc.js';
+import { savings, paycheck, socialSecurity, medicare, rmd, MEDICARE_2026 } from './us-calc.js';
 
 // '한국 버전'을 직접 누르면 그 선택을 기억해 다음부터 자동으로 미국판을 열지 않는다.
 // (미국판이 열렸다는 이유만으로 '미국'을 저장하지는 않는다: 여행 중이던 사용자가 돌아와도 한국 홈이 열려야 한다)
@@ -25,6 +25,26 @@ const clear = (form) => form.querySelector('.result').replaceChildren();
 const empty = (...vs) => vs.some((v) => v === undefined);
 
 const run = {
+  ss(f) {
+    const birthYear = val(f, 'birthYear'), benefit = val(f, 'benefit'); if (empty(birthYear, benefit)) return clear(f);
+    const r = socialSecurity({ birthYear, benefitAtFra: benefit });
+    if (!r) return say(f, 'Please enter a birth year from 1943 to 2010 and a monthly benefit above $0.');
+    const fra = `${r.fraYears}${r.fraExtraMonths ? ` and ${r.fraExtraMonths} months` : ''}`;
+    show(f, `Full retirement age: ${fra}`, 'Your full retirement age', r.rows.map((x) => [`Start at ${x.age}`, `${usd.format(x.monthly).replace('.00', '')} a month (${Math.round(x.factor * 1000) / 10}%)`]));
+  },
+  medicare(f) {
+    const spend = val(f, 'spend') ?? 0;
+    const r = medicare({ outpatientSpend: spend });
+    if (!r) return say(f, 'Please enter 0 or more.');
+    show(f, usd.format(r.total), 'Estimated Part B cost for the year', [['Monthly premium ($' + r.monthly + ' × 12)', usd.format(r.premiums)], ['Deductible paid', usd.format(r.deductible)], ['20% of costs after deductible', usd.format(r.coinsurance)]]);
+  },
+  rmd(f) {
+    const age = val(f, 'age'), balance = val(f, 'balance'); if (empty(age, balance)) return clear(f);
+    const r = rmd({ age, balance });
+    if (!r) return say(f, 'Please check the numbers: age and a balance of $0 or more.');
+    if (!r.required) return say(f, 'No required withdrawal yet. Withdrawals start the year you turn 73 (75 if you were born in 1960 or later).');
+    show(f, usd.format(r.amount), 'Required withdrawal this year', [['Divisor for age ' + Math.min(Math.floor(age), 120) + (age >= 120 ? '+' : ''), String(r.divisor)], ['About per month', usd.format(r.monthly)]]);
+  },
   paycheck(f) {
     const amount = val(f, 'amount'); if (empty(amount)) return clear(f);
     const r = paycheck({ amount, basis: f.elements.basis.value, frequency: f.elements.frequency.value, status: f.elements.status.value, retirement: val(f, 'retirement') ?? 0, health: val(f, 'health') ?? 0, statePct: val(f, 'statePct') ?? 0 });

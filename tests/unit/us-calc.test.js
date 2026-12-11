@@ -129,3 +129,49 @@ describe('월급 실수령액 (2026 연방세 + FICA)', () => {
   });
 });
 function cents5(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+import { fullRetirementMonths, claimingFactor, socialSecurity, medicare, rmd } from '../../site/us/us-calc.js';
+
+describe('US 시니어 계산', () => {
+  test('정상 수급 연령 표', () => {
+    assert.equal(fullRetirementMonths(1950), 792);
+    assert.equal(fullRetirementMonths(1955), 794);
+    assert.equal(fullRetirementMonths(1959), 802);
+    assert.equal(fullRetirementMonths(1960), 804);
+    assert.equal(fullRetirementMonths(1942), null);
+  });
+  test('1960년생: 62세 70%, 67세 100%, 70세 124%', () => {
+    const f = 804;
+    assert.ok(Math.abs(claimingFactor(f, 62 * 12) - 0.7) < 1e-9); // 36×5/9=20% + 24×5/12=10%
+    assert.equal(claimingFactor(f, 804), 1);
+    assert.ok(Math.abs(claimingFactor(f, 70 * 12) - 1.24) < 1e-9);
+    assert.equal(claimingFactor(f, 61 * 12), null);
+  });
+  test('1954년생 FRA 66: 62세 75%, 70세 132%', () => {
+    assert.ok(Math.abs(claimingFactor(792, 744) - 0.75) < 1e-9); // 48개월: 20% + 12×5/12=5%
+    assert.ok(Math.abs(claimingFactor(792, 840) - 1.32) < 1e-9);
+  });
+  test('월 2,000달러 1960년생 → 62세 1,400, 70세 2,480', () => {
+    const r = socialSecurity({ birthYear: 1960, benefitAtFra: 2000 });
+    assert.equal(r.fraYears, 67);
+    assert.equal(r.rows[0].monthly, 1400);
+    assert.equal(r.rows[8].monthly, 2480);
+    assert.equal(socialSecurity({ birthYear: 1957, benefitAtFra: 1000 }).fraExtraMonths, 6);
+    assert.equal(socialSecurity({ birthYear: 1960, benefitAtFra: 0 }), null);
+  });
+  test('메디케어 Part B: 보험료 2,434.80, 지출 1,283 → 공제 283 + 본인 20% 200', () => {
+    const a = medicare({ outpatientSpend: 0 });
+    assert.equal(a.total, 2434.8);
+    const b = medicare({ outpatientSpend: 1283 });
+    assert.equal(b.deductible, 283); assert.equal(b.coinsurance, 200); assert.equal(b.total, 2917.8);
+    assert.equal(medicare({ outpatientSpend: 100 }).total, 2534.8);
+    assert.equal(medicare({ outpatientSpend: -1 }), null);
+  });
+  test('RMD: 75세 잔액 400,000 ÷ 24.6 = 16,260.16, 73세 미만 면제, 120세 이상 2.0', () => {
+    assert.equal(rmd({ age: 75, balance: 400000 }).amount, 16260.16);
+    assert.equal(rmd({ age: 72, balance: 400000 }).required, false);
+    assert.equal(rmd({ age: 73, balance: 265000 }).amount, 10000);
+    assert.equal(rmd({ age: 125, balance: 1000 }).divisor, 2.0);
+    assert.equal(rmd({ age: 80, balance: -5 }), null);
+  });
+});

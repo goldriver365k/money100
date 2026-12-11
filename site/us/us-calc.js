@@ -145,3 +145,66 @@ export function paycheck({ amount, basis = 'paycheck', frequency = 'biweekly', s
     fedTaxable: cents(fedTaxable),
   };
 }
+
+/* ───────── 시니어: 사회보장연금 · 메디케어 · RMD ───────── */
+
+/** 사회보장연금 정상 수급 연령(FRA)을 개월로. 1943~2010년생만 (그 이전은 표가 달라 지원하지 않음). SSA 법정 표. */
+export function fullRetirementMonths(birthYear) {
+  const y = Math.floor(num(birthYear));
+  if (!(y >= 1943 && y <= 2010)) return null;
+  if (y <= 1954) return 66 * 12;
+  if (y >= 1960) return 67 * 12;
+  return 66 * 12 + (y - 1954) * 2; // 1955 +2개월 … 1959 +10개월
+}
+
+/** 수급 시작 나이(개월)에 따른 지급 비율. 62세 미만·70세 초과는 null.
+ *  일찍 받으면 첫 36개월은 월 5/9%, 그 이후는 월 5/12% 감액. 늦추면 월 2/3%(연 8%) 가산, 70세까지. */
+export function claimingFactor(fraMonths, claimMonths) {
+  if (!(claimMonths >= 62 * 12 && claimMonths <= 70 * 12) || !(fraMonths > 0)) return null;
+  const diff = claimMonths - fraMonths;
+  if (diff >= 0) return 1 + diff * (2 / 3) / 100;
+  const early = -diff;
+  return 1 - (Math.min(early, 36) * (5 / 9) + Math.max(early - 36, 0) * (5 / 12)) / 100;
+}
+
+/** 정상 수급 연령 기준 월 연금액(PIA)을 넣으면 62~70세 각 나이에 받을 월 금액을 돌려준다. 달러 미만 버림(SSA 방식). */
+export function socialSecurity({ birthYear, benefitAtFra }) {
+  const fra = fullRetirementMonths(birthYear); benefitAtFra = num(benefitAtFra);
+  if (fra === null || !(benefitAtFra > 0)) return null;
+  const rows = [];
+  for (let age = 62; age <= 70; age++) {
+    const f = claimingFactor(fra, age * 12);
+    rows.push({ age, factor: f, monthly: Math.floor(benefitAtFra * f + 1e-9) });
+  }
+  return { fraYears: Math.floor(fra / 12), fraExtraMonths: fra % 12, rows };
+}
+
+export const MEDICARE_2026 = { partBPremium: 202.9, partBDeductible: 283, partADeductible: 1736, coinsurance: 0.2 };
+
+/** 메디케어 Part B 연간 본인 부담 추정(표준 보험료). 소득 연동 추가 보험료(IRMAA)는 포함하지 않는다. */
+export function medicare({ outpatientSpend = 0 }) {
+  const s = num(outpatientSpend);
+  if (!(s >= 0)) return null;
+  const m = MEDICARE_2026;
+  const premiums = cents(m.partBPremium * 12);
+  const deductible = cents(Math.min(s, m.partBDeductible));
+  const coins = cents(Math.max(s - m.partBDeductible, 0) * m.coinsurance);
+  return { monthly: m.partBPremium, premiums, deductible, coinsurance: coins, total: cents(premiums + deductible + coins) };
+}
+
+/** IRS Publication 590-B 부록 B 표 III (Uniform Lifetime, 2022년부터). 73세~120세 이상. */
+export const UNIFORM_LIFETIME = {
+  73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9, 78: 22.0, 79: 21.1, 80: 20.2, 81: 19.4, 82: 18.5, 83: 17.7, 84: 16.8, 85: 16.0,
+  86: 15.2, 87: 14.4, 88: 13.7, 89: 12.9, 90: 12.2, 91: 11.5, 92: 10.8, 93: 10.1, 94: 9.5, 95: 8.9, 96: 8.4, 97: 7.8, 98: 7.3, 99: 6.8,
+  100: 6.4, 101: 6.0, 102: 5.6, 103: 5.2, 104: 4.9, 105: 4.6, 106: 4.3, 107: 4.1, 108: 3.9, 109: 3.7, 110: 3.5, 111: 3.4, 112: 3.3,
+  113: 3.1, 114: 3.0, 115: 2.9, 116: 2.8, 117: 2.7, 118: 2.5, 119: 2.3, 120: 2.0,
+};
+
+/** 필수 최소 인출액(RMD). age 는 올해 도달하는 나이, balance 는 전년 12월 31일 잔액. 73세 미만이면 { required:false }. */
+export function rmd({ age, balance }) {
+  age = Math.floor(num(age)); balance = num(balance);
+  if (!(age >= 1 && age <= 125) || !(balance >= 0)) return null;
+  if (age < 73) return { required: false };
+  const divisor = UNIFORM_LIFETIME[Math.min(age, 120)];
+  return { required: true, divisor, amount: cents(balance / divisor), monthly: cents(balance / divisor / 12) };
+}
