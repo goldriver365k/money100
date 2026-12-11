@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브레인365 - 같은 그림 찾기</title>
+<meta name="claude:search" content="시니어를 위한 큰 글씨 기억력 카드 게임 같은 그림 찾기. 그림·숫자·포커 카드 중 하나를 골라 같은 카드 두 장을 찾는 짝 맞추기로, 연습(4장)과 6~16장의 다섯 단계가 있습니다. 시작할 때 앞면을 3초 보여 주고 걸린 시간을 알려 줍니다. 다른 이름: 카드 뒤집기, 메모리 게임, 트럼프 짝 맞추기.">
+<style>
+:root{
+  --bg:#fff8e6;
+  --ink:#16202b;
+  --primary:#0b3d73;
+  --primary-ink:#ffffff;
+  --accent:#ffd43b;
+  --card-back:#0b3d73;
+  --card-face:#ffffff;
+  --ok:#1b6e2d;
+  --focus:#d9480f;
+  --gap:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:20px;line-height:1.4;
+  -webkit-text-size-adjust:100%;word-break:keep-all;
+}
+#app{
+  max-width:520px;margin:0 auto;min-height:100dvh;
+  display:flex;flex-direction:column;padding:14px 16px 18px;
+}
+.screen{flex:1;display:flex;flex-direction:column}
+.screen[hidden]{display:none}
+.brand{font-weight:800;font-size:22px;color:var(--primary);letter-spacing:.5px}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+h1{font-size:40px;line-height:1.2;margin:0}
+h2{font-size:30px;line-height:1.25;margin:0}
+.sub{font-size:26px;font-weight:600;margin:0}
+.btn{
+  font:inherit;font-size:28px;font-weight:800;
+  min-height:76px;width:100%;max-width:380px;padding:12px 20px;
+  border:4px solid var(--ink);border-radius:20px;
+  background:var(--primary);color:var(--primary-ink);cursor:pointer;
+}
+.btn.secondary{background:#fff;color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.btn.small{font-size:20px;min-height:52px;width:auto;padding:6px 18px;border-radius:14px;border-width:3px}
+:focus-visible{outline:6px solid var(--focus);outline-offset:3px}
+.big-art{width:150px;height:150px;display:flex;gap:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px}
+.stage{font-size:22px;font-weight:800}
+.timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 12px;white-space:nowrap}
+.status{
+  background:#fff;border:3px solid var(--ink);border-radius:16px;
+  text-align:center;font-size:26px;font-weight:800;padding:8px 10px;margin-bottom:12px;min-height:60px;
+  display:flex;align-items:center;justify-content:center;
+}
+.status.preview{background:var(--accent)}
+.board-wrap{flex:1;display:flex;justify-content:center;align-items:flex-start}
+.board{
+  display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);
+  width:min(100%, calc((100dvh - 300px) / var(--rows) / var(--rh, 1) * var(--cols)));
+  min-width:min(100%,220px);
+}
+.card{
+  aspect-ratio:var(--ratio, 1 / 1);width:100%;padding:0;cursor:pointer;position:relative;container-type:inline-size;
+  border:4px solid var(--ink);border-radius:18px;
+  background:var(--card-back);color:#fff;font:inherit;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .15s;
+}
+.card .back{font-size:clamp(36px,12vw,64px);font-weight:800;line-height:1}
+.card .face{display:none;width:84%;height:84%}
+.card .face svg{width:100%;height:100%;display:block}
+.card.open{background:var(--card-face);transform:scale(1.0)}
+.card.open .back{display:none}
+.card.open .face{display:block}
+.card .face.num{width:100%;height:auto;font-weight:900;font-size:64cqw;line-height:1}
+.c1,.c7{color:#b00020}.c2,.c8{color:#0b2a5b}.c3{color:#1b6e2d}.c4{color:#7a3e00}.c5{color:#8a1c7c}.c6{color:#005f73}
+/* 포커 카드: 세로형(5:7) 트럼프 */
+.board.t-poker .card.open{background:#fffaf0}
+.card .face.poker{position:absolute;inset:0;width:100%;height:100%;display:none}
+.card.open .face.poker{display:block}
+.face.poker .corner{position:absolute;left:6cqw;top:3cqw;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:900}
+.face.poker .corner .r{font-size:24cqw}
+.face.poker .corner .s{font-size:20cqw;margin-top:-1cqw}
+.face.poker .corner.br{left:auto;top:auto;right:6cqw;bottom:3cqw;transform:rotate(180deg)}
+.face.poker .pip{position:absolute;font-size:21cqw;line-height:1;transform:translate(-50%,-50%);font-weight:900}
+.face.poker .pip.flip{transform:translate(-50%,-50%) rotate(180deg)}
+.red{color:#b00020}.navy{color:#0b2a5b}
+.stage{flex:1 1 100%;line-height:1.25}
+.theme-pick{display:flex;flex-direction:column;gap:10px;width:100%;align-items:center}
+.theme-label{font-size:22px;font-weight:800}
+.theme-row{display:flex;gap:8px;width:100%;max-width:380px}
+.theme-btn{flex:1;font:inherit;font-size:20px;font-weight:800;min-height:64px;border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 4px}
+.theme-btn[aria-checked="true"]{background:var(--accent);box-shadow:inset 0 0 0 3px var(--ink)}
+.card.matched{background:#e6f6e6;border-color:var(--ok);border-width:6px}
+.card.picked{border-color:var(--focus);border-width:6px}
+.card[aria-disabled="true"]{cursor:default}
+.done-art{width:100%;max-width:300px}
+#mascot{
+  width:190px;height:190px;border:4px dashed #5b6b7b;border-radius:24px;background:#fff;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:18px;font-weight:700;color:#3d4b59;padding:10px;overflow:hidden;
+}
+#mascot img{width:100%;height:100%;object-fit:contain}
+.actions{display:flex;flex-direction:column;gap:14px;width:100%;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (max-height:700px){h1{font-size:34px}.btn{min-height:68px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- 시작 화면 -->
+  <section id="screen-start" class="screen" aria-labelledby="start-title">
+    <div class="brand" data-t="brand"></div>
+    <div class="center">
+      <div class="big-art" id="start-art" aria-hidden="true"></div>
+      <h1 id="start-title" tabindex="-1" data-t="gameTitle"></h1>
+      <p class="sub" data-t="startSub"></p>
+      <div class="theme-pick" role="radiogroup" aria-labelledby="theme-label">
+        <div id="theme-label" class="theme-label" data-t="themeLabel"></div>
+        <div class="theme-row">
+          <button type="button" class="theme-btn" role="radio" data-theme="picture" aria-checked="true"></button>
+          <button type="button" class="theme-btn" role="radio" data-theme="number" aria-checked="false"></button>
+          <button type="button" class="theme-btn" role="radio" data-theme="poker" aria-checked="false"></button>
+        </div>
+      </div>
+      <button class="btn" id="btn-start" data-t="startBtn"></button>
+      <button class="btn secondary" id="btn-practice" data-t="practiceBtn"></button>
+    </div>
+  </section>
+
+  <!-- 게임 화면 -->
+  <section id="screen-game" class="screen" hidden aria-label="게임 화면">
+    <div class="topbar">
+      <div class="stage" id="stage-label"></div>
+      <div class="timer" id="timer" aria-hidden="true"></div>
+      <button class="btn small secondary" id="btn-home" data-t="homeBtn"></button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="board-wrap"><div class="board" id="board" role="group"></div></div>
+  </section>
+
+  <!-- 완료 화면 -->
+  <section id="screen-done" class="screen" hidden aria-labelledby="done-title">
+    <div class="brand" data-t="brand"></div>
+    <div class="center">
+      <div id="mascot"></div>
+      <h2 id="done-title" tabindex="-1" data-t="doneTitle"></h2>
+      <p class="sub" id="done-sub"></p>
+      <div class="actions">
+        <button class="btn" id="btn-next" data-t="nextBtn"></button>
+        <button class="btn secondary" id="btn-again" data-t="againBtn"></button>
+        <button class="btn secondary" id="btn-restart" data-t="restartBtn"></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* ===== 화면 문구 (번역 시 이 객체만 바꾸세요) ===== */
+const STRINGS = {
+  brand: "브레인365",
+  gameTitle: "같은 그림 찾기",
+  startSub: "같은 그림 두 장을 찾아보세요",
+  startBtn: "게임 시작",
+  homeBtn: "처음으로",
+  stageLabel: (n, total, theme) => `${n}단계 / ${total}단계 · ${theme}`,
+  practiceLabel: (theme) => `연습 · ${theme}`,
+  themeLabel: "카드 종류를 골라 주세요",
+  themes: { picture: "그림 카드", number: "숫자 카드", poker: "포커 카드" },
+  practiceBtn: "연습하기",
+  firstStageBtn: "1단계 시작",
+  practiceDoneSub: "연습을 마쳤어요",
+  suits: { H: "하트", S: "스페이드", D: "다이아몬드", C: "클럽" },
+  numberName: (n) => `숫자 ${n}`,
+  previewStatus: (s) => `그림을 잘 기억하세요! ${s}`,
+  progress: (total, found) => `${total}쌍 중 ${found}쌍 찾았어요`,
+  doneTitle: "잘하셨어요! 모든 짝을 찾았어요.",
+  doneSub: (n) => `${n}단계를 마쳤어요`,
+  timeLabel: "시간",
+  doneTime: (t) => `걸린 시간 ${t}`,
+  nextBtn: "다음 단계",
+  againBtn: "한 판 더",
+  restartBtn: "처음으로",
+  mascotPlaceholder: "브레인365 토끼 마스코트 자리",
+  cardClosed: (n) => `${n}번 카드, 뒤집힌 카드`,
+  cardOpen: (n, name) => `${n}번 카드, ${name}`,
+  cardMatched: (n, name) => `${n}번 카드, ${name}, 짝을 찾음`,
+  names: { apple:"사과", umbrella:"우산", flower:"꽃", fish:"물고기", car:"자동차", star:"별", house:"집", tree:"나무", heart:"하트", butterfly:"나비" }
+};
+/* ===== 설정 ===== */
+const CONFIG = {
+  previewSeconds: 3,
+  mismatchDelayMs: 1200,
+  finishDelayMs: 700,
+  mascotSrc: "",            // 토끼 마스코트 이미지 주소(예: "rabbit.png")를 넣으면 완료 화면에 표시됩니다
+  practice: { pairs: 2, cols: 2 },   // 연습 4장 (시작 화면의 '연습하기')
+  stages: [                           // 화면의 "n단계 / 5단계"는 이 목록에서 나옵니다
+    { pairs: 3, cols: 3 },  // 1단계  6장
+    { pairs: 4, cols: 4 },  // 2단계  8장
+    { pairs: 6, cols: 3 },  // 3단계 12장
+    { pairs: 7, cols: 4 },  // 4단계 14장
+    { pairs: 8, cols: 4 }   // 5단계 16장
+  ]
+};
+/* ===== 그림 (색이 비슷해도 모양으로 구별) ===== */
+const S = 'stroke="#16202b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const PICS = {
+  apple: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 30C38 20 14 26 14 52c0 22 16 40 28 40 6 0 6-3 8-3s2 3 8 3c12 0 28-18 28-40 0-26-24-32-36-22z" fill="#d62828" ${S}/><path d="M50 30c0-8 2-14 6-20" fill="none" ${S}/><path d="M54 18c10-10 24-6 26-4-2 12-14 16-26 4z" fill="#2f9e44" ${S}/></svg>`,
+  umbrella: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 54C8 28 28 12 50 12s42 16 42 42c-6-8-14-8-20 0-6-8-14-8-22 0-8-8-16-8-22 0-6-8-14-8-20 0z" fill="#1c64d6" ${S}/><path d="M50 54v28c0 8-6 12-12 12s-10-4-10-10" fill="none" ${S}/><path d="M50 12V6" ${S}/></svg>`,
+  flower: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 56v38" fill="none" ${S}/><path d="M50 82c-12-2-20-8-22-18 12 0 20 6 22 18z" fill="#2f9e44" ${S}/><g fill="#e64980" ${S}><circle cx="50" cy="20" r="14"/><circle cx="77" cy="38" r="14"/><circle cx="67" cy="66" r="14" transform="translate(-4 -6)"/><circle cx="33" cy="60" r="14" transform="translate(-4 -2)"/><circle cx="23" cy="38" r="14"/></g><circle cx="50" cy="42" r="12" fill="#ffd43b" ${S}/></svg>`,
+  fish: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 50C24 26 54 22 70 42L92 24v52L70 58C54 78 24 74 10 50z" fill="#f08c00" ${S}/><circle cx="30" cy="46" r="5" fill="#16202b"/><path d="M52 34c6 10 6 22 0 32" fill="none" ${S}/></svg>`,
+  car: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 66V54c0-4 2-6 6-7l12-3 12-14c2-2 4-3 7-3h20c3 0 5 1 7 3l12 14 8 2c4 1 6 3 6 7v13c0 2-2 4-4 4H10c-2 0-4-2-4-4z" fill="#2b8a3e" ${S}/><path d="M34 44l8-12h14v12zM62 44V32h4l10 12z" fill="#d0ebff" ${S}/><circle cx="28" cy="70" r="11" fill="#16202b"/><circle cx="74" cy="70" r="11" fill="#16202b"/><circle cx="28" cy="70" r="4" fill="#fff"/><circle cx="74" cy="70" r="4" fill="#fff"/></svg>`,
+  star: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l12 27 29 3-22 20 7 29-26-15-26 15 7-29L9 38l29-3z" fill="#ffd43b" ${S}/></svg>`,
+  house: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="46" width="60" height="44" fill="#ffe8a3" ${S}/><path d="M8 50L50 12l42 38z" fill="#c92a2a" ${S}/><rect x="42" y="62" width="16" height="28" fill="#8d5524" ${S}/><rect x="26" y="56" width="10" height="10" fill="#d0ebff" ${S}/></svg>`,
+  tree: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="43" y="58" width="14" height="34" fill="#8d5524" ${S}/><circle cx="30" cy="54" r="18" fill="#37b24d" ${S}/><circle cx="70" cy="54" r="18" fill="#37b24d" ${S}/><circle cx="50" cy="32" r="24" fill="#37b24d" ${S}/></svg>`,
+  heart: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90C10 60 6 32 28 22c12-4 20 4 22 10 2-6 10-14 22-10 22 10 18 38-22 68z" fill="#e8174b" ${S}/></svg>`,
+  butterfly: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="29" cy="36" rx="22" ry="19" fill="#9c36b5" ${S}/><ellipse cx="71" cy="36" rx="22" ry="19" fill="#9c36b5" ${S}/><ellipse cx="34" cy="68" rx="16" ry="14" fill="#cc5de8" ${S}/><ellipse cx="66" cy="68" rx="16" ry="14" fill="#cc5de8" ${S}/><rect x="45" y="24" width="10" height="56" rx="5" fill="#16202b"/><path d="M47 24L38 10M53 24l9-14" fill="none" ${S}/></svg>`
+};
+const PIC_IDS = Object.keys(PICS);
+
+/* ===== 카드 종류 ===== */
+const SUIT_CHAR = { H: "♥\uFE0E", S: "♠\uFE0E", D: "♦\uFE0E", C: "♣\uFE0E" };
+// 가운데 무늬 위치(카드 가로·세로 %). 아래쪽 절반은 180도 돌려서 실제 트럼프처럼 보이게 함
+const PL = 34, PC = 50, PR = 66;
+const PIPS = {
+  2: [[PC,25],[PC,75]],
+  3: [[PC,25],[PC,50],[PC,75]],
+  4: [[PL,29],[PR,29],[PL,71],[PR,71]],
+  5: [[PL,29],[PR,29],[PC,50],[PL,71],[PR,71]],
+  6: [[PL,29],[PR,29],[PL,50],[PR,50],[PL,71],[PR,71]],
+  7: [[PL,29],[PR,29],[PC,39],[PL,50],[PR,50],[PL,71],[PR,71]],
+  8: [[PL,29],[PR,29],[PC,39],[PL,50],[PR,50],[PC,61],[PL,71],[PR,71]],
+  9: [[PL,27],[PR,27],[PL,42],[PR,42],[PC,50],[PL,58],[PR,58],[PL,73],[PR,73]]
+};
+const THEMES = {
+  picture: {
+    ratio: "1 / 1", rh: 1,
+    pool: PIC_IDS.map(id => ({ id, name: STRINGS.names[id] })),
+    face: (c) => `<span class="face">${PICS[c.id]}</span>`
+  },
+  number: {
+    ratio: "1 / 1", rh: 1,
+    pool: [1,2,3,4,5,6,7,8].map(n => ({ id: "n" + n, rank: String(n), name: STRINGS.numberName(n) })),
+    face: (c) => `<span class="face num c${c.rank}" aria-hidden="true">${c.rank}</span>`
+  },
+  poker: {
+    ratio: "5 / 7", rh: 1.4,
+    pool: [["2","H"],["3","S"],["4","D"],["5","C"],["6","H"],["7","S"],["8","D"],["9","C"]].map(([r, su]) => ({
+      id: r + su, rank: r, suit: su, name: STRINGS.suits[su] + " " + r
+    })),
+    face: (c) => {
+      const g = SUIT_CHAR[c.suit], col = (c.suit === "H" || c.suit === "D") ? "red" : "navy";
+      const pips = PIPS[c.rank].map(([x, y]) => `<span class="pip${y > 50 ? " flip" : ""}" style="left:${x}%;top:${y}%">${g}</span>`).join("");
+      const corner = `<span class="r">${c.rank}</span><span class="s">${g}</span>`;
+      return `<span class="face poker ${col}" aria-hidden="true"><span class="corner">${corner}</span><span class="corner br">${corner}</span>${pips}</span>`;
+    }
+  }
+};
+
+/* ===== 유틸 ===== */
+const $ = (id) => document.getElementById(id);
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ===== 상태 및 타이머 관리 =====
+   모든 타이머는 schedule()로만 만들고, 판이 바뀌면(runId 증가) 전부 취소합니다.
+   혹시 취소가 늦어도 콜백에서 runId를 한 번 더 확인합니다. */
+let runId = 0;
+let timers = [];
+function schedule(fn, ms){
+  const myRun = runId;
+  const id = setTimeout(() => {
+    timers = timers.filter(t => t !== id);
+    if (myRun !== runId) return;
+    fn();
+  }, ms);
+  timers.push(id);
+}
+function cancelAll(){
+  timers.forEach(clearTimeout);
+  timers = [];
+  runId++;
+}
+
+const state = { theme: "picture", practice: false, startAt: 0, elapsed: 0, stage: 0, phase: "idle", cards: [], first: -1, found: 0, pairs: 0 };
+// phase: idle | preview | play | lock | done
+
+/* ===== 화면 전환 ===== */
+function show(name){
+  for (const n of ["start", "game", "done"]) $("screen-" + n).hidden = (n !== name);
+}
+function applyStrings(){
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = STRINGS[el.dataset.t]; });
+  document.querySelectorAll(".theme-btn").forEach(b => { b.textContent = STRINGS.themes[b.dataset.theme]; });
+  $("start-art").innerHTML = ["apple","fish","star"].map(k => `<span style="width:50px;height:50px;display:block">${PICS[k]}</span>`).join("");
+  const m = $("mascot");
+  if (CONFIG.mascotSrc){
+    m.style.border = "none";
+    m.innerHTML = `<img alt="" src="${CONFIG.mascotSrc}">`;
+  } else {
+    m.textContent = STRINGS.mascotPlaceholder;
+  }
+}
+
+/* ===== 게임 진행 ===== */
+function goHome(){
+  cancelAll();
+  state.phase = "idle";
+  show("start");
+  $("start-title").focus();
+}
+
+function curCfg(){ return state.practice ? CONFIG.practice : CONFIG.stages[state.stage]; }
+function setTheme(t){
+  state.theme = t;
+  document.querySelectorAll(".theme-btn").forEach(b => b.setAttribute("aria-checked", String(b.dataset.theme === t)));
+}
+document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.theme)));
+
+function startRound(stageIndex, practice){
+  cancelAll();                       // 이전 판의 타이머를 모두 정리
+  state.practice = !!practice;
+  const cfg = practice ? CONFIG.practice : CONFIG.stages[stageIndex];
+  const theme = THEMES[state.theme];
+  state.stage = stageIndex;
+  state.pairs = cfg.pairs;
+  state.found = 0;
+  state.first = -1;
+  state.elapsed = 0;
+  showTimer(0);
+  const picks = shuffle(theme.pool).slice(0, cfg.pairs);
+  state.cards = shuffle([...picks, ...picks]).map(p => ({ ...p, open: true, matched: false }));
+
+  const board = $("board");
+  const total = state.cards.length;
+  board.style.setProperty("--cols", cfg.cols);
+  board.style.setProperty("--rows", Math.ceil(total / cfg.cols));
+  board.style.setProperty("--ratio", theme.ratio);
+  board.style.setProperty("--rh", theme.rh);
+  board.classList.toggle("t-poker", state.theme === "poker");
+  board.setAttribute("aria-label", `${total}장`);
+  board.innerHTML = "";
+  state.cards.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    b.dataset.index = i;
+    b.dataset.pic = c.id;
+    b.innerHTML = `<span class="back" aria-hidden="true">?</span>${theme.face(c)}`;
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener("click", () => onCard(i));
+    board.appendChild(b);
+    paint(i);
+  });
+  $("stage-label").textContent = practice
+    ? STRINGS.practiceLabel(STRINGS.themes[state.theme])
+    : STRINGS.stageLabel(stageIndex + 1, CONFIG.stages.length, STRINGS.themes[state.theme]);
+  show("game");
+
+  // 시작할 때 그림을 보여준 뒤 뒤집기
+  state.phase = "preview";
+  paintAll();
+  let left = CONFIG.previewSeconds;
+  const st = $("status");
+  const tick = () => {
+    if (left > 0){
+      st.className = "status preview";
+      st.textContent = STRINGS.previewStatus(left);
+      left--;
+      schedule(tick, 1000);
+    } else {
+      state.cards.forEach((c) => { c.open = false; });
+      state.phase = "play";
+      paintAll();
+      updateStatus();
+      state.startAt = performance.now();   // 그림을 다시 가린 순간부터 시간 측정
+      tickTimer();
+    }
+  };
+  tick();
+  board.children[0].focus({ preventScroll: true });
+}
+
+function fmtTime(ms){
+  const sec = Math.floor(ms / 1000);
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+function showTimer(ms){ $("timer").textContent = `${STRINGS.timeLabel} ${fmtTime(ms)}`; }
+function tickTimer(){
+  if (state.phase !== "play" && state.phase !== "lock") return;
+  showTimer(performance.now() - state.startAt);
+  schedule(tickTimer, 250);
+}
+
+function updateStatus(){
+  const st = $("status");
+  st.className = "status";
+  st.textContent = STRINGS.progress(state.pairs, state.found);
+}
+
+function paint(i){
+  const c = state.cards[i];
+  const el = $("board").children[i];
+  if (!el) return;
+  el.classList.toggle("open", c.open || c.matched);
+  el.classList.toggle("matched", c.matched);
+  el.classList.toggle("picked", i === state.first && !c.matched);
+  const name = c.name;
+  el.setAttribute("aria-label",
+    c.matched ? STRINGS.cardMatched(i + 1, name) :
+    c.open ? STRINGS.cardOpen(i + 1, name) : STRINGS.cardClosed(i + 1));
+  el.setAttribute("aria-disabled", (c.matched || state.phase !== "play") ? "true" : "false");
+}
+function paintAll(){ state.cards.forEach((_, i) => paint(i)); }
+
+function onCard(i){
+  if (state.phase !== "play") return;        // 미리보기·비교 중·완료 후에는 무시
+  const c = state.cards[i];
+  if (c.matched || c.open) return;            // 이미 열린 카드(같은 카드 두 번 포함)는 한 장으로 처리
+  c.open = true;
+
+  if (state.first === -1){
+    state.first = i;
+    paint(i);
+    return;
+  }
+  const j = state.first;
+  state.first = -1;
+  const other = state.cards[j];
+  if (other.id === c.id){
+    c.matched = other.matched = true;
+    state.found++;
+    paint(i); paint(j);
+    updateStatus();
+    if (state.found === state.pairs){
+      state.elapsed = performance.now() - state.startAt;
+      showTimer(state.elapsed);
+      state.phase = "done";
+      paintAll();
+      schedule(showDone, CONFIG.finishDelayMs);
+    }
+  } else {
+    state.phase = "lock";                     // 두 장이 열려 있는 동안 세 번째 카드는 잠금
+    paint(i); paint(j);
+    paintAll();
+    schedule(() => {
+      c.open = false; other.open = false;
+      state.phase = "play";
+      paintAll();
+    }, CONFIG.mismatchDelayMs);
+  }
+}
+
+function showDone(){
+  const last = !state.practice && state.stage === CONFIG.stages.length - 1;
+  $("done-sub").textContent = (state.practice ? STRINGS.practiceDoneSub : STRINGS.doneSub(state.stage + 1)) + " · " + STRINGS.doneTime(fmtTime(state.elapsed));
+  $("btn-next").textContent = state.practice ? STRINGS.firstStageBtn : STRINGS.nextBtn;
+  $("btn-next").hidden = last;
+  $("btn-restart").hidden = !last;
+  show("done");
+  $("done-title").focus();
+}
+
+/* ===== 키보드: 방향키로 카드 이동 (Enter/Space는 버튼 기본 동작) ===== */
+$("board").addEventListener("keydown", (e) => {
+  const el = document.activeElement;
+  if (!el || !el.classList.contains("card")) return;
+  const n = state.cards.length;
+  const cols = curCfg().cols;
+  let i = +el.dataset.index, t = i;
+  switch (e.key){
+    case "ArrowRight": t = i + 1; break;
+    case "ArrowLeft":  t = i - 1; break;
+    case "ArrowDown":  t = i + cols; break;
+    case "ArrowUp":    t = i - cols; break;
+    case "Home":       t = 0; break;
+    case "End":        t = n - 1; break;
+    default: return;
+  }
+  e.preventDefault();
+  if (t < 0 || t >= n) return;
+  const board = $("board");
+  board.children[i].tabIndex = -1;
+  board.children[t].tabIndex = 0;
+  board.children[t].focus();
+});
+
+/* ===== 버튼 연결 ===== */
+$("btn-start").addEventListener("click", () => startRound(0, false));
+$("btn-practice").addEventListener("click", () => startRound(0, true));
+$("btn-home").addEventListener("click", goHome);
+$("btn-restart").addEventListener("click", goHome);
+$("btn-again").addEventListener("click", () => startRound(state.stage, state.practice));
+$("btn-next").addEventListener("click", () => {
+  if (state.practice) startRound(0, false);
+  else startRound(Math.min(state.stage + 1, CONFIG.stages.length - 1), false);
+});
+
+applyStrings();
+show("start");
+$("btn-start").focus();
+</script>
+</body>
+</html>

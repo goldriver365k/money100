@@ -1,0 +1,15 @@
+      <form class="calc" data-calc="tip" novalidate>
+        <label>Bill amount ($)<input name="bill" inputmode="decimal" autocomplete="off" placeholder="84.50"></label>
+        <fieldset><legend>Tip</legend>
+          <div class="pills" role="group" aria-label="Tip percent">
+            <button type="button" data-set="tipPct" data-val="15">15%</button>
+            <button type="button" data-set="tipPct" data-val="18">18%</button>
+            <button type="button" data-set="tipPct" data-val="20">20%</button>
+            <button type="button" data-set="tipPct" data-val="25">25%</button>
+          </div>
+          <label>Tip percent (%)<input name="tipPct" inputmode="decimal" value="20" autocomplete="off"></label>
+        </fieldset>
+        <label>Number of people<input name="people" inputmode="numeric" value="1" autocomplete="off"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    

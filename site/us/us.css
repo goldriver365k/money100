@@ -1,0 +1,43 @@
+/* 미국판 생활 계산기: 밝은 바탕, 진한 글자, 큰 입력칸(높이 52px), 본문 18px */
+:root{--bg:#fff8e6;--ink:#14284b;--primary:#14316b;--line:#cfd7e6;--mint:#0f7a66;--soft:#d8f5ec;--focus:#d9480f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:9}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:820px;margin:0 auto;padding:14px 16px 0}
+.brand{font-weight:800;font-size:19px;color:var(--primary)}
+.switch{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:8px 16px 40px}
+h1{font-size:30px;line-height:1.25;margin:14px 0 8px}
+h2{font-size:24px;line-height:1.3;margin:0 0 10px}
+.lead{margin:0 0 14px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 6px 16px rgba(20,40,75,.08);padding:18px 16px;margin:0 0 18px;scroll-margin-top:12px}
+.hint{margin:0 0 12px;color:#2b3d62}
+.opt{font-weight:500;font-size:16px;color:#4a5a7a}
+form.calc{display:grid;gap:14px}
+form.calc[hidden]{display:none}
+label{display:grid;gap:6px;font-weight:700}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+input,select{font:inherit;font-weight:600;min-height:52px;width:100%;padding:0 12px;color:var(--ink);background:#fff;border:2px solid #9aa9c6;border-radius:12px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+.pills,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.pills button,.tabs button{min-height:52px;padding:0 18px;font:inherit;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--primary);border-radius:12px;cursor:pointer}
+.pills button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:var(--primary);color:#fff}
+.tabs{margin-bottom:14px}
+.result{background:var(--soft);border:1px solid #9fdcc9;border-radius:14px;padding:12px 14px;min-height:56px}
+.result:empty{display:none}
+.result .big{font-size:28px;font-weight:800;line-height:1.2}
+.result .big small{display:block;font-size:17px;font-weight:700;color:var(--mint)}
+.result dl{margin:8px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.result dt{font-weight:500}.result dd{margin:0;font-weight:800;text-align:right}
+.result .warn{color:#8a2c0d;font-weight:700}
+.note{font-size:16px;color:#2b3d62;margin:6px 4px 0}
+@media (min-width:760px){h1{font-size:38px}form.calc{grid-template-columns:1fr 1fr}.result,fieldset,.calc>.full{grid-column:1/-1}}
+.hint.full,details.full{grid-column:1/-1}
+.basis{border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.basis summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.basis ul{margin:4px 0 0;padding-left:20px}.basis li{margin:0 0 6px}
+.basis a{color:var(--primary);font-weight:700}

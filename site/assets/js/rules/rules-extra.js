@@ -6,6 +6,13 @@
 const law = (name, article) => `https://www.law.go.kr/법령/${encodeURIComponent(name)}/${encodeURIComponent(article)}`;
 
 export const EXTRA_SOURCES = {
+  npEarlyDelay: { title: '국민연금법 제61조(조기노령연금 — 수급개시연령 5년 전부터, 연 6% 감액)·제62조(연기연금 — 연 7.2% 증액, 최대 5년) 및 부칙(출생연도별 수급개시연령)', url: law('국민연금법', '제61조') },
+  npEarlyDelayNps: { title: '국민연금공단 — 조기노령연금·연기연금 안내 (조기 1개월당 0.5%·최대 30% 감액, 연기 1개월당 0.6%·최대 36% 증액)', url: 'https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do?menuId=MN24001118' },
+  basicPensionAct: { title: '기초연금법 제3조(수급권자)·제5조(기초연금액 산정)·제8조(부부 감액 20%)', url: law('기초연금법', '제3조') },
+  basicPension2026: { title: '보건복지부 — 2026년 기초연금 선정기준액 단독가구 월 247만 원·부부가구 월 395만 2천 원, 기준연금액 월 349,700원 (2026.1.1. 발표)', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148957828' },
+  pensionIncomeTax: { title: '소득세법 제129조 제1항 제5호의2 (연금소득 원천징수 — 70세 미만 5%, 70~79세 4%, 80세 이상 3%, 종신계약 3%)', url: law('소득세법', '제129조') },
+  pensionIncomeNts: { title: '국세청 — 연금소득 원천징수·종합과세·분리과세 안내 (종신계약 3%는 2026.1.1. 이후 연금수령분부터)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888' },
+  pensionSplit: { title: '소득세법 제14조 제3항 제9호·제64조의2 (사적연금 연 1,500만 원 초과 시 종합과세 또는 16.5% 분리과세 선택)', url: law('소득세법', '제64조의2') },
   ueAct: { title: '고용보험법 제40조(구직급여 수급 요건)·제45조(급여 기초 임금일액)·제46조(구직급여일액)', url: law('고용보험법', '제46조') },
   ueDays: { title: '고용보험법 제50조 및 별표 1 (구직급여 소정급여일수 120~270일)', url: law('고용보험법', '제50조') },
   ueCap2026: { title: '고용노동부 — 2026년 구직급여 1일 상한액 68,100원 (고용보험법 시행령 개정), 하한액 = 최저임금 × 80% × 소정근로시간', url: 'https://www.work24.go.kr/' },
@@ -59,6 +66,14 @@ export const EXTRA_SOURCES = {
 
 /** 2026년 추가 기준 */
 export const EXTRA_2026 = {
+  npEarlyDelay: {
+    // 출생연도 [시작, 끝] → 수급개시연령
+    startAges: [[1953, 1956, 61], [1957, 1960, 62], [1961, 1964, 63], [1965, 1968, 64], [1969, 3000, 65]],
+    earlyRate: 0.06, delayRate: 0.072, maxYears: 5,
+    sources: ['npEarlyDelay', 'npEarlyDelayNps', 'roundingAct'],
+  },
+  basicPension: { standardSingle: 2470000, standardCouple: 3952000, basicAmount: 349700, coupleCut: 0.2, minAge: 65, sources: ['basicPensionAct', 'basicPension2026'] },
+  privatePension: { ageRates: [{ under: 70, rate: 0.05 }, { under: 80, rate: 0.04 }, { under: 200, rate: 0.03 }], lifeRate: 0.03, localRate: 0.1, splitThreshold: 15000000, splitRate: 0.165, sources: ['pensionIncomeTax', 'pensionIncomeNts', 'pensionSplit', 'roundingAct'] },
   unemployment: {
     dailyMax: 68100,
     floorRatio: 0.8, // 최저임금 × 80% × 1일 소정근로시간(최대 8시간)

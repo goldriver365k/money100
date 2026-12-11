@@ -784,6 +784,7 @@ a.calc-card:hover .card-btn { background: #fff; color: var(--tone); }
   --cat-tax: #6728cd;    --cat-tax-bg: #f0e8ff;    --cat-tax-line: #d6c2f7;
   /* 지정색 #008B55는 연녹 배경에서 대비 3.94:1이라 작은 글자 기준(4.5:1) 미달 → 같은 계열 #007A4B(4.89:1)로 보정 */
   --cat-realty: #007a4b; --cat-realty-bg: #e1f9ef; --cat-realty-line: #a9e6cc;
+  --cat-senior: #a14a00; --cat-senior-bg: #fff0dc; --cat-senior-line: #f2c78f;
 }
 .home-hero-center { padding: 36px 0 12px; }
 .catalog { margin-top: 12px; }
@@ -797,6 +798,7 @@ a.calc-card:hover .card-btn { background: #fff; color: var(--tone); }
 .chip-labor { --c: var(--cat-labor); --c-bg: var(--cat-labor-bg); --c-line: var(--cat-labor-line); }
 .chip-tax { --c: var(--cat-tax); --c-bg: var(--cat-tax-bg); --c-line: var(--cat-tax-line); }
 .chip-realty { --c: var(--cat-realty); --c-bg: var(--cat-realty-bg); --c-line: var(--cat-realty-line); }
+.chip-senior { --c: var(--cat-senior); --c-bg: var(--cat-senior-bg); --c-line: var(--cat-senior-line); }
 .chip:hover { background: var(--c-bg); }
 .chip[aria-pressed="true"] { background: var(--c-bg); border: 2px solid var(--c); color: var(--c); box-shadow: 0 2px 8px rgb(30 42 90 / 0.12); padding: 7.5px 17.5px; }
 .chip:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
@@ -809,6 +811,7 @@ a.calc-card:hover .card-btn { background: #fff; color: var(--tone); }
 .calc-card .card-cat.cat-labor { background: var(--cat-labor-bg); color: var(--cat-labor); border-color: var(--cat-labor-line); }
 .calc-card .card-cat.cat-tax { background: var(--cat-tax-bg); color: var(--cat-tax); border-color: var(--cat-tax-line); }
 .calc-card .card-cat.cat-realty { background: var(--cat-realty-bg); color: var(--cat-realty); border-color: var(--cat-realty-line); }
+.calc-card .card-cat.cat-senior { background: var(--cat-senior-bg); color: var(--cat-senior); border-color: var(--cat-senior-line); }
 
 /* 카드 크기·높이 통일: 모든 행을 같은 높이로 */
 .calc-grid.calc-grid-2 { grid-auto-rows: 1fr; }
@@ -821,6 +824,7 @@ a.calc-card:hover .card-btn { background: #fff; color: var(--tone); }
 .cat-badge.cat-labor { color: var(--cat-labor); background: var(--cat-labor-bg); border-color: var(--cat-labor-line); }
 .cat-badge.cat-tax { color: var(--cat-tax); background: var(--cat-tax-bg); border-color: var(--cat-tax-line); }
 .cat-badge.cat-realty { color: var(--cat-realty); background: var(--cat-realty-bg); border-color: var(--cat-realty-line); }
+.cat-badge.cat-senior { color: var(--cat-senior); background: var(--cat-senior-bg); border-color: var(--cat-senior-line); }
 .basis-badge { color: var(--text); background: #fff; border-color: var(--border); font-weight: 700; }
 .calc-page .panel, .calc-page .content { background: #fff; color: #1e2a5a; }
 .field .opt { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
@@ -876,6 +880,7 @@ a.calc-card:hover .card-btn { background: #fff; color: var(--tone); }
 .related-link.cat-labor .related-cat { color: var(--cat-labor); background: var(--cat-labor-bg); }
 .related-link.cat-tax .related-cat { color: var(--cat-tax); background: var(--cat-tax-bg); }
 .related-link.cat-realty .related-cat { color: var(--cat-realty); background: var(--cat-realty-bg); }
+.related-link.cat-senior .related-cat { color: var(--cat-senior); background: var(--cat-senior-bg); }
 
 /* ===== 공통 아코디언: 계산 방법 · 실제 예제 · 공식출처 (모든 계산기) =====
    <details class="basis-fold info-fold"> + <summary class="fold-summary"><h2>…</h2><span class="fold-icon"></span></summary>
@@ -975,9 +980,11 @@ html { scroll-padding-top: 84px; }
 .site-header .cat-labor > .nav-cat { color: var(--cat-labor); }
 .site-header .cat-tax > .nav-cat { color: var(--cat-tax); }
 .site-header .cat-realty > .nav-cat { color: var(--cat-realty); }
+.site-header .cat-senior > .nav-cat { color: var(--cat-senior); }
 .site-header .cat-labor.is-open > .nav-cat, .site-header .cat-labor.is-current > .nav-cat { background: var(--cat-labor-bg); }
 .site-header .cat-tax.is-open > .nav-cat, .site-header .cat-tax.is-current > .nav-cat { background: var(--cat-tax-bg); }
 .site-header .cat-realty.is-open > .nav-cat, .site-header .cat-realty.is-current > .nav-cat { background: var(--cat-realty-bg); }
+.site-header .cat-senior.is-open > .nav-cat, .site-header .cat-senior.is-current > .nav-cat { background: var(--cat-senior-bg); }
 .site-header .nav-cat:focus-visible, .site-header .nav-list a:focus-visible, .site-header .nav-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .nav-caret { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
 .has-menu.is-open .nav-caret { transform: rotate(-135deg) translateY(-1px); }
@@ -987,6 +994,7 @@ html { scroll-padding-top: 84px; }
 }
 .cat-tax .nav-panel { left: 50%; transform: translateX(-50%); }
 .cat-realty .nav-panel { left: auto; right: 0; }
+.cat-senior .nav-panel { left: auto; right: 0; }
 .has-menu.is-open .nav-panel { display: block; }
 .nav-panel-title { margin: 0 0 6px 6px; font-size: 0.85rem; font-weight: 800; color: var(--muted); }
 .nav-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
@@ -994,6 +1002,7 @@ html { scroll-padding-top: 84px; }
 .cat-labor .nav-panel a:hover { background: var(--cat-labor-bg); color: var(--cat-labor); }
 .cat-tax .nav-panel a:hover { background: var(--cat-tax-bg); color: var(--cat-tax); }
 .cat-realty .nav-panel a:hover { background: var(--cat-realty-bg); color: var(--cat-realty); }
+.cat-senior .nav-panel a:hover { background: var(--cat-senior-bg); color: var(--cat-senior); }
 .nav-panel .nav-panel-all { margin-top: 8px; justify-content: center; border: 1.5px solid var(--border); font-weight: 800; }
 .nav-toggle { display: none; }
 @media (max-width: 899px) {
@@ -1013,7 +1022,7 @@ html { scroll-padding-top: 84px; }
   .site-header.nav-open .main-nav { display: block; }
   .site-header .nav-list { flex-direction: column; align-items: stretch; gap: 2px; padding: 4px 0 8px; }
   .site-header .nav-list > li > a, .site-header .nav-cat { width: 100%; justify-content: space-between; min-height: 48px; border-radius: 10px; }
-  .nav-panel, .cat-tax .nav-panel, .cat-realty .nav-panel { position: static; transform: none; width: auto; margin: 2px 0 6px; padding: 8px; box-shadow: none; border: 0; }
+  .nav-panel, .cat-tax .nav-panel, .cat-realty .nav-panel, .cat-senior .nav-panel { position: static; transform: none; width: auto; margin: 2px 0 6px; padding: 8px; box-shadow: none; border: 0; }
   .cat-labor .nav-panel { background: var(--cat-labor-bg); }
   .cat-tax .nav-panel { background: var(--cat-tax-bg); }
   .cat-realty .nav-panel { background: var(--cat-realty-bg); }
@@ -1320,3 +1329,7 @@ a.calc-card:hover .card-go, a.calc-card:focus-visible .card-go { background: var
 
 /* 로고: 그라데이션 육각형 (사용자 제공 이미지) */
 .brand-mark { background: url("/assets/icons/logo-mark.png") center / contain no-repeat; border-radius: 0; box-shadow: none; width: 36px; height: 36px; }
+
+/* 나라 바꾸기 링크(헤더): 미국판으로 가는 작은 링크 */
+.lang-link{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;margin-left:auto;margin-right:8px;font-size:.875rem;font-weight:600;color:inherit;border:1px solid currentColor;border-radius:8px;text-decoration:none;opacity:.85}
+.lang-link:hover{opacity:1}

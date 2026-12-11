@@ -1,0 +1,20 @@
+      <div class="tabs" role="tablist" aria-label="Loan type">
+        <button type="button" role="tab" id="tab-mortgage" aria-selected="true" aria-controls="panel-mortgage" data-tab="mortgage">Home (mortgage)</button>
+        <button type="button" role="tab" id="tab-loan" aria-selected="false" aria-controls="panel-loan" data-tab="loan" tabindex="-1">Car or other loan</button>
+      </div>
+      <form class="calc" id="panel-mortgage" role="tabpanel" aria-labelledby="tab-mortgage" data-calc="mortgage" novalidate>
+        <label>Home price ($)<input name="homePrice" inputmode="decimal" autocomplete="off" placeholder="400000"></label>
+        <label>Down payment ($)<input name="downPayment" inputmode="decimal" autocomplete="off" placeholder="80000"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="6.5"></label>
+        <label>Loan length<select name="years"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></label>
+        <label>Property tax (% of price per year) <span class="opt">optional</span><input name="propertyTaxPct" inputmode="decimal" autocomplete="off" placeholder="1.2"></label>
+        <label>Home insurance ($ per year) <span class="opt">optional</span><input name="insuranceYear" inputmode="decimal" autocomplete="off" placeholder="1800"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+      <form class="calc" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" data-calc="loan" hidden novalidate>
+        <label>Loan amount ($)<input name="principal" inputmode="decimal" autocomplete="off" placeholder="25000"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="7"></label>
+        <label>Loan length (years)<input name="years" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    

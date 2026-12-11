@@ -1,0 +1,23 @@
+      <p class="hint">Estimates your paycheck after federal income tax, Social Security and Medicare, using 2026 federal rules. State tax is a rate you enter.</p>
+      <form class="calc" data-calc="paycheck" novalidate>
+        <label>Pay before taxes ($)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="60000"></label>
+        <label>That amount is<select name="basis"><option value="year" selected>Per year (salary)</option><option value="paycheck">Per paycheck</option></select></label>
+        <label>How often are you paid?<select name="frequency"><option value="weekly">Every week</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice a month</option><option value="monthly">Once a month</option></select></label>
+        <label>Tax filing status<select name="status"><option value="single" selected>Single (or married filing separately)</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+        <label>401(k) or other pre-tax retirement ($ per paycheck) <span class="opt">optional</span><input name="retirement" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>Health insurance premium ($ per paycheck, pre-tax) <span class="opt">optional</span><input name="health" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>State and local income tax (% of pay) <span class="opt">optional</span><input name="statePct" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <p class="hint full">No state income tax on wages: AK, FL, NV, NH, SD, TN, TX, WA, WY. In other states, enter your state's rate (check your pay stub).</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>Federal income tax with the 2026 standard deduction and tax brackets (<a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" rel="noopener">IRS</a>).</li>
+            <li>Social Security 6.2% up to $184,500 of pay (<a href="https://www.ssa.gov/cola/factsheets/2026.html" rel="noopener">SSA</a>) and Medicare 1.45%, plus 0.9% on pay above $200,000.</li>
+            <li>Pre-tax 401(k) lowers federal income tax only. Pre-tax health premiums lower income tax and Social Security/Medicare tax.</li>
+            <li>Not included: tax credits (such as the child tax credit), other income, itemized deductions, extra withholding on your W-4, local or state disability taxes, and more than one job. Your real paycheck can differ.</li>
+            <li>Head-of-household 32% bracket top ($256,200) is derived from nearby published figures.</li>
+          </ul>
+        </details>
+      </form>
+    

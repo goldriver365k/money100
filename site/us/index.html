@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Everyday Calculators for Life in the U.S. | HelloLife365</title>
+  <meta name="description" content="Free, easy calculators for everyday life in the U.S.: tip and split the bill, sales tax and discounts, mortgage and car loan payments, hourly and yearly pay, unit conversion, and savings, plus Social Security timing, Medicare Part B costs and required withdrawals.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Everyday Calculators for Life in the U.S.">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/us/us-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to calculators</a>
+  <header class="top">
+    <span class="brand">HelloLife365 · Life Calculator</span>
+    <a class="switch" id="to-korea" href="/?country=kr" lang="ko">한국 버전 · Korea version</a>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Everyday calculators for life in the U.S.</h1>
+    <p class="lead">Pick what you need. Type in your numbers and the answer appears right away.</p>
+
+    <nav class="chips" aria-label="Calculators">
+      <a href="#ss">Social Security</a>
+      <a href="#medicare">Medicare</a>
+      <a href="#rmd">Required withdrawal</a>
+      <a href="#tip">Tip &amp; split</a>
+      <a href="#sales">Sales tax</a>
+      <a href="#units">Units &amp; temperature</a>
+      <a href="#save">Savings</a>
+      <a href="#home">Home &amp; car loan</a>
+      <a href="#pay">Hourly ⇄ yearly pay</a>
+      <a href="#paycheck">Take-home pay</a>
+    </nav>
+
+    <!-- 시니어: 사회보장연금 -->
+    <section class="card" id="ss" aria-labelledby="h-ss">
+      <h2 id="h-ss">Social Security: when to start</h2>
+      <p class="hint">See how much your monthly check changes if you start between age 62 and 70. Find your benefit at full retirement age in your <a href="https://www.ssa.gov/myaccount/" rel="noopener">my Social Security</a> account.</p>
+      <form class="calc" data-calc="ss" novalidate>
+        <label>Year you were born<input name="birthYear" inputmode="numeric" autocomplete="off" placeholder="1960"></label>
+        <label>Monthly benefit at full retirement age ($)<input name="benefit" inputmode="decimal" autocomplete="off" placeholder="2000"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>Starting early reduces the check by 5/9 of 1% per month for the first 36 months and 5/12 of 1% for each month after that. Waiting past full retirement age adds 2/3 of 1% per month (8% a year) until age 70 (<a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html" rel="noopener">SSA</a>, <a href="https://www.ssa.gov/oact/ProgData/ar_drc.html" rel="noopener">SSA delayed credits</a>).</li>
+            <li>Full retirement age is 66 for people born 1943–1954, rising two months a year to 67 for those born in 1960 or later.</li>
+            <li>Amounts are rounded down to the dollar. Yearly cost-of-living increases, taxes on benefits, spouse and survivor benefits are not included.</li>
+            <li>If you work before full retirement age, 2026 benefits are reduced $1 for every $2 you earn above $24,480 (and $1 for every $3 above $65,160 in the year you reach full retirement age) (<a href="https://www.ssa.gov/cola/factsheets/2026.html" rel="noopener">SSA</a>).</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <!-- 시니어: 메디케어 -->
+    <section class="card" id="medicare" aria-labelledby="h-medicare">
+      <h2 id="h-medicare">Medicare Part B cost for the year</h2>
+      <p class="hint">Part B covers doctor visits and outpatient care. Enter what you expect to spend on covered outpatient care in a year (leave blank to see just the premium).</p>
+      <form class="calc" data-calc="medicare" novalidate>
+        <label>Covered outpatient costs for the year ($) <span class="opt">optional</span><input name="spend" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>2026 standard Part B premium $202.90 a month, yearly deductible $283, then you pay 20% of approved costs (<a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles" rel="noopener">CMS</a>).</li>
+            <li>Not included: higher premiums for higher incomes (IRMAA), Part D drug plans, Medigap or Medicare Advantage premiums, and Part A hospital costs (the 2026 hospital deductible is $1,736 per benefit period).</li>
+            <li>There is no yearly limit on Part B costs in Original Medicare. A Medigap or Medicare Advantage plan can change what you pay.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <!-- 시니어: RMD -->
+    <section class="card" id="rmd" aria-labelledby="h-rmd">
+      <h2 id="h-rmd">Required withdrawal from retirement accounts (RMD)</h2>
+      <p class="hint">For traditional IRAs and 401(k)s. Roth IRAs have no required withdrawals during your life.</p>
+      <form class="calc" data-calc="rmd" novalidate>
+        <label>Age you turn this year<input name="age" inputmode="numeric" autocomplete="off" placeholder="75"></label>
+        <label>Account balance on December 31 of last year ($)<input name="balance" inputmode="decimal" autocomplete="off" placeholder="400000"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>Amount = last year-end balance ÷ the divisor from the IRS Uniform Lifetime Table (<a href="https://www.irs.gov/publications/p590b" rel="noopener">IRS Publication 590-B</a>, Table III).</li>
+            <li>Withdrawals start the year you turn 73 (75 if you were born in 1960 or later). The first one can wait until April 1 of the next year.</li>
+            <li>Use a different table if your spouse is the only beneficiary and is more than 10 years younger, or for inherited accounts. With several IRAs you add the amounts; with several 401(k)s each plan is separate.</li>
+            <li>Missing a withdrawal can cost a penalty tax. Check with your account provider.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <!-- 1. 팁 -->
+    <section class="card" id="tip" aria-labelledby="h-tip">
+      <h2 id="h-tip">Tip &amp; split the bill</h2>
+      <form class="calc" data-calc="tip" novalidate>
+        <label>Bill amount ($)<input name="bill" inputmode="decimal" autocomplete="off" placeholder="84.50"></label>
+        <fieldset><legend>Tip</legend>
+          <div class="pills" role="group" aria-label="Tip percent">
+            <button type="button" data-set="tipPct" data-val="15">15%</button>
+            <button type="button" data-set="tipPct" data-val="18">18%</button>
+            <button type="button" data-set="tipPct" data-val="20">20%</button>
+            <button type="button" data-set="tipPct" data-val="25">25%</button>
+          </div>
+          <label>Tip percent (%)<input name="tipPct" inputmode="decimal" value="20" autocomplete="off"></label>
+        </fieldset>
+        <label>Number of people<input name="people" inputmode="numeric" value="1" autocomplete="off"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 2. 판매세 -->
+    <section class="card" id="sales" aria-labelledby="h-sales">
+      <h2 id="h-sales">Sales tax &amp; discount</h2>
+      <p class="hint">Sales tax differs by state and city. Enter the rate shown on your receipt or your local rate.</p>
+      <form class="calc" data-calc="sales" novalidate>
+        <label>Price before tax ($)<input name="price" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Discount (%) <span class="opt">optional</span><input name="discountPct" inputmode="decimal" autocomplete="off" placeholder="20"></label>
+        <label>Sales tax rate (%)<input name="taxPct" inputmode="decimal" autocomplete="off" placeholder="8.25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 5. 단위 -->
+    <section class="card" id="units" aria-labelledby="h-units">
+      <h2 id="h-units">Unit converter</h2>
+      <form class="calc" data-calc="units" novalidate>
+        <label>What are you converting?<select name="category"></select></label>
+        <label>Amount<input name="value" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+        <label>From<select name="from"></select></label>
+        <label>To<select name="to"></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 6. 저축 -->
+    <section class="card" id="save" aria-labelledby="h-save">
+      <h2 id="h-save">Savings growth</h2>
+      <p class="hint">Interest is added every month (monthly compounding).</p>
+      <form class="calc" data-calc="save" novalidate>
+        <label>Starting amount ($)<input name="initial" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+        <label>Add each month ($)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="200"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="4"></label>
+        <label>Years<input name="years" inputmode="decimal" autocomplete="off" placeholder="10"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 3. 주택·자동차 대출 -->
+    <section class="card" id="home" aria-labelledby="h-home">
+      <h2 id="h-home">Home &amp; car loan payment</h2>
+      <div class="tabs" role="tablist" aria-label="Loan type">
+        <button type="button" role="tab" id="tab-mortgage" aria-selected="true" aria-controls="panel-mortgage" data-tab="mortgage">Home (mortgage)</button>
+        <button type="button" role="tab" id="tab-loan" aria-selected="false" aria-controls="panel-loan" data-tab="loan" tabindex="-1">Car or other loan</button>
+      </div>
+      <form class="calc" id="panel-mortgage" role="tabpanel" aria-labelledby="tab-mortgage" data-calc="mortgage" novalidate>
+        <label>Home price ($)<input name="homePrice" inputmode="decimal" autocomplete="off" placeholder="400000"></label>
+        <label>Down payment ($)<input name="downPayment" inputmode="decimal" autocomplete="off" placeholder="80000"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="6.5"></label>
+        <label>Loan length<select name="years"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></label>
+        <label>Property tax (% of price per year) <span class="opt">optional</span><input name="propertyTaxPct" inputmode="decimal" autocomplete="off" placeholder="1.2"></label>
+        <label>Home insurance ($ per year) <span class="opt">optional</span><input name="insuranceYear" inputmode="decimal" autocomplete="off" placeholder="1800"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+      <form class="calc" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" data-calc="loan" hidden novalidate>
+        <label>Loan amount ($)<input name="principal" inputmode="decimal" autocomplete="off" placeholder="25000"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="7"></label>
+        <label>Loan length (years)<input name="years" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 4. 시급/연봉 -->
+    <section class="card" id="pay" aria-labelledby="h-pay">
+      <h2 id="h-pay">Hourly ⇄ yearly pay <span class="opt">before taxes</span></h2>
+      <form class="calc" data-calc="pay" novalidate>
+        <label>I know my<select name="mode"><option value="hourly" selected>Hourly pay ($ per hour)</option><option value="yearly">Yearly pay ($ per year)</option></select></label>
+        <label>Amount ($)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="25"></label>
+        <label>Hours per week<input name="hoursPerWeek" inputmode="decimal" value="40" autocomplete="off"></label>
+        <label>Weeks worked per year<input name="weeksPerYear" inputmode="decimal" value="52" autocomplete="off"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 0. 월급 실수령액 -->
+    <section class="card" id="paycheck" aria-labelledby="h-paycheck">
+      <h2 id="h-paycheck">Take-home pay (paycheck estimate)</h2>
+      <p class="hint">Estimates your paycheck after federal income tax, Social Security and Medicare, using 2026 federal rules. State tax is a rate you enter.</p>
+      <form class="calc" data-calc="paycheck" novalidate>
+        <label>Pay before taxes ($)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="60000"></label>
+        <label>That amount is<select name="basis"><option value="year" selected>Per year (salary)</option><option value="paycheck">Per paycheck</option></select></label>
+        <label>How often are you paid?<select name="frequency"><option value="weekly">Every week</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice a month</option><option value="monthly">Once a month</option></select></label>
+        <label>Tax filing status<select name="status"><option value="single" selected>Single (or married filing separately)</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+        <label>401(k) or other pre-tax retirement ($ per paycheck) <span class="opt">optional</span><input name="retirement" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>Health insurance premium ($ per paycheck, pre-tax) <span class="opt">optional</span><input name="health" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>State and local income tax (% of pay) <span class="opt">optional</span><input name="statePct" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <p class="hint full">No state income tax on wages: AK, FL, NV, NH, SD, TN, TX, WA, WY. In other states, enter your state's rate (check your pay stub).</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>Federal income tax with the 2026 standard deduction and tax brackets (<a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" rel="noopener">IRS</a>).</li>
+            <li>Social Security 6.2% up to $184,500 of pay (<a href="https://www.ssa.gov/cola/factsheets/2026.html" rel="noopener">SSA</a>) and Medicare 1.45%, plus 0.9% on pay above $200,000.</li>
+            <li>Pre-tax 401(k) lowers federal income tax only. Pre-tax health premiums lower income tax and Social Security/Medicare tax.</li>
+            <li>Not included: tax credits (such as the child tax credit), other income, itemized deductions, extra withholding on your W-4, local or state disability taxes, and more than one job. Your real paycheck can differ.</li>
+            <li>Head-of-household 32% bracket top ($256,200) is derived from nearby published figures.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <p class="note">These are estimates for general information only. Real bills, taxes, rates and fees can differ. This page is not tax, legal, or financial advice.</p>
+  </main>
+</body>
+</html>
