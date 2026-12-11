@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Mehrwertsteuer Rechner: 19 % und 7 % | HelloLife365</title>
+  <meta name="description" content="Mehrwertsteuer schnell berechnen: Netto zu Brutto und Brutto zu Netto mit 19 % oder 7 %. Kostenlos und einfach.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mehrwertsteuer Rechner: 19 % und 7 % | HelloLife365">
+  <meta property="og:description" content="Mehrwertsteuer schnell berechnen: Netto zu Brutto und Brutto zu Netto mit 19 % oder 7 %. Kostenlos und einfach.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/de/de-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="top">
+    <a class="brand" href="/de">HelloLife365 · Lebensrechner</a>
+  </header>
+  <nav class="cat-nav" aria-label="Rechner-Kategorien">
+    <a href="/de">Alle Rechner</a>
+    <a href="/de#seniors">Senioren</a>
+    <a href="/de#work">Arbeit & Lohn</a>
+    <a href="/de#home" aria-current="page">Haus & Geld</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/de">Alle Rechner</a> › <a href="/de#home">Haus & Geld</a></p>
+    <p class="badges"><span class="badge cat-home">Haus & Geld</span><span class="badge plain">Regeln in Deutschland 2026</span></p>
+    <h1>Mehrwertsteuer berechnen</h1>
+    <p class="lead">Betrag eingeben, Steuersatz wählen, fertig.</p>
+
+    <section class="card" id="calc" aria-label="Mehrwertsteuer berechnen">
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Richtung</legend>
+          <div class="pills" role="group" aria-label="Richtung">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Netto → Brutto</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Brutto → Netto</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Betrag (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Steuersatz<select name="rate"><option value="19" selected>19 % (Regelsatz)</option><option value="7">7 % (ermäßigt)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Grundlage der Berechnung</summary>
+          <ul>
+            <li>Die Mehrwertsteuer beträgt 19 % (Regelsatz) oder 7 % (ermäßigt, z. B. für viele Lebensmittel und Bücher).</li>
+            <li>Beträge werden auf Cent gerundet.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">So geht es</h2>
+      <ol>
+        <li>Wählen Sie die Richtung.</li>
+        <li>Geben Sie den Betrag ein und wählen Sie den Steuersatz.</li>
+        <li>Lesen Sie Netto, Steuer und Brutto ab.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Beispiel</h2>
+      <p>100 € netto mit 19 % Mehrwertsteuer: 19,00 € Steuer, 119,00 € brutto.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Häufige Fragen</h2>
+      <details class="faq"><summary>Wann gilt 7 %?</summary><p>Zum Beispiel für viele Lebensmittel, Bücher und Zeitungen.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Ähnliche Rechner</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/de/baukredit"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Haus & Geld</span><span class="us-card-title">Baukredit-Rechner</span><span class="us-card-desc">Monatliche Rate für Immobilienkredit aus Kaufpreis, Eigenkapital, Zins und Laufzeit.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/de/stundenlohn"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="us-card-body"><span class="us-card-cat">Arbeit & Lohn</span><span class="us-card-title">Stundenlohn und Monatsgehalt umrechnen</span><span class="us-card-desc">Stundenlohn in Monatsgehalt umrechnen oder umgekehrt, mit Mindestlohn-Vergleich.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/de/sparplan"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">Haus & Geld</span><span class="us-card-title">Sparplan-Rechner</span><span class="us-card-desc">Sehen Sie, wie Ihr Erspartes mit monatlicher Sparrate und Zinsen wächst.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Alle Ergebnisse sind Schätzungen. Maßgeblich sind die Angaben der Deutschen Rentenversicherung, des Finanzamts und Ihrer Bank. Dies ist keine Rechts-, Steuer- oder Finanzberatung.</p>
+  </main>
+</body>
+</html>

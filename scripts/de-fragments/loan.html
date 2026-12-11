@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="loan" novalidate>
+        <label>Kaufpreis (€)<input name="price" inputmode="numeric" autocomplete="off" placeholder="300000"></label>
+        <label>Eigenkapital (€)<input name="down" inputmode="numeric" autocomplete="off" placeholder="60000"></label>
+        <label>Zinssatz (% pro Jahr)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3.5"></label>
+        <label>Laufzeit (Jahre)<input name="years" inputmode="numeric" autocomplete="off" value="25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Grundlage der Berechnung</summary>
+          <ul>
+            <li>Annuitätendarlehen: Jeden Monat wird dieselbe Rate gezahlt. Der Zinssatz gilt als fest.</li>
+            <li>Nebenkosten (Notar, Grunderwerbsteuer, Makler) sind nicht enthalten. Konditionen bitte bei der Bank erfragen.</li>
+          </ul>
+        </details>
+      </form>

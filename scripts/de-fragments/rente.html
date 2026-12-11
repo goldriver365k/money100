@@ -1,0 +1,15 @@
+      <form class="calc" data-calc="rente" novalidate>
+        <label>Entgeltpunkte (laut Rentenauskunft)<input name="points" inputmode="decimal" autocomplete="off" placeholder="40"></label>
+        <label>Geburtsjahr<input name="birthYear" inputmode="numeric" autocomplete="off" placeholder="1962"></label>
+        <label>Rentenbeginn mit … Jahren (63–70)<input name="startAge" inputmode="numeric" autocomplete="off" value="67"></label>
+        <p class="hint full">Entgeltpunkte finden Sie in Ihrer Renteninformation der Deutschen Rentenversicherung. Eine Rente vor der Regelaltersgrenze ist erst ab 63 und mit 35 Versicherungsjahren möglich.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Grundlage der Berechnung</summary>
+          <ul>
+            <li>Monatsrente (brutto) ＝ Entgeltpunkte × Zugangsfaktor × aktueller Rentenwert. Der aktuelle Rentenwert beträgt seit 1. Juli 2026 42,52 € (<a href="https://www.deutsche-rentenversicherung.de/" rel="noopener">Deutsche Rentenversicherung</a>).</li>
+            <li>Vorzeitiger Rentenbeginn: 0,3 % Abschlag je Monat, dauerhaft. Späterer Beginn: 0,5 % Zuschlag je Monat.</li>
+            <li>Nicht enthalten: Beiträge zur Kranken- und Pflegeversicherung sowie Steuern. Die Auszahlung ist daher niedriger als der Bruttobetrag.</li>
+          </ul>
+        </details>
+      </form>
