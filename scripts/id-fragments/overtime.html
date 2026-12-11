@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>Upah sebulan (Rp)<input name="monthly" inputmode="numeric" autocomplete="off" placeholder="5190000"></label>
+        <label>Jam lembur per hari (maksimal 4)<input name="hoursPerDay" inputmode="decimal" autocomplete="off" placeholder="3"></label>
+        <label>Jumlah hari lembur dalam sebulan<input name="days" inputmode="numeric" autocomplete="off" placeholder="10"></label>
+        <p class="hint full">Hanya untuk lembur pada hari kerja. Lembur di hari libur punya pengali lain.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Dasar perhitungan</summary>
+          <ul>
+            <li>Menurut PP 35/2021: upah lembur per jam = 1/173 × upah sebulan. Jam lembur pertama dibayar 1,5 kali, jam berikutnya 2 kali.</li>
+            <li>Lembur paling lama 4 jam sehari. Upah sebulan yang dipakai adalah upah pokok dan tunjangan tetap. Cek dengan perusahaan Anda.</li>
+          </ul>
+        </details>
+      </form>

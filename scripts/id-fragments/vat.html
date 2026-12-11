@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Arah perhitungan</legend>
+          <div class="pills" role="group" aria-label="Arah perhitungan">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Tanpa PPN → dengan PPN</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Dengan PPN → tanpa PPN</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Jumlah (Rp)<input name="amount" inputmode="numeric" autocomplete="off" placeholder="1000000"></label>
+        <label>Tarif PPN<select name="rate"><option value="11" selected>11 % (barang dan jasa umum)</option><option value="12">12 % (barang mewah)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Dasar perhitungan</summary>
+          <ul>
+            <li>Tarif PPN menurut undang-undang adalah 12 %. Untuk barang dan jasa non-mewah, dasar pengenaan pajaknya 11/12 dari harga sehingga tarif efektifnya 11 % (PMK 131/2024). Barang mewah dikenai 12 % penuh.</li>
+            <li>Sebagian barang dan jasa dibebaskan dari PPN. Periksa ketentuan di <a href="https://www.pajak.go.id/" rel="noopener">pajak.go.id</a>.</li>
+          </ul>
+        </details>
+      </form>

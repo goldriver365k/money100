@@ -95,6 +95,12 @@ export const PAGES = [
   { path: '/vn/tien-lam-them-gio', file: 'vn/tien-lam-them-gio/index.html', priority: '0.6', public: true },
   { path: '/vn/vay-mua-nha', file: 'vn/vay-mua-nha/index.html', priority: '0.6', public: true },
   { path: '/vn/tiet-kiem', file: 'vn/tiet-kiem/index.html', priority: '0.6', public: true },
+  { path: '/id', file: 'id/index.html', priority: '0.7', public: true },
+  { path: '/id/usia-pensiun', file: 'id/usia-pensiun/index.html', priority: '0.6', public: true },
+  { path: '/id/lembur', file: 'id/lembur/index.html', priority: '0.6', public: true },
+  { path: '/id/kpr', file: 'id/kpr/index.html', priority: '0.6', public: true },
+  { path: '/id/ppn', file: 'id/ppn/index.html', priority: '0.6', public: true },
+  { path: '/id/tabungan', file: 'id/tabungan/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
