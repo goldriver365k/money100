@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Simulateur d’épargne avec intérêts composés | HelloLife365</title>
+  <meta name="description" content="Calculez comment votre épargne grandit avec des versements mensuels et des intérêts composés. Gratuit et simple.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulateur d’épargne avec intérêts composés | HelloLife365">
+  <meta property="og:description" content="Calculez comment votre épargne grandit avec des versements mensuels et des intérêts composés. Gratuit et simple.">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/fr/fr-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="/fr">HelloLife365 · Calculateurs du quotidien</a>
+  </header>
+  <nav class="cat-nav" aria-label="Catégories de calculateurs">
+    <a href="/fr">Tous les calculateurs</a>
+    <a href="/fr#seniors">Seniors</a>
+    <a href="/fr#work">Travail et salaire</a>
+    <a href="/fr#home" aria-current="page">Logement et argent</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/fr">Tous les calculateurs</a> › <a href="/fr#home">Logement et argent</a></p>
+    <p class="badges"><span class="badge cat-home">Logement et argent</span><span class="badge plain">Règles en France 2026</span></p>
+    <h1>Épargne : comment votre argent grandit</h1>
+    <p class="lead">Saisissez le capital, le versement mensuel, le taux et les années.</p>
+
+    <section class="card" id="calc" aria-label="Simulateur d’épargne">
+      <form class="calc" data-calc="save" novalidate>
+        <label>Capital de départ (€)<input name="initial" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+        <label>Versement mensuel (€)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="200"></label>
+        <label>Taux annuel (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3"></label>
+        <label>Années<input name="years" inputmode="decimal" autocomplete="off" placeholder="10"></label>
+        <p class="hint full">Les intérêts sont ajoutés chaque mois. Impôts et prélèvements sociaux non inclus.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Mode d’emploi</h2>
+      <ol>
+        <li>Saisissez le capital et le versement mensuel.</li>
+        <li>Saisissez le taux annuel et les années.</li>
+        <li>Lisez le capital final et les intérêts.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Exemple</h2>
+      <p>10 000 € plus 200 € par mois à 3 % pendant 10 ans donnent environ 41 442 € (versé : 34 000 €).</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Questions fréquentes</h2>
+      <details class="faq"><summary>Les impôts sont-ils inclus ?</summary><p>Non. Les intérêts peuvent être imposables selon le placement.</p></frtails>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Calculateurs associés</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/fr/credit-immobilier"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Logement et argent</span><span class="us-card-title">Calculateur de prêt immobilier</span><span class="us-card-desc">Calculez la mensualité de votre prêt selon le prix, l’apport, le taux et la durée.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/fr/retraite-surcote-decote"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="us-card-body"><span class="us-card-cat">Seniors</span><span class="us-card-title">Retraite : décote et surcote</span><span class="us-card-desc">Voyez de combien baisse ou monte votre pension si vous partez avant ou après le taux plein.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/fr/tva"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Logement et argent</span><span class="us-card-title">Calculatrice de TVA</span><span class="us-card-desc">Calculez le prix HT ou TTC avec la TVA à 20 %, 10 %, 5,5 % ou 2,1 %.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Tous les résultats sont des estimations. Seuls font foi les chiffres officiels de l’Assurance retraite, de l’administration fiscale et de votre banque. Ceci n’est pas un conseil juridique, fiscal ou financier.</p>
+  </main>
+</body>
+</html>

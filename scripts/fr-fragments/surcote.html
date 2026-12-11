@@ -1,0 +1,22 @@
+      <form class="calc" data-calc="surcote" novalidate>
+        <fieldset><legend>Ma situation</legend>
+          <div class="pills" role="group" aria-label="Situation">
+            <button type="button" data-set="mode" data-val="decote" aria-pressed="true">Départ avant le taux plein (décote)</button>
+            <button type="button" data-set="mode" data-val="surcote" aria-pressed="false">Départ plus tard (surcote)</button>
+          </div>
+          <input type="hidden" name="mode" value="decote">
+        </fieldset>
+        <label>Pension mensuelle de base à taux plein (€)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="1200"></label>
+        <label>Nombre de trimestres (0 à 20 pour la décote)<input name="quarters" inputmode="numeric" autocomplete="off" placeholder="4"></label>
+        <p class="hint full">Décote : trimestres qu’il vous manque pour le taux plein. Surcote : trimestres travaillés après l’âge légal et au-delà de la durée requise. Votre relevé de carrière et votre âge légal figurent sur info-retraite.fr.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base du calcul</summary>
+          <ul>
+            <li>Décote : 0,625 % de la pension par trimestre manquant, au maximum 20 trimestres (12,5 %).</li>
+            <li>Surcote : 1,25 % de la pension par trimestre supplémentaire.</li>
+            <li>L’âge légal dépend de votre année de naissance. Il est de 62 ans et 9 mois pour la génération 1964 (loi de financement de la Sécurité sociale pour 2026, qui suspend la réforme de 2023). Vérifiez votre cas sur <a href="https://www.info-retraite.fr/" rel="noopener">info-retraite.fr</a>.</li>
+            <li>Montants bruts, avant prélèvements sociaux. Les règles de calcul d’une pension complémentaire (Agirc-Arrco) ne sont pas incluses.</li>
+          </ul>
+        </details>
+      </form>

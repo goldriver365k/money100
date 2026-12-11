@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="wage" novalidate>
+        <fieldset><legend>Je connais</legend>
+          <div class="pills" role="group" aria-label="Sens">
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="true">Le salaire mensuel</button>
+            <button type="button" data-set="mode" data-val="hourly" aria-pressed="false">Le taux horaire</button>
+          </div>
+          <input type="hidden" name="mode" value="monthly">
+        </fieldset>
+        <label>Montant brut (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="2000"></label>
+        <label>Heures par semaine<input name="hoursPerWeek" inputmode="decimal" autocomplete="off" value="35"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base du calcul</summary>
+          <ul>
+            <li>Heures par mois ＝ heures par semaine × 52 ÷ 12. À 35 heures : environ 151,67 heures par mois.</li>
+            <li>Montants bruts, avant cotisations sociales. Le SMIC est révisé régulièrement : consultez <a href="https://www.service-public.fr/" rel="noopener">service-public.fr</a> pour le montant en vigueur.</li>
+          </ul>
+        </details>
+      </form>

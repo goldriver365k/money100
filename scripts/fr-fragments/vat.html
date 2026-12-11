@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Sens du calcul</legend>
+          <div class="pills" role="group" aria-label="Sens du calcul">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">HT → TTC</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">TTC → HT</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Montant (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Taux de TVA<select name="rate"><option value="20" selected>20 % (normal)</option><option value="10">10 % (intermédiaire)</option><option value="5.5">5,5 % (réduit)</option><option value="2.1">2,1 % (particulier)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base du calcul</summary>
+          <ul>
+            <li>Taux de TVA en France métropolitaine : 20 % normal, 10 % intermédiaire (restauration, travaux de rénovation…), 5,5 % réduit (alimentation, livres…), 2,1 % particulier (médicaments remboursables…).</li>
+            <li>Les montants sont arrondis au centime. Vérifiez le taux de votre produit sur le site des impôts.</li>
+          </ul>
+        </details>
+      </form>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Calcul décote et surcote retraite 2026 | HelloLife365</title>
+  <meta name="description" content="Calculez la décote (0,625 % par trimestre manquant) ou la surcote (1,25 % par trimestre supplémentaire) sur votre pension de retraite. Gratuit et simple.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calcul décote et surcote retraite 2026 | HelloLife365">
+  <meta property="og:description" content="Calculez la décote (0,625 % par trimestre manquant) ou la surcote (1,25 % par trimestre supplémentaire) sur votre pension de retraite. Gratuit et simple.">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/fr/fr-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="/fr">HelloLife365 · Calculateurs du quotidien</a>
+  </header>
+  <nav class="cat-nav" aria-label="Catégories de calculateurs">
+    <a href="/fr">Tous les calculateurs</a>
+    <a href="/fr#seniors" aria-current="page">Seniors</a>
+    <a href="/fr#work">Travail et salaire</a>
+    <a href="/fr#home">Logement et argent</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/fr">Tous les calculateurs</a> › <a href="/fr#seniors">Seniors</a></p>
+    <p class="badges"><span class="badge cat-seniors">Seniors</span><span class="badge plain">Règles en France 2026</span></p>
+    <h1>Retraite : décote et surcote</h1>
+    <p class="lead">Indiquez votre pension à taux plein et le nombre de trimestres. Vous voyez la nouvelle pension.</p>
+
+    <section class="card" id="calc" aria-label="Retraite : décote et surcote">
+      <form class="calc" data-calc="surcote" novalidate>
+        <fieldset><legend>Ma situation</legend>
+          <div class="pills" role="group" aria-label="Situation">
+            <button type="button" data-set="mode" data-val="decote" aria-pressed="true">Départ avant le taux plein (décote)</button>
+            <button type="button" data-set="mode" data-val="surcote" aria-pressed="false">Départ plus tard (surcote)</button>
+          </div>
+          <input type="hidden" name="mode" value="decote">
+        </fieldset>
+        <label>Pension mensuelle de base à taux plein (€)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="1200"></label>
+        <label>Nombre de trimestres (0 à 20 pour la décote)<input name="quarters" inputmode="numeric" autocomplete="off" placeholder="4"></label>
+        <p class="hint full">Décote : trimestres qu’il vous manque pour le taux plein. Surcote : trimestres travaillés après l’âge légal et au-delà de la durée requise. Votre relevé de carrière et votre âge légal figurent sur info-retraite.fr.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base du calcul</summary>
+          <ul>
+            <li>Décote : 0,625 % de la pension par trimestre manquant, au maximum 20 trimestres (12,5 %).</li>
+            <li>Surcote : 1,25 % de la pension par trimestre supplémentaire.</li>
+            <li>L’âge légal dépend de votre année de naissance. Il est de 62 ans et 9 mois pour la génération 1964 (loi de financement de la Sécurité sociale pour 2026, qui suspend la réforme de 2023). Vérifiez votre cas sur <a href="https://www.info-retraite.fr/" rel="noopener">info-retraite.fr</a>.</li>
+            <li>Montants bruts, avant prélèvements sociaux. Les règles de calcul d’une pension complémentaire (Agirc-Arrco) ne sont pas incluses.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Mode d’emploi</h2>
+      <ol>
+        <li>Choisissez : départ avant le taux plein (décote) ou plus tard (surcote).</li>
+        <li>Saisissez votre pension mensuelle de base à taux plein et le nombre de trimestres.</li>
+        <li>Lisez la pension mensuelle et la différence.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Exemple</h2>
+      <p>Pension de 1 200 € à taux plein : avec 4 trimestres manquants, la décote est de 2,5 % et la pension passe à 1 170,00 €. Avec 4 trimestres de surcote (+5 %), elle passe à 1 260,00 €.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Questions fréquentes</h2>
+      <details class="faq"><summary>Quel est mon âge légal ?</summary><p>Il dépend de votre année de naissance. Pour la génération 1964, il est de 62 ans et 9 mois depuis la suspension de la réforme. Consultez info-retraite.fr pour votre cas.</p></frtails>
+      <details class="faq"><summary>La décote est-elle définitive ?</summary><p>Oui, elle s’applique à vie sur la pension de base.</p></frtails>
+      <details class="faq"><summary>Cela inclut-il la retraite complémentaire ?</summary><p>Non. Seule la pension de base est calculée ici.</p></frtails>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Calculateurs associés</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/fr/salaire-horaire"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="us-card-body"><span class="us-card-cat">Travail et salaire</span><span class="us-card-title">Salaire horaire et mensuel</span><span class="us-card-desc">Passez du salaire mensuel au taux horaire, ou l’inverse.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/fr/epargne"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">Logement et argent</span><span class="us-card-title">Simulateur d’épargne</span><span class="us-card-desc">Voyez comment votre épargne grandit avec des versements mensuels et des intérêts.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/fr/credit-immobilier"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Logement et argent</span><span class="us-card-title">Calculateur de prêt immobilier</span><span class="us-card-desc">Calculez la mensualité de votre prêt selon le prix, l’apport, le taux et la durée.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Tous les résultats sont des estimations. Seuls font foi les chiffres officiels de l’Assurance retraite, de l’administration fiscale et de votre banque. Ceci n’est pas un conseil juridique, fiscal ou financier.</p>
+  </main>
+</body>
+</html>
