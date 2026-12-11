@@ -256,6 +256,7 @@ const NAV_ICON_OF = {
   'social-insurance': 'shield', 'comprehensive-income-tax': 'doc', vat: 'receipt', 'year-end-tax': 'receipt', 'freelancer-tax': 'percent',
   'income-tax': 'doc', 'health-insurance': 'shield', 'national-pension': 'shield', 'gift-tax': 'gift', 'inheritance-tax': 'doc',
   'loan-interest': 'loan', 'acquisition-tax': 'house', 'capital-gains-tax': 'house', 'brokerage-fee': 'key', 'rent-conversion': 'swap',
+  'basic-pension': 'heart', 'private-pension-tax': 'percent', 'early-delayed-pension': 'clock',
   'dsr-limit': 'gauge', 'property-tax': 'house', pyeong: 'ruler', 'subscription-points': 'star', 'jeonse-safety': 'alert',
 };
 
@@ -367,7 +368,7 @@ async function page(spec) {
   <meta property="og:image" content="/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="생활계산서 — 급여·세금·부동산 계산기 30종">
+  <meta property="og:image:alt" content="생활계산서 — 급여·세금·부동산·시니어 계산기 33종">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#2563e2">
   <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
@@ -601,11 +602,42 @@ ${cards}
     <!-- top:end -->`;
 }
 
+function seniorHtml() {
+  const list = CATALOG.filter((c) => c.cat === 'senior' && c.slug);
+  const cards = list.map((c) => `        <li class="top-item cat-senior">
+          <a class="top-card" href="/${c.slug}">
+            <span class="top-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[NAV_ICON_OF[c.slug]] ?? NAV_ICONS.doc}</svg></span>
+            <span class="top-body">
+              <span class="top-cat">${CATEGORIES.senior}</span>
+              <h3 class="top-title">${esc(c.name)}</h3>
+              <span class="top-desc">${esc(c.desc)}</span>
+            </span>
+            <span class="top-btn">계산하기</span>
+          </a>
+        </li>`).join('\n');
+  return `<!-- senior:start -->
+    <section class="top-calcs senior-calcs" id="senior-calcs" aria-labelledby="senior-title">
+      <h2 id="senior-title" class="section-title">시니어 계산기 <span class="section-count">${list.length}종</span></h2>
+      <p class="section-sub">연금과 노후 생활에 필요한 계산을 모았습니다.</p>
+      <ul class="top-grid">
+${cards}
+      </ul>
+    </section>
+    <!-- senior:end -->`;
+}
+
 const homePath = path.join(ROOT, 'site/index.html');
 let home = fs.readFileSync(homePath, 'utf8');
 const live = CATALOG.filter((c) => c.slug).length;
 home = home.replace(/<!-- top:start -->[\s\S]*<!-- top:end -->/, topHtml());
+home = home.replace(/\n?[ ]*<!-- senior:start -->[\s\S]*<!-- senior:end -->/, '');
+home = home.replace('<!-- top:end -->', `<!-- top:end -->\n\n    ${seniorHtml()}`);
+home = home.replace(/(전체 계산기 <span class="section-count">)[^<]*(<\/span>)/, `$1${CATALOG.filter((c) => c.slug).length}종$2`);
 home = home.replace(/<!-- catalog:start -->[\s\S]*<!-- catalog:end -->/, `<!-- catalog:start -->\n${catalogHtml()}\n          <!-- catalog:end -->`);
 home = home.replace(/(<p class="calc-count" id="calc-count"[^>]*>)[^<]*(<\/p>)/, `$1계산기 ${CATALOG.length}개${CATALOG.length - live ? ` · 준비 중 ${CATALOG.length - live}개` : ''}$2`);
+{
+  const n = CATALOG.filter((c) => c.slug).length;
+  home = home.replace(/급여·세금·부동산(·시니어)? 계산기 \d+종/g, `급여·세금·부동산·시니어 계산기 ${n}종`).replace(/계산기 \d+종(은|을)/g, `계산기 ${n}종$1`);
+}
 fs.writeFileSync(homePath, home);
 console.log(`홈 카드 ${CATALOG.length}개 (이용 가능 ${live}개)`);

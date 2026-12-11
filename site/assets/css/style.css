@@ -1026,6 +1026,7 @@ html { scroll-padding-top: 84px; }
   .cat-labor .nav-panel { background: var(--cat-labor-bg); }
   .cat-tax .nav-panel { background: var(--cat-tax-bg); }
   .cat-realty .nav-panel { background: var(--cat-realty-bg); }
+  .cat-senior .nav-panel { background: var(--cat-senior-bg); }
   .nav-panel-title { display: none; }
   .nav-panel .nav-panel-all { background: #fff; }
 }
@@ -1049,6 +1050,7 @@ html { scroll-padding-top: 84px; }
 .top-item.cat-labor .top-card { --c: var(--cat-labor); --c-bg: var(--cat-labor-bg); }
 .top-item.cat-tax .top-card { --c: var(--cat-tax); --c-bg: var(--cat-tax-bg); }
 .top-item.cat-realty .top-card { --c: var(--cat-realty); --c-bg: var(--cat-realty-bg); }
+.top-item.cat-senior .top-card { --c: var(--cat-senior); --c-bg: var(--cat-senior-bg); }
 .top-card:hover { border-color: var(--c); box-shadow: 0 10px 24px rgb(30 42 90 / 0.1); transform: translateY(-2px); }
 .top-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .top-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--c-bg); color: var(--c); }
@@ -1084,10 +1086,12 @@ html { scroll-padding-top: 84px; }
 .side-other .cat-labor { color: var(--cat-labor); }
 .side-other .cat-tax { color: var(--cat-tax); }
 .side-other .cat-realty { color: var(--cat-realty); }
+.side-other .cat-senior { color: var(--cat-senior); }
 .side-other a:hover { background: var(--surface); }
 .calc-sidebar.cat-labor, .calc-switcher.cat-labor { --c: var(--cat-labor); --c-bg: var(--cat-labor-bg); --c-line: var(--cat-labor-line); }
 .calc-sidebar.cat-tax, .calc-switcher.cat-tax { --c: var(--cat-tax); --c-bg: var(--cat-tax-bg); --c-line: var(--cat-tax-line); }
 .calc-sidebar.cat-realty, .calc-switcher.cat-realty { --c: var(--cat-realty); --c-bg: var(--cat-realty-bg); --c-line: var(--cat-realty-line); }
+.calc-sidebar.cat-senior, .calc-switcher.cat-senior { --c: var(--cat-senior); --c-bg: var(--cat-senior-bg); --c-line: var(--cat-senior-line); }
 .side-list a:focus-visible, .side-other a:focus-visible, .breadcrumb a:focus-visible, .calc-switcher summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* 모바일·태블릿: 상단 선택 메뉴 */
@@ -1111,10 +1115,11 @@ html { scroll-padding-top: 84px; }
 .has-menu.cat-labor { --c: var(--cat-labor); --c-bg: var(--cat-labor-bg); --c-line: var(--cat-labor-line); }
 .has-menu.cat-tax { --c: var(--cat-tax); --c-bg: var(--cat-tax-bg); --c-line: var(--cat-tax-line); }
 .has-menu.cat-realty { --c: var(--cat-realty); --c-bg: var(--cat-realty-bg); --c-line: var(--cat-realty-line); }
+.has-menu.cat-senior { --c: var(--cat-senior); --c-bg: var(--cat-senior-bg); --c-line: var(--cat-senior-line); }
 .nav-panel { width: 620px; padding: 16px; border-top: 4px solid var(--c); }
 .nav-panel-title { color: var(--c); }
 .nav-panel ul { gap: 8px; }
-.nav-panel ul a, .cat-labor .nav-panel ul a, .cat-tax .nav-panel ul a, .cat-realty .nav-panel ul a {
+.nav-panel ul a, .cat-labor .nav-panel ul a, .cat-tax .nav-panel ul a, .cat-realty .nav-panel ul a, .cat-senior .nav-panel ul a {
   align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff;
   transition: border-color .15s, background-color .15s, transform .15s;
 }
@@ -1173,6 +1178,7 @@ html { scroll-padding-top: 84px; }
 .cat-labor { --c: var(--cat-labor); --c-bg: var(--cat-labor-bg); --c-line: var(--cat-labor-line); }
 .cat-tax { --c: var(--cat-tax); --c-bg: var(--cat-tax-bg); --c-line: var(--cat-tax-line); }
 .cat-realty { --c: var(--cat-realty); --c-bg: var(--cat-realty-bg); --c-line: var(--cat-realty-line); }
+.cat-senior { --c: var(--cat-senior); --c-bg: var(--cat-senior-bg); --c-line: var(--cat-senior-line); }
 
 /* 전체 계산기 카드: 흰 바탕 + 분야 색 아이콘·버튼 (차분하게, 위 '많이 찾는 계산기'보다 한 단계 아래) */
 .calc-grid.calc-grid-2 { gap: 12px; grid-auto-rows: auto; }
@@ -1185,7 +1191,7 @@ a.calc-card:hover { color: var(--text); background: var(--surface); border-color
 a.calc-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .card-ico { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--c-bg); color: var(--c); }
 .card-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.calc-card .card-cat, .calc-card .card-cat.cat-labor, .calc-card .card-cat.cat-tax, .calc-card .card-cat.cat-realty {
+.calc-card .card-cat, .calc-card .card-cat.cat-labor, .calc-card .card-cat.cat-tax, .calc-card .card-cat.cat-realty, .calc-card .card-cat.cat-senior {
   display: inline; padding: 0; border: 0; background: none; color: var(--c); font-size: .8rem; font-weight: 800;
 }
 .calc-card h3.card-title { margin: 0; color: var(--text); font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
@@ -1234,6 +1240,7 @@ a.calc-card:hover .card-btn { background: var(--c); border-color: var(--c); colo
     --cat-labor: #8fb4ff; --cat-labor-bg: #1b2a57; --cat-labor-line: #34509a;
     --cat-tax: #c4a6ff;   --cat-tax-bg: #2a1f55;   --cat-tax-line: #5a43a0;
     --cat-realty: #5fd6a6; --cat-realty-bg: #10352b; --cat-realty-line: #2a7a5e;
+    --cat-senior: #ffb866; --cat-senior-bg: #3a2a12; --cat-senior-line: #8a5a1c;
   }
   :root:not([data-theme="light"]) .nav-toggle { background: var(--surface); border-color: var(--border); }
   :root:not([data-theme="light"]) .nav-toggle-bars, :root:not([data-theme="light"]) .nav-toggle-bars::before, :root:not([data-theme="light"]) .nav-toggle-bars::after { background: var(--text); }
@@ -1333,3 +1340,8 @@ a.calc-card:hover .card-go, a.calc-card:focus-visible .card-go { background: var
 /* 나라 바꾸기 링크(헤더): 미국판으로 가는 작은 링크 */
 .lang-link{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;margin-left:auto;margin-right:8px;font-size:.875rem;font-weight:600;color:inherit;border:1px solid currentColor;border-radius:8px;text-decoration:none;opacity:.85}
 .lang-link:hover{opacity:1}
+
+/* 시니어 계산기 구역 (많이 찾는 계산기 바로 아래) */
+.senior-calcs { margin-top: 28px; }
+.senior-calcs .section-count { color: var(--cat-senior); }
+.section-sub { margin: -6px 0 14px; color: var(--muted); font-size: 0.95rem; }

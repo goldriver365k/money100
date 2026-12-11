@@ -120,10 +120,10 @@ describe('운영 도메인 설정', () => {
     const p = build(['--production']); p.run();
     assert.equal(p.read('robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: Yeti\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
     const home = p.read('index.html');
-    const D = '급여 실수령액, 퇴직금, 4대보험, 부가세, 대출이자, 부동산 세금까지! 생활에 필요한 계산기 30종을 무료로 이용하세요.';
+    const D = '급여 실수령액, 퇴직금, 4대보험, 부가세, 대출이자, 부동산 세금까지! 생활에 필요한 계산기 33종을 무료로 이용하세요.';
     assert.ok(home.includes(`<meta name="description" content="${D}">`));
     assert.ok(home.includes(`<meta property="og:description" content="${D}">`));
-    assert.ok(home.includes('<title>급여·세금·부동산 계산기 30종 | 생활계산서</title>'));
+    assert.ok(home.includes('<title>급여·세금·부동산·시니어 계산기 33종 | 생활계산서</title>'));
     assert.ok(home.includes(`<link rel="canonical" href="${SITE}/">`));
   });
 
