@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>房價（元）<input name="price" inputmode="numeric" autocomplete="off" placeholder="10000000"></label>
+        <label>自備款（元）<input name="down" inputmode="numeric" autocomplete="off" placeholder="2000000"></label>
+        <label>年利率（%）<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="2.2"></label>
+        <label>貸款年限（年）<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算依據</summary>
+          <ul>
+            <li>採「本息平均攤還」：每月繳同一金額，利率固定計算。</li>
+            <li>不含寬限期、手續費與地價稅、房屋稅等費用。實際利率與條件以銀行為準。</li>
+          </ul>
+        </details>
+      </form>

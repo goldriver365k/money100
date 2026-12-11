@@ -1,0 +1,13 @@
+      <form class="calc" data-calc="national" novalidate>
+        <label>國保年資（年）<input name="years" inputmode="decimal" autocomplete="off" placeholder="15"></label>
+        <label>是否已領勞保等按月年金<select name="other"><option value="no" selected>沒有</option><option value="yes">有（只能用 B 式）</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算依據</summary>
+          <ul>
+            <li>A 式＝月投保金額 21,103 × 年資 × 0.65% ＋ 4,049；B 式＝月投保金額 21,103 × 年資 × 1.3%（<a href="https://www.bli.gov.tw/" rel="noopener">勞保局</a>）。</li>
+            <li>加計金額由 4,049 元提高至 5,000 元的修法目前尚未完成，本計算器仍用 4,049 元。</li>
+            <li>已領勞保等按月年金者，國保老年年金只能用 B 式。</li>
+          </ul>
+        </details>
+      </form>

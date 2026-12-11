@@ -1,0 +1,18 @@
+      <form class="calc" data-calc="wage" novalidate>
+        <fieldset><legend>我知道的是</legend>
+          <div class="pills" role="group" aria-label="換算方向">
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="true">月薪</button>
+            <button type="button" data-set="mode" data-val="hourly" aria-pressed="false">時薪</button>
+          </div>
+          <input type="hidden" name="mode" value="monthly">
+        </fieldset>
+        <label>金額（元）<input name="amount" inputmode="decimal" autocomplete="off" placeholder="30000"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算依據</summary>
+          <ul>
+            <li>月薪 ＝ 時薪 × 240（每月 30 天、每天 8 小時）。</li>
+            <li>2026 年基本工資：月薪 29,500 元、時薪 196 元（<a href="https://www.mol.gov.tw/" rel="noopener">勞動部</a>）。</li>
+          </ul>
+        </details>
+      </form>
