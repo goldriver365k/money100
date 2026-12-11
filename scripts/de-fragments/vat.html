@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Richtung</legend>
+          <div class="pills" role="group" aria-label="Richtung">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Netto → Brutto</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Brutto → Netto</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Betrag (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Steuersatz<select name="rate"><option value="19" selected>19 % (Regelsatz)</option><option value="7">7 % (ermäßigt)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Grundlage der Berechnung</summary>
+          <ul>
+            <li>Die Mehrwertsteuer beträgt 19 % (Regelsatz) oder 7 % (ermäßigt, z. B. für viele Lebensmittel und Bücher).</li>
+            <li>Beträge werden auf Cent gerundet.</li>
+          </ul>
+        </details>
+      </form>

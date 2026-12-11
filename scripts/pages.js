@@ -65,6 +65,12 @@ export const PAGES = [
   { path: '/jp/wage-convert', file: 'jp/wage-convert/index.html', priority: '0.6', public: true },
   { path: '/jp/mortgage-loan', file: 'jp/mortgage-loan/index.html', priority: '0.6', public: true },
   { path: '/jp/consumption-tax', file: 'jp/consumption-tax/index.html', priority: '0.6', public: true },
+  { path: '/de', file: 'de/index.html', priority: '0.7', public: true },
+  { path: '/de/rente', file: 'de/rente/index.html', priority: '0.6', public: true },
+  { path: '/de/stundenlohn', file: 'de/stundenlohn/index.html', priority: '0.6', public: true },
+  { path: '/de/mehrwertsteuer', file: 'de/mehrwertsteuer/index.html', priority: '0.6', public: true },
+  { path: '/de/baukredit', file: 'de/baukredit/index.html', priority: '0.6', public: true },
+  { path: '/de/sparplan', file: 'de/sparplan/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

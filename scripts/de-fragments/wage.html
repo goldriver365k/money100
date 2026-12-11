@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="wage" novalidate>
+        <fieldset><legend>Ich kenne …</legend>
+          <div class="pills" role="group" aria-label="Richtung">
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="true">Monatsgehalt</button>
+            <button type="button" data-set="mode" data-val="hourly" aria-pressed="false">Stundenlohn</button>
+          </div>
+          <input type="hidden" name="mode" value="monthly">
+        </fieldset>
+        <label>Betrag (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="2800"></label>
+        <label>Arbeitsstunden pro Woche<input name="hoursPerWeek" inputmode="decimal" autocomplete="off" value="40"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Grundlage der Berechnung</summary>
+          <ul>
+            <li>Stunden pro Monat ＝ Wochenstunden × 52 ÷ 12.</li>
+            <li>Der gesetzliche Mindestlohn beträgt 2026 13,90 € pro Stunde. Die Minijob-Grenze liegt bei 603 € pro Monat (<a href="https://www.bundesregierung.de/" rel="noopener">Bundesregierung</a>).</li>
+          </ul>
+        </details>
+      </form>
