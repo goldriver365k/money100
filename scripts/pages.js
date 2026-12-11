@@ -24,6 +24,8 @@ export const PAGES = [
   { path: '/income-tax', file: 'income-tax/index.html', priority: '0.8', public: true },
   { path: '/health-insurance', file: 'health-insurance/index.html', priority: '0.8', public: true },
   { path: '/national-pension', file: 'national-pension/index.html', priority: '0.8', public: true },
+  { path: '/basic-pension', file: 'basic-pension/index.html', priority: '0.8', public: false },
+  { path: '/private-pension-tax', file: 'private-pension-tax/index.html', priority: '0.8', public: false },
   { path: '/gift-tax', file: 'gift-tax/index.html', priority: '0.8', public: true },
   { path: '/inheritance-tax', file: 'inheritance-tax/index.html', priority: '0.8', public: true },
   { path: '/acquisition-tax', file: 'acquisition-tax/index.html', priority: '0.8', public: true },

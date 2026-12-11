@@ -9,6 +9,7 @@ export const CATEGORIES = {
   labor: '노동·급여',
   tax: '세금·보험',
   realty: '주거·부동산',
+  senior: '시니어',
 };
 
 export const CATALOG = [
@@ -45,11 +46,68 @@ export const CATALOG = [
   { cat: 'realty', name: '평수 계산기', desc: '제곱미터와 평을 서로 환산합니다.', slug: 'pyeong', kw: '평수 제곱미터' },
   { cat: 'realty', name: '청약가점 계산기', desc: '무주택기간·부양가족·통장 가입기간으로 가점을 계산합니다.', slug: 'subscription-points', kw: '청약가점' },
   { cat: 'realty', name: '전세보증금 안전 계산기', desc: '매매가 대비 보증금 비율로 위험도를 점검합니다.', slug: 'jeonse-safety', kw: '전세보증금 깡통전세 전세 전세사기 보증금 안전 최우선변제 HUG' },
+  // 시니어
+  { cat: 'senior', name: '기초연금 계산기', desc: '소득인정액으로 기초연금을 받을 수 있는지와 월 최대 수령액을 확인합니다.', slug: 'basic-pension', kw: '기초연금 노령연금 어르신 65세 노인 연금 선정기준액 소득인정액 부모님' },
+  { cat: 'senior', name: '연금소득세 계산기', desc: '연금저축·IRP를 받을 때 나이별 세율로 떼는 세금과 실수령액을 확인합니다.', slug: 'private-pension-tax', kw: '연금소득세 연금저축 IRP 사적연금 연금 수령 세금 원천징수 종신 1500만원 노후' },
 ];
 
 const yearField = { type: 'year', name: 'year', label: '적용 기준 연도', hint: '연도를 바꾸면 그해 기준(요율·세율)으로 계산합니다. 공식 확정 전인 항목은 계산하지 않고 사유를 알려 드립니다.' };
 
 export const PAGES_SPEC = [
+  {
+    slug: 'basic-pension', module: 'basic-pension', cat: 'senior',
+    h1: '기초연금 계산기',
+    title: '기초연금 계산기 2026 — 선정기준액 247만 원·월 최대 34만 9,700원 | 생활계산서',
+    description: '2026년 기초연금 선정기준액(단독 월 247만 원, 부부 월 395만 2천 원)과 기준연금액 월 349,700원으로 소득인정액별 수급 가능 여부와 월 최대 수령액을 모의계산합니다. 부부 감액 20% 반영.',
+    lead: '월 소득인정액을 넣으면 기초연금을 받을 수 있는지, 한 달에 최대 얼마인지 알려 드립니다.',
+    basisYear: '2026년 선정기준액 기준',
+    fields: [
+      yearField,
+      { type: 'count', name: 'age', label: '만 나이', required: true, unit: '세', placeholder: '예: 70', hint: '만 65세 이상부터 신청할 수 있습니다.' },
+      { type: 'radio', name: 'household', label: '가구 형태', choices: [['single', '혼자 사는 가구(단독)', true], ['couple', '부부가 함께 사는 가구']] },
+      { type: 'radio', name: 'bothReceive', label: '부부가 둘 다 받나요?', choices: [['yes', '예 (각각 20% 감액)', true], ['no', '아니요 (한 분만)']], showWhen: 'household=couple' },
+      { type: 'amount', name: 'income', label: '월 소득인정액', required: true, placeholder: '예: 1500000', hint: '소득인정액은 소득과 재산(소득으로 바꾼 금액)을 합친 값입니다. 복지로 모의계산으로 알아볼 수 있습니다.' },
+    ],
+    howto: [
+      '월 소득인정액을 입력합니다. 소득인정액 = 월 소득평가액 + 재산의 월 소득환산액입니다.',
+      '소득인정액이 선정기준액(단독 247만 원, 부부 395만 2천 원) 이하이면 받을 수 있습니다.',
+      '최대 월 349,700원이며, 부부가 모두 받으면 각각 20%가 줄어 279,760원입니다.',
+    ],
+    example: { raw: { year: '2026', age: '70', household: 'single', income: '1500000' }, title: '만 70세 혼자 사는 가구, 월 소득인정액 150만 원 (2026년)' },
+    faq: [
+      { q: '소득인정액은 어떻게 알 수 있나요?', a: '소득에서 기본공제를 뺀 소득평가액에, 재산(기본재산액 공제 후)을 월 소득으로 바꾼 금액을 더합니다. 복지로(bokjiro.go.kr) 모의계산이나 국민연금공단 1355에서 확인하세요.' },
+      { q: '2026년에 월 40만 원을 받나요?', a: '40만 원은 생계급여를 받는 어르신부터 우선 적용되는 내용으로 보도되었습니다. 일반 수급자 최대액은 이 계산기의 349,700원입니다.' },
+      { q: '실제 지급액이 더 적을 수 있나요?', a: '국민연금을 오래 받는 경우의 감액, 소득이 기준에 가까울 때의 감액이 있습니다. 이 계산기는 반영하지 않으니 참고용으로만 보세요.' },
+    ],
+    related: ['private-pension-tax', 'national-pension', 'health-insurance'],
+  },
+  {
+    slug: 'private-pension-tax', module: 'private-pension-tax', cat: 'senior',
+    h1: '연금소득세 계산기',
+    title: '연금소득세 계산기 2026 — 연금저축·IRP 나이별 5%·4%·3% | 생활계산서',
+    description: '연금저축·IRP 등 사적연금을 받을 때 떼는 연금소득세를 계산합니다. 70세 미만 5%, 80세 미만 4%, 80세 이상·종신계약 3%와 지방소득세 10%, 연 1,500만 원 초과 안내를 보여 줍니다.',
+    lead: '나이와 1년 연금 수령액으로 세금을 떼고 남는 연금 실수령액을 확인하세요.',
+    basisYear: '2026년 원천징수세율 기준',
+    fields: [
+      yearField,
+      { type: 'count', name: 'age', label: '만 나이', required: true, unit: '세', placeholder: '예: 66', hint: '연금을 받는 해의 만 나이입니다.' },
+      { type: 'amount', name: 'annual', label: '1년 동안 받는 연금액', required: true, placeholder: '예: 12000000', hint: '세액공제를 받은 납입금과 운용수익에서 나온 연금만 넣으세요. 월 100만 원이면 12,000,000원입니다.' },
+      { type: 'radio', name: 'life', label: '평생(종신) 받는 연금인가요?', choices: [['no', '아니요 (기간을 정해 받음)', true], ['yes', '예 (사망 때까지 받고 중도해지 불가)']] },
+    ],
+    howto: [
+      '만 나이와 1년 동안 받는 연금액을 입력합니다.',
+      '소득세는 70세 미만 5%, 70~79세 4%, 80세 이상 3%이고, 종신계약은 나이와 관계없이 3%입니다. 겹치면 낮은 세율입니다.',
+      '지방소득세는 소득세의 10%가 더해집니다(5% → 5.5%).',
+      '연 1,500만 원을 넘으면 종합과세와 16.5% 분리과세 중 고르게 됩니다.',
+    ],
+    example: { raw: { year: '2026', age: '66', annual: '12000000', life: 'no' }, title: '만 66세, 연 1,200만 원 연금 수령 (2026년)' },
+    faq: [
+      { q: '연금저축을 일시금으로 받으면요?', a: '연금이 아니라 기타소득세(16.5%)가 적용됩니다. 이 계산기는 연금으로 받을 때만 계산합니다.' },
+      { q: '국민연금도 이 세율인가요?', a: '아닙니다. 국민연금 같은 공적연금은 연금소득 간이세액표로 원천징수합니다. 이 계산기는 연금저축·IRP 등 사적연금용입니다.' },
+      { q: '종신계약 3%는 언제부터인가요?', a: '국세청 안내에 따라 2026년 1월 1일 이후 받는 연금부터입니다(종전 4%).' },
+    ],
+    related: ['basic-pension', 'income-tax', 'comprehensive-income-tax'],
+  },
   {
     slug: 'annual-salary-net', module: 'net-salary', cat: 'labor',
     h1: '연봉 실수령액 계산기',
