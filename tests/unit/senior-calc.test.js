@@ -67,3 +67,29 @@ describe('연금소득세', () => {
     assert.ok(pp.calculate({ ...P, year: '2027' }).unavailable);
   });
 });
+
+import * as ed from '../../site/assets/js/calc/early-delayed-pension.js';
+describe('국민연금 조기·연기', () => {
+  const E = { year: '2026', birth: '1962', pension: '1000000' };
+  test('1962년생 수급개시 63세, 5년 일찍 70% / 5년 늦게 136%', () => {
+    const r = ed.calculate(E);
+    assert.equal(r.ok, true);
+    assert.equal(r.stats[1].value, '월 700,000원');
+    assert.equal(r.stats[2].value, '월 1,360,000원');
+    assert.ok(r.rows[0].label.startsWith('58세'));
+    assert.ok(r.rows[10].label.startsWith('68세'));
+  });
+  test('출생연도별 수급개시연령 경계', () => {
+    const age = (b) => ed.calculate({ ...E, birth: String(b) }).meta.match(/수급개시연령 (\d+)세/)[1];
+    assert.deepEqual([1953, 1956, 1957, 1960, 1961, 1964, 1965, 1968, 1969, 1990].map(age), ['61', '61', '62', '62', '63', '63', '64', '64', '65', '65']);
+  });
+  test('손익분기: 58세 700,000 vs 63세 1,000,000 → 63 + (700000×60)/300000/12 = 74세', () => {
+    const r = ed.calculate(E);
+    assert.ok(r.warnings.some((w) => w.includes('약 74세에 63세')));
+  });
+  test('입력 오류', () => {
+    assert.equal(ed.calculate({ ...E, birth: '1940' }).ok, false);
+    assert.equal(ed.calculate({ ...E, pension: '' }).ok, false);
+    assert.ok(ed.calculate({ ...E, year: '2027' }).unavailable);
+  });
+});

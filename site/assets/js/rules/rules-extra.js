@@ -6,6 +6,8 @@
 const law = (name, article) => `https://www.law.go.kr/법령/${encodeURIComponent(name)}/${encodeURIComponent(article)}`;
 
 export const EXTRA_SOURCES = {
+  npEarlyDelay: { title: '국민연금법 제61조(조기노령연금 — 수급개시연령 5년 전부터, 연 6% 감액)·제62조(연기연금 — 연 7.2% 증액, 최대 5년) 및 부칙(출생연도별 수급개시연령)', url: law('국민연금법', '제61조') },
+  npEarlyDelayNps: { title: '국민연금공단 — 조기노령연금·연기연금 안내 (조기 1개월당 0.5%·최대 30% 감액, 연기 1개월당 0.6%·최대 36% 증액)', url: 'https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do?menuId=MN24001118' },
   basicPensionAct: { title: '기초연금법 제3조(수급권자)·제5조(기초연금액 산정)·제8조(부부 감액 20%)', url: law('기초연금법', '제3조') },
   basicPension2026: { title: '보건복지부 — 2026년 기초연금 선정기준액 단독가구 월 247만 원·부부가구 월 395만 2천 원, 기준연금액 월 349,700원 (2026.1.1. 발표)', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148957828' },
   pensionIncomeTax: { title: '소득세법 제129조 제1항 제5호의2 (연금소득 원천징수 — 70세 미만 5%, 70~79세 4%, 80세 이상 3%, 종신계약 3%)', url: law('소득세법', '제129조') },
@@ -64,6 +66,12 @@ export const EXTRA_SOURCES = {
 
 /** 2026년 추가 기준 */
 export const EXTRA_2026 = {
+  npEarlyDelay: {
+    // 출생연도 [시작, 끝] → 수급개시연령
+    startAges: [[1953, 1956, 61], [1957, 1960, 62], [1961, 1964, 63], [1965, 1968, 64], [1969, 3000, 65]],
+    earlyRate: 0.06, delayRate: 0.072, maxYears: 5,
+    sources: ['npEarlyDelay', 'npEarlyDelayNps', 'roundingAct'],
+  },
   basicPension: { standardSingle: 2470000, standardCouple: 3952000, basicAmount: 349700, coupleCut: 0.2, minAge: 65, sources: ['basicPensionAct', 'basicPension2026'] },
   privatePension: { ageRates: [{ under: 70, rate: 0.05 }, { under: 80, rate: 0.04 }, { under: 200, rate: 0.03 }], lifeRate: 0.03, localRate: 0.1, splitThreshold: 15000000, splitRate: 0.165, sources: ['pensionIncomeTax', 'pensionIncomeNts', 'pensionSplit', 'roundingAct'] },
   unemployment: {

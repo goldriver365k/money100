@@ -48,12 +48,38 @@ export const CATALOG = [
   { cat: 'realty', name: '전세보증금 안전 계산기', desc: '매매가 대비 보증금 비율로 위험도를 점검합니다.', slug: 'jeonse-safety', kw: '전세보증금 깡통전세 전세 전세사기 보증금 안전 최우선변제 HUG' },
   // 시니어
   { cat: 'senior', name: '기초연금 계산기', desc: '소득인정액으로 기초연금을 받을 수 있는지와 월 최대 수령액을 확인합니다.', slug: 'basic-pension', kw: '기초연금 노령연금 어르신 65세 노인 연금 선정기준액 소득인정액 부모님' },
+  { cat: 'senior', name: '국민연금 조기·연기 계산기', desc: '국민연금을 일찍 또는 늦게 받을 때 월 수령액이 얼마나 달라지는지 비교합니다.', slug: 'early-delayed-pension', kw: '국민연금 조기수령 연기연금 조기노령연금 노령연금 수급개시 늦게 받기 일찍 받기' },
   { cat: 'senior', name: '연금소득세 계산기', desc: '연금저축·IRP를 받을 때 나이별 세율로 떼는 세금과 실수령액을 확인합니다.', slug: 'private-pension-tax', kw: '연금소득세 연금저축 IRP 사적연금 연금 수령 세금 원천징수 종신 1500만원 노후' },
 ];
 
 const yearField = { type: 'year', name: 'year', label: '적용 기준 연도', hint: '연도를 바꾸면 그해 기준(요율·세율)으로 계산합니다. 공식 확정 전인 항목은 계산하지 않고 사유를 알려 드립니다.' };
 
 export const PAGES_SPEC = [
+  {
+    slug: 'early-delayed-pension', module: 'early-delayed-pension', cat: 'senior',
+    h1: '국민연금 조기·연기 계산기',
+    title: '국민연금 조기수령·연기연금 계산기 2026 — 연 6% 감액, 연 7.2% 증액 | 생활계산서',
+    description: '출생연도별 국민연금 수급개시연령을 기준으로 최대 5년 일찍(연 6% 감액) 또는 늦게(연 7.2% 증액) 받을 때의 월 수령액과 따라잡는 나이를 비교합니다.',
+    lead: '정상으로 받을 연금액을 넣으면, 일찍 받을 때와 늦게 받을 때 월 금액이 어떻게 달라지는지 한눈에 보여 드립니다.',
+    basisYear: '2026년 국민연금법 기준',
+    fields: [
+      yearField,
+      { type: 'count', name: 'birth', label: '출생 연도', required: true, unit: '년', placeholder: '예: 1962', hint: '1953년생부터 계산합니다. 출생연도에 따라 수급개시연령이 61~65세로 다릅니다.' },
+      { type: 'amount', name: 'pension', label: '수급개시연령에 받는 월 연금액', required: true, placeholder: '예: 1000000', hint: '국민연금공단 누리집·앱의 \'내 연금 알아보기\' 또는 1355에서 확인한 예상 월 연금액입니다.' },
+    ],
+    howto: [
+      '출생 연도와, 정상 수급개시연령에 받을 예상 월 연금액을 입력합니다.',
+      '정상 나이보다 1년 일찍 받으면 6%씩 줄고(최대 5년, 30%), 1년 늦추면 7.2%씩 늘어납니다(최대 5년, 36%).',
+      '표에서 나이별 월 금액과 \'누계로 따라잡는 나이\'를 비교해 보세요. 물가 인상과 이자는 반영하지 않습니다.',
+    ],
+    example: { raw: { year: '2026', birth: '1962', pension: '1000000' }, title: '1962년생, 63세에 월 100만 원 기준 (2026년)' },
+    faq: [
+      { q: '일찍 받으면 나중에 원래대로 돌아오나요?', a: '아닙니다. 조기노령연금의 감액은 평생 이어집니다.' },
+      { q: '늦게 받으려면 어떻게 하나요?', a: '연기연금은 신청해야 하며, 수급개시연령부터 1~5년 범위에서 원하는 기간만큼 미룰 수 있습니다. 국민연금공단에 문의하세요.' },
+      { q: '일하면서 받아도 되나요?', a: '소득이 있는 일을 하면 조기노령연금은 신청이 제한되고, 정상 노령연금도 소득이 일정 기준을 넘으면 줄 수 있습니다. 기준은 공단에서 확인하세요.' },
+    ],
+    related: ['national-pension', 'basic-pension', 'private-pension-tax'],
+  },
   {
     slug: 'basic-pension', module: 'basic-pension', cat: 'senior',
     h1: '기초연금 계산기',
