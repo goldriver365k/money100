@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>Harga rumah (Rp)<input name="price" inputmode="numeric" autocomplete="off" placeholder="800000000"></label>
+        <label>Uang muka (Rp)<input name="down" inputmode="numeric" autocomplete="off" placeholder="160000000"></label>
+        <label>Suku bunga per tahun (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="9,5"></label>
+        <label>Jangka waktu (tahun)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Dasar perhitungan</summary>
+          <ul>
+            <li>Cicilan tetap setiap bulan (anuitas) dengan bunga tetap sepanjang jangka waktu.</li>
+            <li>Biaya provisi, asuransi, notaris, dan pajak tidak termasuk. Bunga mengambang setelah masa promo akan mengubah cicilan. Ketentuan sebenarnya ada di bank Anda.</li>
+          </ul>
+        </details>
+      </form>
