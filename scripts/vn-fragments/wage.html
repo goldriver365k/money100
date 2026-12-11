@@ -1,0 +1,20 @@
+      <form class="calc" data-calc="wage" novalidate>
+        <fieldset><legend>Tôi biết</legend>
+          <div class="pills" role="group" aria-label="Chiều quy đổi">
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="true">Lương tháng</button>
+            <button type="button" data-set="mode" data-val="hourly" aria-pressed="false">Lương giờ</button>
+          </div>
+          <input type="hidden" name="mode" value="monthly">
+        </fieldset>
+        <label>Số tiền (đồng)<input name="amount" inputmode="numeric" autocomplete="off" placeholder="8000000"></label>
+        <label>Vùng làm việc<select name="region"><option value="1" selected>Vùng I</option><option value="2">Vùng II</option><option value="3">Vùng III</option><option value="4">Vùng IV</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Cơ sở tính toán</summary>
+          <ul>
+            <li>Lương tối thiểu vùng từ 1/1/2026 (Nghị định 293/2025/NĐ-CP): vùng I 5.310.000 đồng/tháng (25.500 đồng/giờ); vùng II 4.730.000 (22.700); vùng III 4.140.000 (20.000); vùng IV 3.700.000 (17.800).</li>
+            <li>Quy đổi: 1 tháng ≈ 26 ngày × 8 giờ = 208 giờ. Số tiền là lương trước thuế và bảo hiểm.</li>
+            <li>Địa bàn thuộc từng vùng do Chính phủ quy định.</li>
+          </ul>
+        </details>
+      </form>

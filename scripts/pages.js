@@ -89,6 +89,12 @@ export const PAGES = [
   { path: '/fr/credit-immobilier', file: 'fr/credit-immobilier/index.html', priority: '0.6', public: true },
   { path: '/fr/tva', file: 'fr/tva/index.html', priority: '0.6', public: true },
   { path: '/fr/epargne', file: 'fr/epargne/index.html', priority: '0.6', public: true },
+  { path: '/vn', file: 'vn/index.html', priority: '0.7', public: true },
+  { path: '/vn/tuoi-nghi-huu', file: 'vn/tuoi-nghi-huu/index.html', priority: '0.6', public: true },
+  { path: '/vn/luong-toi-thieu-vung', file: 'vn/luong-toi-thieu-vung/index.html', priority: '0.6', public: true },
+  { path: '/vn/tien-lam-them-gio', file: 'vn/tien-lam-them-gio/index.html', priority: '0.6', public: true },
+  { path: '/vn/vay-mua-nha', file: 'vn/vay-mua-nha/index.html', priority: '0.6', public: true },
+  { path: '/vn/tiet-kiem', file: 'vn/tiet-kiem/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
