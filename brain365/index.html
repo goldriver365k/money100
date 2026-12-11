@@ -50,6 +50,7 @@ h2{font-size:30px;line-height:1.25;margin:0}
 .big-art{width:150px;height:150px;display:flex;gap:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .stage{font-size:22px;font-weight:800}
+.timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 12px;white-space:nowrap}
 .status{
   background:#fff;border:3px solid var(--ink);border-radius:16px;
   text-align:center;font-size:26px;font-weight:800;padding:8px 10px;margin-bottom:12px;min-height:60px;
@@ -108,6 +109,7 @@ h2{font-size:30px;line-height:1.25;margin:0}
   <section id="screen-game" class="screen" hidden aria-label="게임 화면">
     <div class="topbar">
       <div class="stage" id="stage-label"></div>
+      <div class="timer" id="timer" aria-hidden="true"></div>
       <button class="btn small secondary" id="btn-home" data-t="homeBtn"></button>
     </div>
     <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -144,6 +146,8 @@ const STRINGS = {
   progress: (total, found) => `${total}쌍 중 ${found}쌍 찾았어요`,
   doneTitle: "잘하셨어요! 모든 짝을 찾았어요.",
   doneSub: (n) => `${n}단계를 마쳤어요`,
+  timeLabel: "시간",
+  doneTime: (t) => `걸린 시간 ${t}`,
   nextBtn: "다음 단계",
   againBtn: "한 판 더",
   restartBtn: "처음으로",
@@ -214,7 +218,7 @@ function cancelAll(){
   runId++;
 }
 
-const state = { stage: 0, phase: "idle", cards: [], first: -1, found: 0, pairs: 0 };
+const state = { startAt: 0, elapsed: 0, stage: 0, phase: "idle", cards: [], first: -1, found: 0, pairs: 0 };
 // phase: idle | preview | play | lock | done
 
 /* ===== 화면 전환 ===== */
@@ -248,6 +252,8 @@ function startRound(stageIndex){
   state.pairs = cfg.pairs;
   state.found = 0;
   state.first = -1;
+  state.elapsed = 0;
+  showTimer(0);
   const ids = shuffle(PIC_IDS).slice(0, cfg.pairs);
   state.cards = shuffle([...ids, ...ids]).map(id => ({ id, open: true, matched: false }));
 
@@ -288,10 +294,23 @@ function startRound(stageIndex){
       state.phase = "play";
       paintAll();
       updateStatus();
+      state.startAt = performance.now();   // 그림을 다시 가린 순간부터 시간 측정
+      tickTimer();
     }
   };
   tick();
   board.children[0].focus({ preventScroll: true });
+}
+
+function fmtTime(ms){
+  const sec = Math.floor(ms / 1000);
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+function showTimer(ms){ $("timer").textContent = `${STRINGS.timeLabel} ${fmtTime(ms)}`; }
+function tickTimer(){
+  if (state.phase !== "play" && state.phase !== "lock") return;
+  showTimer(performance.now() - state.startAt);
+  schedule(tickTimer, 250);
 }
 
 function updateStatus(){
@@ -335,6 +354,8 @@ function onCard(i){
     paint(i); paint(j);
     updateStatus();
     if (state.found === state.pairs){
+      state.elapsed = performance.now() - state.startAt;
+      showTimer(state.elapsed);
       state.phase = "done";
       paintAll();
       schedule(showDone, CONFIG.finishDelayMs);
@@ -353,7 +374,7 @@ function onCard(i){
 
 function showDone(){
   const last = state.stage === CONFIG.stages.length - 1;
-  $("done-sub").textContent = STRINGS.doneSub(state.stage + 1);
+  $("done-sub").textContent = STRINGS.doneSub(state.stage + 1) + " · " + STRINGS.doneTime(fmtTime(state.elapsed));
   $("btn-next").hidden = last;
   $("btn-restart").hidden = !last;
   show("done");
