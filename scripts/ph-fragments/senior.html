@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="senior" novalidate>
+        <label>Presyo sa resibo (₱)<input name="price" inputmode="decimal" autocomplete="off" placeholder="1,120"></label>
+        <fieldset><legend>May VAT ba ang presyo?</legend>
+          <div class="pills" role="group" aria-label="May VAT ba ang presyo?">
+            <button type="button" data-set="vatable" data-val="yes" aria-pressed="true">Oo, kasama ang 12% VAT</button>
+            <button type="button" data-set="vatable" data-val="no" aria-pressed="false">Hindi (walang VAT)</button>
+          </div>
+          <input type="hidden" name="vatable" value="yes">
+        </fieldset>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Batayan ng kalkulasyon</summary>
+          <ul>
+            <li>Ang senior citizen (60 taong gulang pataas) ay may 20% diskuwento at exempt sa VAT sa mga piling produkto at serbisyo (RA 9994).</li>
+            <li>Una, tinatanggal ang 12% VAT sa presyo; saka ibinabawas ang 20% sa presyong walang VAT.</li>
+            <li>Hindi lahat ng bilihin ay sakop. Itanong sa tindahan at ipakita ang Senior Citizen ID.</li>
+          </ul>
+        </details>
+      </form>

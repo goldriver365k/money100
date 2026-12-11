@@ -1,8 +1,8 @@
 /**
  * 홈(/)에서만 쓰는 나라 자동 안내.
  *  - 주소의 ?country=us|tw|jp|de|es|pt|fr|vn|id|th|in|kr 은 사용자가 직접 고른 것으로 보고 저장한다(hl_country).
- *  - 직접 고른 나라가 있으면 그대로 따른다: us → /us/, tw → /tw/, jp → /jp/, de → /de/, es → /es/, pt → /pt/, fr → /fr/, vn → /vn/, id → /id/, th → /th/, in → /in/, cn → /cn/, it → /it/, ru → /ru/, tr → /tr/, my → /my/, kr → 한국 홈 유지.
- *  - 고른 적이 없으면 브라우저 시간대가 미국이면 /us/, 대만이면 /tw/, 일본이면 /jp/, 독일이면 /de/, 스페인이면 /es/, 포르투갈이면 /pt/, 프랑스면 /fr/, 베트남이면 /vn/, 인도네시아면 /id/, 태국이면 /th/, 인도면 /in/, 중국이면 /cn/, 이탈리아면 /it/, 러시아면 /ru/, 튀르키예면 /tr/, 말레이시아면 /my/ 로 보낸다(자동 판단 결과는 저장하지 않는다).
+ *  - 직접 고른 나라가 있으면 그대로 따른다: us → /us/, tw → /tw/, jp → /jp/, de → /de/, es → /es/, pt → /pt/, fr → /fr/, vn → /vn/, id → /id/, th → /th/, in → /in/, cn → /cn/, it → /it/, ru → /ru/, tr → /tr/, my → /my/, ph → /ph/, kr → 한국 홈 유지.
+ *  - 고른 적이 없으면 브라우저 시간대가 미국이면 /us/, 대만이면 /tw/, 일본이면 /jp/, 독일이면 /de/, 스페인이면 /es/, 포르투갈이면 /pt/, 프랑스면 /fr/, 베트남이면 /vn/, 인도네시아면 /id/, 태국이면 /th/, 인도면 /in/, 중국이면 /cn/, 이탈리아면 /it/, 러시아면 /ru/, 튀르키예면 /tr/, 말레이시아면 /my/, 필리핀이면 /ph/ 로 보낸다(자동 판단 결과는 저장하지 않는다).
  *  - 검색 로봇·미리보기 봇은 옮기지 않는다(한국 홈의 검색 노출 유지).
  * 모든 예외는 조용히 무시하고 한국 홈을 그대로 보여 준다.
  */
@@ -10,7 +10,7 @@
   try {
     var KEY = 'hl_country';
     var q = new URLSearchParams(location.search).get('country');
-    if (q === 'us' || q === 'tw' || q === 'jp' || q === 'de' || q === 'es' || q === 'pt' || q === 'fr' || q === 'vn' || q === 'id' || q === 'th' || q === 'in' || q === 'cn' || q === 'it' || q === 'ru' || q === 'tr' || q === 'my' || q === 'kr') { try { localStorage.setItem(KEY, q); } catch (e) { /* 저장 불가 */ } }
+    if (q === 'us' || q === 'tw' || q === 'jp' || q === 'de' || q === 'es' || q === 'pt' || q === 'fr' || q === 'vn' || q === 'id' || q === 'th' || q === 'in' || q === 'cn' || q === 'it' || q === 'ru' || q === 'tr' || q === 'my' || q === 'ph' || q === 'kr') { try { localStorage.setItem(KEY, q); } catch (e) { /* 저장 불가 */ } }
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) { /* 저장 불가 */ }
     if (q === 'kr' || saved === 'kr') return;
@@ -30,6 +30,7 @@
     if (q === 'ru' || saved === 'ru') { location.replace('/ru'); return; }
     if (q === 'tr' || saved === 'tr') { location.replace('/tr'); return; }
     if (q === 'my' || saved === 'my') { location.replace('/my'); return; }
+    if (q === 'ph' || saved === 'ph') { location.replace('/ph'); return; }
     if (/bot|crawl|spider|slurp|yeti|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
     var tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* 시간대 확인 불가 */ }
@@ -50,6 +51,7 @@
     if (/^Europe\/Rome$/.test(tz)) { location.replace('/it'); return; }
     if (/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Kirov|Astrakhan|Saratov|Ulyanovsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz)) { location.replace('/ru'); return; }
     if (/^(Europe|Asia)\/Istanbul$/.test(tz)) { location.replace('/tr'); return; }
-    if (/^Asia\/(Kuala_Lumpur|Kuching)$/.test(tz)) location.replace('/my');
+    if (/^Asia\/(Kuala_Lumpur|Kuching)$/.test(tz)) { location.replace('/my'); return; }
+    if (/^Asia\/Manila$/.test(tz)) location.replace('/ph');
   } catch (e) { /* 한국 홈 유지 */ }
 })();

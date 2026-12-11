@@ -143,6 +143,12 @@ export const PAGES = [
   { path: '/my/kerja-lebih-masa', file: 'my/kerja-lebih-masa/index.html', priority: '0.6', public: true },
   { path: '/my/pinjaman-rumah', file: 'my/pinjaman-rumah/index.html', priority: '0.6', public: true },
   { path: '/my/sst', file: 'my/sst/index.html', priority: '0.6', public: true },
+  { path: '/ph', file: 'ph/index.html', priority: '0.7', public: true },
+  { path: '/ph/senior-discount', file: 'ph/senior-discount/index.html', priority: '0.6', public: true },
+  { path: '/ph/retirement-pay', file: 'ph/retirement-pay/index.html', priority: '0.6', public: true },
+  { path: '/ph/sss-contribution', file: 'ph/sss-contribution/index.html', priority: '0.6', public: true },
+  { path: '/ph/income-tax', file: 'ph/income-tax/index.html', priority: '0.6', public: true },
+  { path: '/ph/home-loan', file: 'ph/home-loan/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

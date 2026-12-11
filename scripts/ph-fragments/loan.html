@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="loan" novalidate>
+        <label>Presyo ng bahay (₱)<input name="price" inputmode="decimal" autocomplete="off" placeholder="3,000,000"></label>
+        <label>Downpayment (₱)<input name="down" inputmode="decimal" autocomplete="off" placeholder="600,000"></label>
+        <label>Taunang interes (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="7"></label>
+        <label>Haba ng utang (taon)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Batayan ng kalkulasyon</summary>
+          <ul>
+            <li>Pantay na buwanang hulog na may nakapirming interes sa buong panahon.</li>
+            <li>Hindi kasama ang insurance, processing fee at buwis. Ang aktuwal na kondisyon ay depende sa bangko o Pag-IBIG.</li>
+          </ul>
+        </details>
+      </form>
