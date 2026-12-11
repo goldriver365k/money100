@@ -137,6 +137,12 @@ export const PAGES = [
   { path: '/tr/gelir-vergisi', file: 'tr/gelir-vergisi/index.html', priority: '0.6', public: true },
   { path: '/tr/konut-kredisi', file: 'tr/konut-kredisi/index.html', priority: '0.6', public: true },
   { path: '/tr/kdv', file: 'tr/kdv/index.html', priority: '0.6', public: true },
+  { path: '/my', file: 'my/index.html', priority: '0.7', public: true },
+  { path: '/my/simpanan-kwsp', file: 'my/simpanan-kwsp/index.html', priority: '0.6', public: true },
+  { path: '/my/cukai-pendapatan', file: 'my/cukai-pendapatan/index.html', priority: '0.6', public: true },
+  { path: '/my/kerja-lebih-masa', file: 'my/kerja-lebih-masa/index.html', priority: '0.6', public: true },
+  { path: '/my/pinjaman-rumah', file: 'my/pinjaman-rumah/index.html', priority: '0.6', public: true },
+  { path: '/my/sst', file: 'my/sst/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

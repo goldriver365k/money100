@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Kalkulator simpanan KWSP: unjuran persaraan umur 55 dan 60 | HelloLife365</title>
+  <meta name="description" content="Anggarkan simpanan KWSP anda pada umur 55 atau 60 tahun berdasarkan gaji, baki semasa dan dividen. Caruman pekerja 11% dan majikan 13% atau 12%. Percuma dan mudah.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kalkulator simpanan KWSP: unjuran persaraan umur 55 dan 60 | HelloLife365">
+  <meta property="og:description" content="Anggarkan simpanan KWSP anda pada umur 55 atau 60 tahun berdasarkan gaji, baki semasa dan dividen. Caruman pekerja 11% dan majikan 13% atau 12%. Percuma dan mudah.">
+  <meta property="og:locale" content="ms_MY">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/my/my-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Langkau ke kandungan utama</a>
+  <header class="top">
+    <a class="brand" href="/my">HelloLife365 · Kalkulator kehidupan harian</a>
+  </header>
+  <nav class="cat-nav" aria-label="Kategori kalkulator">
+    <a href="/my">Semua kalkulator</a>
+    <a href="/my#seniors" aria-current="page">Persaraan</a>
+    <a href="/my#work">Kerja dan cukai</a>
+    <a href="/my#home">Rumah dan wang</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/my">Semua kalkulator</a> › <a href="/my#seniors">Persaraan</a></p>
+    <p class="badges"><span class="badge cat-seniors">Persaraan</span><span class="badge plain">Peraturan Malaysia 2026</span></p>
+    <h1>Berapa simpanan KWSP saya nanti?</h1>
+    <p class="lead">Masukkan gaji, umur dan baki simpanan anda.</p>
+
+    <section class="card" id="calc" aria-label="Unjuran simpanan KWSP">
+      <form class="calc" data-calc="kwsp" novalidate>
+        <label>Gaji bulanan (RM)<input name="wage" inputmode="decimal" autocomplete="off" placeholder="5,000"></label>
+        <label>Umur sekarang<input name="age" inputmode="numeric" autocomplete="off" placeholder="40"></label>
+        <fieldset><legend>Umur sasaran</legend>
+          <div class="pills" role="group" aria-label="Umur sasaran">
+            <button type="button" data-set="targetAge" data-val="55" aria-pressed="false">55 tahun</button>
+            <button type="button" data-set="targetAge" data-val="60" aria-pressed="true">60 tahun</button>
+          </div>
+          <input type="hidden" name="targetAge" value="60">
+        </fieldset>
+        <label>Baki simpanan sekarang (RM)<input name="balance" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>Anggaran dividen tahunan (%)<input name="dividendPct" inputmode="decimal" autocomplete="off" value="5.5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Asas pengiraan</summary>
+          <ul>
+            <li>Caruman pekerja 11% dan majikan 13% (gaji RM5,000 ke bawah) atau 12% (gaji lebih RM5,000) untuk pekerja bawah 60 tahun (<a href="https://www.kwsp.gov.my/" rel="noopener">KWSP</a>).</li>
+            <li>Dividen sebenar berubah setiap tahun; kadar di atas ialah anggaran anda sendiri. Kenaikan gaji dan pengeluaran tidak diambil kira.</li>
+            <li>Kadar caruman berkurang selepas umur 60 tahun, maka unjuran hanya sehingga 55 atau 60 tahun.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Cara guna</h2>
+      <ol>
+        <li>Masukkan gaji bulanan dan umur.</li>
+        <li>Pilih umur sasaran dan masukkan baki serta anggaran dividen.</li>
+        <li>Lihat anggaran simpanan dan hasil pertumbuhan.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Contoh</h2>
+      <p>Gaji RM5,000, umur 40, baki RM100,000, dividen 5.5% sehingga umur 60: caruman RM1,200 sebulan (pekerja RM 550, majikan RM 650), anggaran simpanan RM 822,415.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Soalan lazim</h2>
+      <details class="faq"><summary>Berapa kadar caruman?</summary><p>Pekerja 11%; majikan 13% untuk gaji RM5,000 ke bawah dan 12% untuk gaji lebih RM5,000.</p></details>
+      <details class="faq"><summary>Adakah dividen terjamin?</summary><p>Tidak. Dividen berubah setiap tahun; kadar dalam kalkulator ini ialah anggaran anda.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Kalkulator berkaitan</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/my/cukai-pendapatan"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Kerja dan cukai</span><span class="us-card-title">Cukai pendapatan individu</span><span class="us-card-desc">Cukai pemastautin mengikut kadar berperingkat (0% hingga 30%).</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/my/kerja-lebih-masa"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Kerja dan cukai</span><span class="us-card-title">Bayaran kerja lebih masa</span><span class="us-card-desc">Hari biasa 1.5×, hari rehat 2×, cuti umum 3×.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/my/pinjaman-rumah"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Rumah dan wang</span><span class="us-card-title">Ansuran pinjaman rumah</span><span class="us-card-desc">Ansuran bulanan, jumlah bayaran dan faedah.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Semua keputusan ialah anggaran. Data rasmi adalah milik KWSP, LHDN dan bank anda. Ini bukan nasihat undang-undang, cukai atau kewangan.</p>
+  </main>
+</body>
+</html>

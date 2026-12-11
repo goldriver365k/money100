@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Kalkulator SST: cukai jualan 5%, 10% dan perkhidmatan 8% | HelloLife365</title>
+  <meta name="description" content="Tambah atau asingkan SST: cukai jualan 5% atau 10% dan cukai perkhidmatan 8%. Percuma dan mudah.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kalkulator SST: cukai jualan 5%, 10% dan perkhidmatan 8% | HelloLife365">
+  <meta property="og:description" content="Tambah atau asingkan SST: cukai jualan 5% atau 10% dan cukai perkhidmatan 8%. Percuma dan mudah.">
+  <meta property="og:locale" content="ms_MY">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/my/my-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Langkau ke kandungan utama</a>
+  <header class="top">
+    <a class="brand" href="/my">HelloLife365 · Kalkulator kehidupan harian</a>
+  </header>
+  <nav class="cat-nav" aria-label="Kategori kalkulator">
+    <a href="/my">Semua kalkulator</a>
+    <a href="/my#seniors">Persaraan</a>
+    <a href="/my#work">Kerja dan cukai</a>
+    <a href="/my#home" aria-current="page">Rumah dan wang</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/my">Semua kalkulator</a> › <a href="/my#home">Rumah dan wang</a></p>
+    <p class="badges"><span class="badge cat-home">Rumah dan wang</span><span class="badge plain">Peraturan Malaysia 2026</span></p>
+    <h1>Kalkulator SST</h1>
+    <p class="lead">Masukkan jumlah, pilih kadar dan arah pengiraan.</p>
+
+    <section class="card" id="calc" aria-label="Kalkulator SST">
+      <form class="calc" data-calc="sst" novalidate>
+        <fieldset><legend>Arah pengiraan</legend>
+          <div class="pills" role="group" aria-label="Arah pengiraan">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Tambah cukai</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Asingkan cukai</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Jumlah (RM)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1,000"></label>
+        <label>Kadar cukai<select name="rate"><option value="5">5% (cukai jualan)</option><option value="8" selected>8% (cukai perkhidmatan)</option><option value="10">10% (cukai jualan)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Asas pengiraan</summary>
+          <ul>
+            <li>Cukai jualan 5% atau 10% dan cukai perkhidmatan 8% (<a href="https://mysst.customs.gov.my/" rel="noopener">Kastam Malaysia</a>).</li>
+            <li>Semak kadar yang terpakai untuk barang atau perkhidmatan anda di portal MySST.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Cara guna</h2>
+      <ol>
+        <li>Pilih arah pengiraan.</li>
+        <li>Masukkan jumlah dan kadar.</li>
+        <li>Lihat jumlah tanpa cukai, cukai dan jumlah keseluruhan.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Contoh</h2>
+      <p>RM1,000 ditambah cukai perkhidmatan 8%: cukai RM 80.00, jumlah RM 1,080.00.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Soalan lazim</h2>
+      <details class="faq"><summary>Apakah kadar SST?</summary><p>Cukai jualan 5% atau 10%; cukai perkhidmatan 8%.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Kalkulator berkaitan</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/my/pinjaman-rumah"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Rumah dan wang</span><span class="us-card-title">Ansuran pinjaman rumah</span><span class="us-card-desc">Ansuran bulanan, jumlah bayaran dan faedah.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/my/cukai-pendapatan"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Kerja dan cukai</span><span class="us-card-title">Cukai pendapatan individu</span><span class="us-card-desc">Cukai pemastautin mengikut kadar berperingkat (0% hingga 30%).</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/my/kerja-lebih-masa"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Kerja dan cukai</span><span class="us-card-title">Bayaran kerja lebih masa</span><span class="us-card-desc">Hari biasa 1.5×, hari rehat 2×, cuti umum 3×.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Semua keputusan ialah anggaran. Data rasmi adalah milik KWSP, LHDN dan bank anda. Ini bukan nasihat undang-undang, cukai atau kewangan.</p>
+  </main>
+</body>
+</html>
