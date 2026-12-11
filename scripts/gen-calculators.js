@@ -637,7 +637,7 @@ home = home.replace(/<!-- catalog:start -->[\s\S]*<!-- catalog:end -->/, `<!-- c
 home = home.replace(/(<p class="calc-count" id="calc-count"[^>]*>)[^<]*(<\/p>)/, `$1계산기 ${CATALOG.length}개${CATALOG.length - live ? ` · 준비 중 ${CATALOG.length - live}개` : ''}$2`);
 {
   const n = CATALOG.filter((c) => c.slug).length;
-  home = home.replace(/급여·세금·부동산(·시니어)? 계산기 \d+종/g, `급여·세금·부동산·시니어 계산기 ${n}종`).replace(/계산기 \d+종은/g, `계산기 ${n}종은`);
+  home = home.replace(/급여·세금·부동산(·시니어)? 계산기 \d+종/g, `급여·세금·부동산·시니어 계산기 ${n}종`).replace(/계산기 \d+종(은|을)/g, `계산기 ${n}종$1`);
 }
 fs.writeFileSync(homePath, home);
 console.log(`홈 카드 ${CATALOG.length}개 (이용 가능 ${live}개)`);
