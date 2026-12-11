@@ -125,6 +125,12 @@ export const PAGES = [
   { path: '/it/irpef', file: 'it/irpef/index.html', priority: '0.6', public: true },
   { path: '/it/mutuo', file: 'it/mutuo/index.html', priority: '0.6', public: true },
   { path: '/it/iva', file: 'it/iva/index.html', priority: '0.6', public: true },
+  { path: '/ru', file: 'ru/index.html', priority: '0.7', public: true },
+  { path: '/ru/vozrast-pensii', file: 'ru/vozrast-pensii/index.html', priority: '0.6', public: true },
+  { path: '/ru/overtime', file: 'ru/overtime/index.html', priority: '0.6', public: true },
+  { path: '/ru/ndfl', file: 'ru/ndfl/index.html', priority: '0.6', public: true },
+  { path: '/ru/ipoteka', file: 'ru/ipoteka/index.html', priority: '0.6', public: true },
+  { path: '/ru/nds', file: 'ru/nds/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

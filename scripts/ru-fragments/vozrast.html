@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vozrast" novalidate>
+        <fieldset><legend>Пол</legend>
+          <div class="pills" role="group" aria-label="Пол">
+            <button type="button" data-set="sex" data-val="m" aria-pressed="true">Мужчина</button>
+            <button type="button" data-set="sex" data-val="f" aria-pressed="false">Женщина</button>
+          </div>
+          <input type="hidden" name="sex" value="m">
+        </fieldset>
+        <label>Год рождения<input name="year" inputmode="numeric" autocomplete="off" placeholder="1965"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Основа расчёта</summary>
+          <ul>
+            <li>После переходного периода (до 2028 года) пенсионный возраст — 65 лет для мужчин и 60 лет для женщин. В 2026 году право получают мужчины 64 лет и женщины 59 лет (<a href="https://sfr.gov.ru/" rel="noopener">СФР</a>).</li>
+            <li>Для более ранних годов рождения действует переходный график. Точный срок смотрите в таблице СФР или в личном кабинете на Госуслугах.</li>
+            <li>Льготные категории и досрочные пенсии не учитываются. Для страховой пенсии нужны минимальный стаж и количество пенсионных баллов.</li>
+          </ul>
+        </details>
+      </form>

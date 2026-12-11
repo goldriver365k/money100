@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="nds" novalidate>
+        <fieldset><legend>Направление расчёта</legend>
+          <div class="pills" role="group" aria-label="Направление расчёта">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Добавить НДС</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Выделить НДС</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Сумма (₽)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <label>Ставка НДС<select name="rate"><option value="0">0%</option><option value="10">10%</option><option value="22" selected>22%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Основа расчёта</summary>
+          <ul>
+            <li>С 2026 года основная ставка НДС — 22%. Для социально значимых товаров сохраняется ставка 10%, для отдельных операций — 0% (<a href="https://www.nalog.gov.ru/" rel="noopener">ФНС</a>).</li>
+            <li>Проверьте, какая ставка относится к вашему товару или услуге. Спецрежимы с освобождением от НДС не учитываются.</li>
+          </ul>
+        </details>
+      </form>
