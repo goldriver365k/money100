@@ -155,6 +155,12 @@ export const PAGES = [
   { path: '/bd/overtime', file: 'bd/overtime/index.html', priority: '0.6', public: true },
   { path: '/bd/emi', file: 'bd/emi/index.html', priority: '0.6', public: true },
   { path: '/bd/vat', file: 'bd/vat/index.html', priority: '0.6', public: true },
+  { path: '/sa', file: 'sa/index.html', priority: '0.7', public: true },
+  { path: '/sa/end-of-service', file: 'sa/end-of-service/index.html', priority: '0.6', public: true },
+  { path: '/sa/zakat', file: 'sa/zakat/index.html', priority: '0.6', public: true },
+  { path: '/sa/overtime', file: 'sa/overtime/index.html', priority: '0.6', public: true },
+  { path: '/sa/mortgage', file: 'sa/mortgage/index.html', priority: '0.6', public: true },
+  { path: '/sa/vat', file: 'sa/vat/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
