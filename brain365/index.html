@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>브레인365 - 같은 그림 찾기</title>
-<meta name="claude:search" content="시니어를 위한 큰 글씨 기억력 카드 게임 '같은 그림 찾기'. 카드를 눌러 같은 그림 두 장을 찾는 짝 맞추기 게임으로, 6장·8장·12장 세 단계로 진행됩니다. 크고 높은 대비의 화면, 키보드 조작 지원. 다른 이름: 카드 뒤집기, 메모리 게임, 짝 맞추기.">
+<meta name="claude:search" content="시니어를 위한 큰 글씨 기억력 카드 게임 '같은 그림 찾기'. 카드를 눌러 같은 그림 두 장을 찾는 짝 맞추기 게임으로, 6장부터 20장까지 다섯 단계로 진행됩니다. 크고 높은 대비의 화면, 키보드 조작 지원. 다른 이름: 카드 뒤집기, 메모리 게임, 짝 맞추기.">
 <style>
 :root{
   --bg:#fff8e6;
@@ -151,7 +151,7 @@ const STRINGS = {
   cardClosed: (n) => `${n}번 카드, 뒤집혀 있음`,
   cardOpen: (n, name) => `${n}번 카드, ${name}`,
   cardMatched: (n, name) => `${n}번 카드, ${name}, 짝을 찾음`,
-  names: { apple:"사과", umbrella:"우산", flower:"꽃", fish:"물고기", car:"자동차", star:"별" }
+  names: { apple:"사과", umbrella:"우산", flower:"꽃", fish:"물고기", car:"자동차", star:"별", house:"집", tree:"나무", heart:"하트", butterfly:"나비" }
 };
 /* ===== 설정 ===== */
 const CONFIG = {
@@ -162,7 +162,9 @@ const CONFIG = {
   stages: [
     { pairs: 3, cols: 3 },  // 6장
     { pairs: 4, cols: 2 },  // 8장
-    { pairs: 6, cols: 3 }   // 12장
+    { pairs: 6, cols: 3 },  // 12장
+    { pairs: 8, cols: 4 },  // 16장
+    { pairs: 10, cols: 4 }  // 20장
   ]
 };
 /* ===== 그림 (색이 비슷해도 모양으로 구별) ===== */
@@ -173,7 +175,11 @@ const PICS = {
   flower: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 56v38" fill="none" ${S}/><path d="M50 82c-12-2-20-8-22-18 12 0 20 6 22 18z" fill="#2f9e44" ${S}/><g fill="#e64980" ${S}><circle cx="50" cy="20" r="14"/><circle cx="77" cy="38" r="14"/><circle cx="67" cy="66" r="14" transform="translate(-4 -6)"/><circle cx="33" cy="60" r="14" transform="translate(-4 -2)"/><circle cx="23" cy="38" r="14"/></g><circle cx="50" cy="42" r="12" fill="#ffd43b" ${S}/></svg>`,
   fish: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 50C24 26 54 22 70 42L92 24v52L70 58C54 78 24 74 10 50z" fill="#f08c00" ${S}/><circle cx="30" cy="46" r="5" fill="#16202b"/><path d="M52 34c6 10 6 22 0 32" fill="none" ${S}/></svg>`,
   car: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 66V54c0-4 2-6 6-7l12-3 12-14c2-2 4-3 7-3h20c3 0 5 1 7 3l12 14 8 2c4 1 6 3 6 7v13c0 2-2 4-4 4H10c-2 0-4-2-4-4z" fill="#2b8a3e" ${S}/><path d="M34 44l8-12h14v12zM62 44V32h4l10 12z" fill="#d0ebff" ${S}/><circle cx="28" cy="70" r="11" fill="#16202b"/><circle cx="74" cy="70" r="11" fill="#16202b"/><circle cx="28" cy="70" r="4" fill="#fff"/><circle cx="74" cy="70" r="4" fill="#fff"/></svg>`,
-  star: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l12 27 29 3-22 20 7 29-26-15-26 15 7-29L9 38l29-3z" fill="#ffd43b" ${S}/></svg>`
+  star: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l12 27 29 3-22 20 7 29-26-15-26 15 7-29L9 38l29-3z" fill="#ffd43b" ${S}/></svg>`,
+  house: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="46" width="60" height="44" fill="#ffe8a3" ${S}/><path d="M8 50L50 12l42 38z" fill="#c92a2a" ${S}/><rect x="42" y="62" width="16" height="28" fill="#8d5524" ${S}/><rect x="26" y="56" width="10" height="10" fill="#d0ebff" ${S}/></svg>`,
+  tree: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="43" y="58" width="14" height="34" fill="#8d5524" ${S}/><circle cx="30" cy="54" r="18" fill="#37b24d" ${S}/><circle cx="70" cy="54" r="18" fill="#37b24d" ${S}/><circle cx="50" cy="32" r="24" fill="#37b24d" ${S}/></svg>`,
+  heart: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90C10 60 6 32 28 22c12-4 20 4 22 10 2-6 10-14 22-10 22 10 18 38-22 68z" fill="#e8174b" ${S}/></svg>`,
+  butterfly: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="29" cy="36" rx="22" ry="19" fill="#9c36b5" ${S}/><ellipse cx="71" cy="36" rx="22" ry="19" fill="#9c36b5" ${S}/><ellipse cx="34" cy="68" rx="16" ry="14" fill="#cc5de8" ${S}/><ellipse cx="66" cy="68" rx="16" ry="14" fill="#cc5de8" ${S}/><rect x="45" y="24" width="10" height="56" rx="5" fill="#16202b"/><path d="M47 24L38 10M53 24l9-14" fill="none" ${S}/></svg>`
 };
 const PIC_IDS = Object.keys(PICS);
 
