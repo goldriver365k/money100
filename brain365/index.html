@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>브레인365 - 같은 그림 찾기</title>
-<meta name="claude:search" content="시니어를 위한 큰 글씨 기억력 카드 게임 '같은 그림 찾기'. 카드를 눌러 같은 그림 두 장을 찾는 짝 맞추기 게임으로, 6장부터 20장까지 다섯 단계로 진행됩니다. 크고 높은 대비의 화면, 키보드 조작 지원. 다른 이름: 카드 뒤집기, 메모리 게임, 짝 맞추기.">
+<meta name="claude:search" content="시니어를 위한 큰 글씨 기억력 카드 게임 같은 그림 찾기. 그림·숫자·포커 카드 중 하나를 골라 같은 카드 두 장을 찾는 짝 맞추기로, 연습(4장)과 6~16장의 다섯 단계가 있습니다. 시작할 때 앞면을 3초 보여 주고 걸린 시간을 알려 줍니다. 다른 이름: 카드 뒤집기, 메모리 게임, 트럼프 짝 맞추기.">
 <style>
 :root{
   --bg:#fff8e6;
@@ -48,7 +48,7 @@ h2{font-size:30px;line-height:1.25;margin:0}
 .btn.small{font-size:20px;min-height:52px;width:auto;padding:6px 18px;border-radius:14px;border-width:3px}
 :focus-visible{outline:6px solid var(--focus);outline-offset:3px}
 .big-art{width:150px;height:150px;display:flex;gap:0}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px}
 .stage{font-size:22px;font-weight:800}
 .timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 12px;white-space:nowrap}
 .status{
@@ -60,11 +60,11 @@ h2{font-size:30px;line-height:1.25;margin:0}
 .board-wrap{flex:1;display:flex;justify-content:center;align-items:flex-start}
 .board{
   display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);
-  width:min(100%, calc((100dvh - 250px) / var(--rows) * var(--cols)));
+  width:min(100%, calc((100dvh - 300px) / var(--rows) / var(--rh, 1) * var(--cols)));
   min-width:min(100%,220px);
 }
 .card{
-  aspect-ratio:1/1;width:100%;padding:0;cursor:pointer;
+  aspect-ratio:var(--ratio, 1 / 1);width:100%;padding:0;cursor:pointer;position:relative;container-type:inline-size;
   border:4px solid var(--ink);border-radius:18px;
   background:var(--card-back);color:#fff;font:inherit;
   display:flex;align-items:center;justify-content:center;
@@ -76,6 +76,25 @@ h2{font-size:30px;line-height:1.25;margin:0}
 .card.open{background:var(--card-face);transform:scale(1.0)}
 .card.open .back{display:none}
 .card.open .face{display:block}
+.card .face.num{width:100%;height:auto;font-weight:900;font-size:64cqw;line-height:1}
+.c1,.c7{color:#b00020}.c2,.c8{color:#0b2a5b}.c3{color:#1b6e2d}.c4{color:#7a3e00}.c5{color:#8a1c7c}.c6{color:#005f73}
+/* 포커 카드: 세로형(5:7) 트럼프 */
+.board.t-poker .card.open{background:#fffaf0}
+.card .face.poker{position:absolute;inset:0;width:100%;height:100%;display:none}
+.card.open .face.poker{display:block}
+.face.poker .corner{position:absolute;left:6cqw;top:3cqw;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:900}
+.face.poker .corner .r{font-size:24cqw}
+.face.poker .corner .s{font-size:20cqw;margin-top:-1cqw}
+.face.poker .corner.br{left:auto;top:auto;right:6cqw;bottom:3cqw;transform:rotate(180deg)}
+.face.poker .pip{position:absolute;font-size:21cqw;line-height:1;transform:translate(-50%,-50%);font-weight:900}
+.face.poker .pip.flip{transform:translate(-50%,-50%) rotate(180deg)}
+.red{color:#b00020}.navy{color:#0b2a5b}
+.stage{flex:1 1 100%;line-height:1.25}
+.theme-pick{display:flex;flex-direction:column;gap:10px;width:100%;align-items:center}
+.theme-label{font-size:22px;font-weight:800}
+.theme-row{display:flex;gap:8px;width:100%;max-width:380px}
+.theme-btn{flex:1;font:inherit;font-size:20px;font-weight:800;min-height:64px;border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 4px}
+.theme-btn[aria-checked="true"]{background:var(--accent);box-shadow:inset 0 0 0 3px var(--ink)}
 .card.matched{background:#e6f6e6;border-color:var(--ok);border-width:6px}
 .card.picked{border-color:var(--focus);border-width:6px}
 .card[aria-disabled="true"]{cursor:default}
@@ -101,7 +120,16 @@ h2{font-size:30px;line-height:1.25;margin:0}
       <div class="big-art" id="start-art" aria-hidden="true"></div>
       <h1 id="start-title" tabindex="-1" data-t="gameTitle"></h1>
       <p class="sub" data-t="startSub"></p>
+      <div class="theme-pick" role="radiogroup" aria-labelledby="theme-label">
+        <div id="theme-label" class="theme-label" data-t="themeLabel"></div>
+        <div class="theme-row">
+          <button type="button" class="theme-btn" role="radio" data-theme="picture" aria-checked="true"></button>
+          <button type="button" class="theme-btn" role="radio" data-theme="number" aria-checked="false"></button>
+          <button type="button" class="theme-btn" role="radio" data-theme="poker" aria-checked="false"></button>
+        </div>
+      </div>
       <button class="btn" id="btn-start" data-t="startBtn"></button>
+      <button class="btn secondary" id="btn-practice" data-t="practiceBtn"></button>
     </div>
   </section>
 
@@ -141,7 +169,15 @@ const STRINGS = {
   startSub: "같은 그림 두 장을 찾아보세요",
   startBtn: "게임 시작",
   homeBtn: "처음으로",
-  stageLabel: (n, total) => `${n}단계 / ${total}단계`,
+  stageLabel: (n, total, theme) => `${n}단계 / ${total}단계 · ${theme}`,
+  practiceLabel: (theme) => `연습 · ${theme}`,
+  themeLabel: "카드 종류를 골라 주세요",
+  themes: { picture: "그림 카드", number: "숫자 카드", poker: "포커 카드" },
+  practiceBtn: "연습하기",
+  firstStageBtn: "1단계 시작",
+  practiceDoneSub: "연습을 마쳤어요",
+  suits: { H: "하트", S: "스페이드", D: "다이아몬드", C: "클럽" },
+  numberName: (n) => `숫자 ${n}`,
   previewStatus: (s) => `그림을 잘 기억하세요! ${s}`,
   progress: (total, found) => `${total}쌍 중 ${found}쌍 찾았어요`,
   doneTitle: "잘하셨어요! 모든 짝을 찾았어요.",
@@ -152,7 +188,7 @@ const STRINGS = {
   againBtn: "한 판 더",
   restartBtn: "처음으로",
   mascotPlaceholder: "브레인365 토끼 마스코트 자리",
-  cardClosed: (n) => `${n}번 카드, 뒤집혀 있음`,
+  cardClosed: (n) => `${n}번 카드, 뒤집힌 카드`,
   cardOpen: (n, name) => `${n}번 카드, ${name}`,
   cardMatched: (n, name) => `${n}번 카드, ${name}, 짝을 찾음`,
   names: { apple:"사과", umbrella:"우산", flower:"꽃", fish:"물고기", car:"자동차", star:"별", house:"집", tree:"나무", heart:"하트", butterfly:"나비" }
@@ -163,12 +199,13 @@ const CONFIG = {
   mismatchDelayMs: 1200,
   finishDelayMs: 700,
   mascotSrc: "",            // 토끼 마스코트 이미지 주소(예: "rabbit.png")를 넣으면 완료 화면에 표시됩니다
-  stages: [
-    { pairs: 3, cols: 3 },  // 6장
-    { pairs: 4, cols: 2 },  // 8장
-    { pairs: 6, cols: 3 },  // 12장
-    { pairs: 8, cols: 4 },  // 16장
-    { pairs: 10, cols: 4 }  // 20장
+  practice: { pairs: 2, cols: 2 },   // 연습 4장 (시작 화면의 '연습하기')
+  stages: [                           // 화면의 "n단계 / 5단계"는 이 목록에서 나옵니다
+    { pairs: 3, cols: 3 },  // 1단계  6장
+    { pairs: 4, cols: 4 },  // 2단계  8장
+    { pairs: 6, cols: 3 },  // 3단계 12장
+    { pairs: 7, cols: 4 },  // 4단계 14장
+    { pairs: 8, cols: 4 }   // 5단계 16장
   ]
 };
 /* ===== 그림 (색이 비슷해도 모양으로 구별) ===== */
@@ -186,6 +223,45 @@ const PICS = {
   butterfly: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="29" cy="36" rx="22" ry="19" fill="#9c36b5" ${S}/><ellipse cx="71" cy="36" rx="22" ry="19" fill="#9c36b5" ${S}/><ellipse cx="34" cy="68" rx="16" ry="14" fill="#cc5de8" ${S}/><ellipse cx="66" cy="68" rx="16" ry="14" fill="#cc5de8" ${S}/><rect x="45" y="24" width="10" height="56" rx="5" fill="#16202b"/><path d="M47 24L38 10M53 24l9-14" fill="none" ${S}/></svg>`
 };
 const PIC_IDS = Object.keys(PICS);
+
+/* ===== 카드 종류 ===== */
+const SUIT_CHAR = { H: "♥\uFE0E", S: "♠\uFE0E", D: "♦\uFE0E", C: "♣\uFE0E" };
+// 가운데 무늬 위치(카드 가로·세로 %). 아래쪽 절반은 180도 돌려서 실제 트럼프처럼 보이게 함
+const PL = 34, PC = 50, PR = 66;
+const PIPS = {
+  2: [[PC,25],[PC,75]],
+  3: [[PC,25],[PC,50],[PC,75]],
+  4: [[PL,29],[PR,29],[PL,71],[PR,71]],
+  5: [[PL,29],[PR,29],[PC,50],[PL,71],[PR,71]],
+  6: [[PL,29],[PR,29],[PL,50],[PR,50],[PL,71],[PR,71]],
+  7: [[PL,29],[PR,29],[PC,39],[PL,50],[PR,50],[PL,71],[PR,71]],
+  8: [[PL,29],[PR,29],[PC,39],[PL,50],[PR,50],[PC,61],[PL,71],[PR,71]],
+  9: [[PL,27],[PR,27],[PL,42],[PR,42],[PC,50],[PL,58],[PR,58],[PL,73],[PR,73]]
+};
+const THEMES = {
+  picture: {
+    ratio: "1 / 1", rh: 1,
+    pool: PIC_IDS.map(id => ({ id, name: STRINGS.names[id] })),
+    face: (c) => `<span class="face">${PICS[c.id]}</span>`
+  },
+  number: {
+    ratio: "1 / 1", rh: 1,
+    pool: [1,2,3,4,5,6,7,8].map(n => ({ id: "n" + n, rank: String(n), name: STRINGS.numberName(n) })),
+    face: (c) => `<span class="face num c${c.rank}" aria-hidden="true">${c.rank}</span>`
+  },
+  poker: {
+    ratio: "5 / 7", rh: 1.4,
+    pool: [["2","H"],["3","S"],["4","D"],["5","C"],["6","H"],["7","S"],["8","D"],["9","C"]].map(([r, su]) => ({
+      id: r + su, rank: r, suit: su, name: STRINGS.suits[su] + " " + r
+    })),
+    face: (c) => {
+      const g = SUIT_CHAR[c.suit], col = (c.suit === "H" || c.suit === "D") ? "red" : "navy";
+      const pips = PIPS[c.rank].map(([x, y]) => `<span class="pip${y > 50 ? " flip" : ""}" style="left:${x}%;top:${y}%">${g}</span>`).join("");
+      const corner = `<span class="r">${c.rank}</span><span class="s">${g}</span>`;
+      return `<span class="face poker ${col}" aria-hidden="true"><span class="corner">${corner}</span><span class="corner br">${corner}</span>${pips}</span>`;
+    }
+  }
+};
 
 /* ===== 유틸 ===== */
 const $ = (id) => document.getElementById(id);
@@ -218,7 +294,7 @@ function cancelAll(){
   runId++;
 }
 
-const state = { startAt: 0, elapsed: 0, stage: 0, phase: "idle", cards: [], first: -1, found: 0, pairs: 0 };
+const state = { theme: "picture", practice: false, startAt: 0, elapsed: 0, stage: 0, phase: "idle", cards: [], first: -1, found: 0, pairs: 0 };
 // phase: idle | preview | play | lock | done
 
 /* ===== 화면 전환 ===== */
@@ -227,6 +303,7 @@ function show(name){
 }
 function applyStrings(){
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = STRINGS[el.dataset.t]; });
+  document.querySelectorAll(".theme-btn").forEach(b => { b.textContent = STRINGS.themes[b.dataset.theme]; });
   $("start-art").innerHTML = ["apple","fish","star"].map(k => `<span style="width:50px;height:50px;display:block">${PICS[k]}</span>`).join("");
   const m = $("mascot");
   if (CONFIG.mascotSrc){
@@ -245,22 +322,34 @@ function goHome(){
   $("start-title").focus();
 }
 
-function startRound(stageIndex){
+function curCfg(){ return state.practice ? CONFIG.practice : CONFIG.stages[state.stage]; }
+function setTheme(t){
+  state.theme = t;
+  document.querySelectorAll(".theme-btn").forEach(b => b.setAttribute("aria-checked", String(b.dataset.theme === t)));
+}
+document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.theme)));
+
+function startRound(stageIndex, practice){
   cancelAll();                       // 이전 판의 타이머를 모두 정리
-  const cfg = CONFIG.stages[stageIndex];
+  state.practice = !!practice;
+  const cfg = practice ? CONFIG.practice : CONFIG.stages[stageIndex];
+  const theme = THEMES[state.theme];
   state.stage = stageIndex;
   state.pairs = cfg.pairs;
   state.found = 0;
   state.first = -1;
   state.elapsed = 0;
   showTimer(0);
-  const ids = shuffle(PIC_IDS).slice(0, cfg.pairs);
-  state.cards = shuffle([...ids, ...ids]).map(id => ({ id, open: true, matched: false }));
+  const picks = shuffle(theme.pool).slice(0, cfg.pairs);
+  state.cards = shuffle([...picks, ...picks]).map(p => ({ ...p, open: true, matched: false }));
 
   const board = $("board");
   const total = state.cards.length;
   board.style.setProperty("--cols", cfg.cols);
   board.style.setProperty("--rows", Math.ceil(total / cfg.cols));
+  board.style.setProperty("--ratio", theme.ratio);
+  board.style.setProperty("--rh", theme.rh);
+  board.classList.toggle("t-poker", state.theme === "poker");
   board.setAttribute("aria-label", `${total}장`);
   board.innerHTML = "";
   state.cards.forEach((c, i) => {
@@ -269,13 +358,15 @@ function startRound(stageIndex){
     b.className = "card";
     b.dataset.index = i;
     b.dataset.pic = c.id;
-    b.innerHTML = `<span class="back" aria-hidden="true">?</span><span class="face">${PICS[c.id]}</span>`;
+    b.innerHTML = `<span class="back" aria-hidden="true">?</span>${theme.face(c)}`;
     b.tabIndex = i === 0 ? 0 : -1;
     b.addEventListener("click", () => onCard(i));
     board.appendChild(b);
     paint(i);
   });
-  $("stage-label").textContent = STRINGS.stageLabel(stageIndex + 1, CONFIG.stages.length);
+  $("stage-label").textContent = practice
+    ? STRINGS.practiceLabel(STRINGS.themes[state.theme])
+    : STRINGS.stageLabel(stageIndex + 1, CONFIG.stages.length, STRINGS.themes[state.theme]);
   show("game");
 
   // 시작할 때 그림을 보여준 뒤 뒤집기
@@ -326,7 +417,7 @@ function paint(i){
   el.classList.toggle("open", c.open || c.matched);
   el.classList.toggle("matched", c.matched);
   el.classList.toggle("picked", i === state.first && !c.matched);
-  const name = STRINGS.names[c.id];
+  const name = c.name;
   el.setAttribute("aria-label",
     c.matched ? STRINGS.cardMatched(i + 1, name) :
     c.open ? STRINGS.cardOpen(i + 1, name) : STRINGS.cardClosed(i + 1));
@@ -373,8 +464,9 @@ function onCard(i){
 }
 
 function showDone(){
-  const last = state.stage === CONFIG.stages.length - 1;
-  $("done-sub").textContent = STRINGS.doneSub(state.stage + 1) + " · " + STRINGS.doneTime(fmtTime(state.elapsed));
+  const last = !state.practice && state.stage === CONFIG.stages.length - 1;
+  $("done-sub").textContent = (state.practice ? STRINGS.practiceDoneSub : STRINGS.doneSub(state.stage + 1)) + " · " + STRINGS.doneTime(fmtTime(state.elapsed));
+  $("btn-next").textContent = state.practice ? STRINGS.firstStageBtn : STRINGS.nextBtn;
   $("btn-next").hidden = last;
   $("btn-restart").hidden = !last;
   show("done");
@@ -386,7 +478,7 @@ $("board").addEventListener("keydown", (e) => {
   const el = document.activeElement;
   if (!el || !el.classList.contains("card")) return;
   const n = state.cards.length;
-  const cols = CONFIG.stages[state.stage].cols;
+  const cols = curCfg().cols;
   let i = +el.dataset.index, t = i;
   switch (e.key){
     case "ArrowRight": t = i + 1; break;
@@ -406,11 +498,15 @@ $("board").addEventListener("keydown", (e) => {
 });
 
 /* ===== 버튼 연결 ===== */
-$("btn-start").addEventListener("click", () => startRound(0));
+$("btn-start").addEventListener("click", () => startRound(0, false));
+$("btn-practice").addEventListener("click", () => startRound(0, true));
 $("btn-home").addEventListener("click", goHome);
 $("btn-restart").addEventListener("click", goHome);
-$("btn-again").addEventListener("click", () => startRound(state.stage));
-$("btn-next").addEventListener("click", () => startRound(Math.min(state.stage + 1, CONFIG.stages.length - 1)));
+$("btn-again").addEventListener("click", () => startRound(state.stage, state.practice));
+$("btn-next").addEventListener("click", () => {
+  if (state.practice) startRound(0, false);
+  else startRound(Math.min(state.stage + 1, CONFIG.stages.length - 1), false);
+});
 
 applyStrings();
 show("start");
