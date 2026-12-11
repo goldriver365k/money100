@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>এফডিআর সুদের ক্যালকুলেটর: চক্রবৃদ্ধি ও সরল সুদ | HelloLife365</title>
+  <meta name="description" content="জমার পরিমাণ, সুদের হার ও মেয়াদ দিয়ে মেয়াদ শেষে মোট টাকা ও সুদ হিসাব করুন। বিনামূল্যে ও সহজ।">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="এফডিআর সুদের ক্যালকুলেটর: চক্রবৃদ্ধি ও সরল সুদ | HelloLife365">
+  <meta property="og:description" content="জমার পরিমাণ, সুদের হার ও মেয়াদ দিয়ে মেয়াদ শেষে মোট টাকা ও সুদ হিসাব করুন। বিনামূল্যে ও সহজ।">
+  <meta property="og:locale" content="bn_BD">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/bd/bd-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">মূল বিষয়ে যান</a>
+  <header class="top">
+    <a class="brand" href="/bd">HelloLife365 · দৈনন্দিন জীবনের ক্যালকুলেটর</a>
+  </header>
+  <nav class="cat-nav" aria-label="ক্যালকুলেটরের বিভাগ">
+    <a href="/bd">সব ক্যালকুলেটর</a>
+    <a href="/bd#seniors" aria-current="page">অবসর ও প্রবীণ</a>
+    <a href="/bd#work">চাকরি ও মজুরি</a>
+    <a href="/bd#home">বাড়ি ও টাকা</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/bd">সব ক্যালকুলেটর</a> › <a href="/bd#seniors">অবসর ও প্রবীণ</a></p>
+    <p class="badges"><span class="badge cat-seniors">অবসর ও প্রবীণ</span><span class="badge plain">বাংলাদেশের নিয়ম ২০২৬</span></p>
+    <h1>জমার সুদ ও মোট টাকা</h1>
+    <p class="lead">জমা, সুদের হার ও মেয়াদ লিখুন।</p>
+
+    <section class="card" id="calc" aria-label="এফডিআর ও সঞ্চয়ের সুদ">
+      <form class="calc" data-calc="fdr" novalidate>
+        <fieldset><legend>সুদের ধরন</legend>
+          <div class="pills" role="group" aria-label="সুদের ধরন">
+            <button type="button" data-set="compound" data-val="yes" aria-pressed="true">চক্রবৃদ্ধি (প্রতি বছর)</button>
+            <button type="button" data-set="compound" data-val="no" aria-pressed="false">সরল সুদ</button>
+          </div>
+          <input type="hidden" name="compound" value="yes">
+        </fieldset>
+        <label>জমার পরিমাণ (টাকা)<input name="principal" inputmode="decimal" autocomplete="off" placeholder="1,000,000"></label>
+        <label>বার্ষিক সুদের হার (%)<input name="ratePct" inputmode="decimal" autocomplete="off" placeholder="8"></label>
+        <label>মেয়াদ (বছর)<input name="years" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>হিসাবের ভিত্তি</summary>
+          <ul>
+            <li>চক্রবৃদ্ধি: জমা × (১ + হার)^বছর। সরল সুদ: জমা × (১ + হার × বছর)।</li>
+            <li>সুদের হার ব্যাংক অনুযায়ী ভিন্ন হয়। উৎসে কর, আবগারি শুল্ক ও ব্যাংক চার্জ এখানে ধরা হয়নি। আপনার ব্যাংকের সঙ্গে নিশ্চিত করুন।</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">কীভাবে ব্যবহার করবেন</h2>
+      <ol>
+        <li>জমার পরিমাণ লিখুন।</li>
+        <li>সুদের হার ও মেয়াদ লিখুন।</li>
+        <li>মেয়াদ শেষে মোট টাকা ও সুদ দেখুন।</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">উদাহরণ</h2>
+      <p>১০ লাখ টাকা, ৮% সুদ, ৫ বছর (চক্রবৃদ্ধি): মোট প্রায় ১৪,৬৯,৩২৮৳, সুদ ৪,৬৯,৩২৮৳।</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">সাধারণ প্রশ্ন</h2>
+      <details class="faq"><summary>কর ধরা হয়েছে?</summary><p>না। উৎসে কর ও ব্যাংক চার্জ বাদ আছে।</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">সম্পর্কিত ক্যালকুলেটর</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-seniors" href="/bd/gratuity"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">অবসর ও প্রবীণ</span><span class="us-card-title">গ্র্যাচুইটির হিসাব</span><span class="us-card-desc">সর্বশেষ মজুরি ও চাকরির বছর দিয়ে গ্র্যাচুইটির পরিমাণ জানুন।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/bd/emi"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">বাড়ি ও টাকা</span><span class="us-card-title">গৃহঋণের কিস্তি</span><span class="us-card-desc">মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/bd/vat"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">বাড়ি ও টাকা</span><span class="us-card-title">ভ্যাট ক্যালকুলেটর</span><span class="us-card-desc">ভ্যাট যোগ করুন বা আলাদা করুন (১৫%, ১০%, ৭.৫%, ৫%)।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">সব ফলাফল আনুমানিক। সরকারি তথ্য এনবিআর, শ্রম মন্ত্রণালয় ও আপনার ব্যাংকের কাছে। এটি আইনি, কর বা আর্থিক পরামর্শ নয়।</p>
+  </main>
+</body>
+</html>

@@ -149,6 +149,12 @@ export const PAGES = [
   { path: '/ph/sss-contribution', file: 'ph/sss-contribution/index.html', priority: '0.6', public: true },
   { path: '/ph/income-tax', file: 'ph/income-tax/index.html', priority: '0.6', public: true },
   { path: '/ph/home-loan', file: 'ph/home-loan/index.html', priority: '0.6', public: true },
+  { path: '/bd', file: 'bd/index.html', priority: '0.7', public: true },
+  { path: '/bd/gratuity', file: 'bd/gratuity/index.html', priority: '0.6', public: true },
+  { path: '/bd/fdr', file: 'bd/fdr/index.html', priority: '0.6', public: true },
+  { path: '/bd/overtime', file: 'bd/overtime/index.html', priority: '0.6', public: true },
+  { path: '/bd/emi', file: 'bd/emi/index.html', priority: '0.6', public: true },
+  { path: '/bd/vat', file: 'bd/vat/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
