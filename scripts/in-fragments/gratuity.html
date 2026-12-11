@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="gratuity" novalidate>
+        <label>आख़िरी मासिक वेतन (बेसिक + DA, ₹)<input name="salary" inputmode="numeric" autocomplete="off" placeholder="50000"></label>
+        <label>सेवा के पूरे वर्ष<input name="years" inputmode="numeric" autocomplete="off" placeholder="10"></label>
+        <label>अतिरिक्त महीने (0–11)<input name="months" inputmode="numeric" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>गणना का आधार</summary>
+          <ul>
+            <li>ग्रेच्युटी = आख़िरी मासिक वेतन × 15 ÷ 26 × सेवा के वर्ष। 6 महीने से अधिक का समय पूरा वर्ष माना जाता है।</li>
+            <li>सामान्यतः कम से कम 5 वर्ष की सेवा चाहिए। कर-मुक्त अधिकतम सीमा ₹20 लाख मानी गई है।</li>
+            <li>नए श्रम संहिता के नियम और आपकी कंपनी की नीति अलग हो सकती है। अपने नियोक्ता से पुष्टि करें।</li>
+          </ul>
+        </details>
+      </form>

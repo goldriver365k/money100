@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="scss" novalidate>
+        <label>जमा राशि (₹)<input name="deposit" inputmode="numeric" autocomplete="off" placeholder="1500000"></label>
+        <label>वार्षिक ब्याज दर (%)<input name="rate" inputmode="decimal" autocomplete="off" value="8.2"></label>
+        <p class="hint full">60 वर्ष या उससे अधिक उम्र के लोग खाता खोल सकते हैं। अधिकतम जमा ₹30 लाख, अवधि 5 वर्ष।</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>गणना का आधार</summary>
+          <ul>
+            <li>तिमाही ब्याज = जमा राशि × वार्षिक दर ÷ 4। ब्याज हर तिमाही आपके खाते में आता है (<a href="https://www.indiapost.gov.in/" rel="noopener">India Post</a>)।</li>
+            <li>ब्याज दर सरकार हर तिमाही घोषित करती है। हाल की तिमाहियों में दर 8.2% रही है; नई तिमाही की दर जाँच लें।</li>
+            <li>ब्याज पर आयकर लग सकता है। इसकी गणना यहाँ नहीं की गई है।</li>
+          </ul>
+        </details>
+      </form>

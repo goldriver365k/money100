@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="eps" novalidate>
+        <label>पेंशन योग्य मासिक वेतन (बेसिक + DA, ₹)<input name="salary" inputmode="numeric" autocomplete="off" placeholder="15000"></label>
+        <label>पेंशन योग्य सेवा (पूरे वर्ष)<input name="years" inputmode="numeric" autocomplete="off" placeholder="25"></label>
+        <p class="hint full">पेंशन योग्य वेतन आख़िरी 60 महीनों के औसत वेतन के आधार पर तय होता है।</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>गणना का आधार</summary>
+          <ul>
+            <li>मासिक पेंशन = पेंशन योग्य वेतन × पेंशन योग्य सेवा ÷ 70। पेंशन योग्य वेतन की सीमा ₹15,000 है (<a href="https://www.epfindia.gov.in/" rel="noopener">EPFO</a>)।</li>
+            <li>20 वर्ष या उससे अधिक की सेवा पर 2 वर्ष का अतिरिक्त भारांक जोड़ा जाता है। पेंशन के लिए कम से कम 10 वर्ष की सेवा चाहिए।</li>
+            <li>वेतन की सीमा और ऊँचे वेतन पर पेंशन के नियम बदल सकते हैं। EPFO से पुष्टि करें।</li>
+          </ul>
+        </details>
+      </form>

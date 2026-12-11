@@ -107,6 +107,12 @@ export const PAGES = [
   { path: '/th/overtime', file: 'th/overtime/index.html', priority: '0.6', public: true },
   { path: '/th/home-loan', file: 'th/home-loan/index.html', priority: '0.6', public: true },
   { path: '/th/vat', file: 'th/vat/index.html', priority: '0.6', public: true },
+  { path: '/in', file: 'in/index.html', priority: '0.7', public: true },
+  { path: '/in/scss', file: 'in/scss/index.html', priority: '0.6', public: true },
+  { path: '/in/eps-pension', file: 'in/eps-pension/index.html', priority: '0.6', public: true },
+  { path: '/in/gratuity', file: 'in/gratuity/index.html', priority: '0.6', public: true },
+  { path: '/in/emi', file: 'in/emi/index.html', priority: '0.6', public: true },
+  { path: '/in/gst', file: 'in/gst/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

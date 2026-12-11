@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>GST कैलकुलेटर: 5%, 18% और 40% | HelloLife365</title>
+  <meta name="description" content="GST जोड़ें या घटाएँ: 5%, 18% और 40% की दरों पर कीमत तुरंत निकालें। मुफ़्त और आसान।">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GST कैलकुलेटर: 5%, 18% और 40% | HelloLife365">
+  <meta property="og:description" content="GST जोड़ें या घटाएँ: 5%, 18% और 40% की दरों पर कीमत तुरंत निकालें। मुफ़्त और आसान।">
+  <meta property="og:locale" content="hi_IN">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/in/in-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
+  <header class="top">
+    <a class="brand" href="/in">HelloLife365 · जीवन के कैलकुलेटर</a>
+  </header>
+  <nav class="cat-nav" aria-label="कैलकुलेटर की श्रेणियाँ">
+    <a href="/in">सभी कैलकुलेटर</a>
+    <a href="/in#seniors">वरिष्ठ नागरिक</a>
+    <a href="/in#work">नौकरी और वेतन</a>
+    <a href="/in#home" aria-current="page">घर और पैसा</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/in">सभी कैलकुलेटर</a> › <a href="/in#home">घर और पैसा</a></p>
+    <p class="badges"><span class="badge cat-home">घर और पैसा</span><span class="badge plain">भारत के नियम 2026</span></p>
+    <h1>GST कैलकुलेटर</h1>
+    <p class="lead">राशि डालें, दर चुनें और परिणाम देखें।</p>
+
+    <section class="card" id="calc" aria-label="GST कैलकुलेटर">
+      <form class="calc" data-calc="gst" novalidate>
+        <fieldset><legend>गणना की दिशा</legend>
+          <div class="pills" role="group" aria-label="गणना की दिशा">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">GST के बिना → GST सहित</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">GST सहित → GST के बिना</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>राशि (₹)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <label>GST दर<select name="rate"><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>गणना का आधार</summary>
+          <ul>
+            <li>सितंबर 2025 के सुधार के बाद मुख्य दरें 5% और 18% हैं; कुछ चुनिंदा वस्तुओं पर 40% लगता है। कुछ वस्तुओं पर 0% या विशेष दरें भी हैं (<a href="https://www.gst.gov.in/" rel="noopener">GST पोर्टल</a>)।</li>
+            <li>आपकी वस्तु पर कौन सी दर लगती है, यह GST पोर्टल पर देखें।</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">इस्तेमाल कैसे करें</h2>
+      <ol>
+        <li>गणना की दिशा चुनें।</li>
+        <li>राशि डालें और GST दर चुनें।</li>
+        <li>GST के बिना कीमत, GST और कुल राशि देखें।</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">उदाहरण</h2>
+      <p>₹1,000 (GST के बिना) पर 18% GST: कर ₹180, कुल ₹1,180।</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">अक्सर पूछे जाने वाले सवाल</h2>
+      <details class="faq"><summary>अब कौन सी GST दरें हैं?</summary><p>मुख्य दरें 5% और 18% हैं; कुछ वस्तुओं पर 40% लगता है।</p></intails>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">संबंधित कैलकुलेटर</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/in/emi"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">घर और पैसा</span><span class="us-card-title">होम लोन EMI कैलकुलेटर</span><span class="us-card-desc">मकान की कीमत, डाउन पेमेंट, ब्याज और अवधि से मासिक किस्त निकालें।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/in/gratuity"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">नौकरी और वेतन</span><span class="us-card-title">ग्रेच्युटी कैलकुलेटर</span><span class="us-card-desc">आख़िरी वेतन और सेवा के वर्षों से ग्रेच्युटी की राशि निकालें।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/in/scss"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">वरिष्ठ नागरिक</span><span class="us-card-title">वरिष्ठ नागरिक बचत योजना (SCSS) की कमाई</span><span class="us-card-desc">जमा राशि पर हर तिमाही, महीने और साल में कितना ब्याज मिलेगा, जानें।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">सभी परिणाम केवल अनुमान हैं। आधिकारिक आँकड़े EPFO, कर विभाग और आपके बैंक के पास हैं। यह कानूनी, कर या वित्तीय सलाह नहीं है।</p>
+  </main>
+</body>
+</html>
