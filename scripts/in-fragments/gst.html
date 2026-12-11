@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="gst" novalidate>
+        <fieldset><legend>गणना की दिशा</legend>
+          <div class="pills" role="group" aria-label="गणना की दिशा">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">GST के बिना → GST सहित</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">GST सहित → GST के बिना</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>राशि (₹)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <label>GST दर<select name="rate"><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>गणना का आधार</summary>
+          <ul>
+            <li>सितंबर 2025 के सुधार के बाद मुख्य दरें 5% और 18% हैं; कुछ चुनिंदा वस्तुओं पर 40% लगता है। कुछ वस्तुओं पर 0% या विशेष दरें भी हैं (<a href="https://www.gst.gov.in/" rel="noopener">GST पोर्टल</a>)।</li>
+            <li>आपकी वस्तु पर कौन सी दर लगती है, यह GST पोर्टल पर देखें।</li>
+          </ul>
+        </details>
+      </form>

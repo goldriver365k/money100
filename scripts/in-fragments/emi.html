@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="emi" novalidate>
+        <label>मकान की कीमत (₹)<input name="price" inputmode="numeric" autocomplete="off" placeholder="5000000"></label>
+        <label>डाउन पेमेंट (₹)<input name="down" inputmode="numeric" autocomplete="off" placeholder="1000000"></label>
+        <label>वार्षिक ब्याज दर (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="8.5"></label>
+        <label>अवधि (वर्ष)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>गणना का आधार</summary>
+          <ul>
+            <li>हर महीने समान किस्त (EMI), पूरी अवधि में ब्याज दर स्थिर मानकर।</li>
+            <li>प्रोसेसिंग शुल्क, बीमा और स्टांप ड्यूटी शामिल नहीं हैं। फ्लोटिंग दर पर किस्त बदल सकती है। असली शर्तें बैंक तय करता है।</li>
+          </ul>
+        </details>
+      </form>
