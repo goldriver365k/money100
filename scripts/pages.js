@@ -77,6 +77,12 @@ export const PAGES = [
   { path: '/es/salario-bruto', file: 'es/salario-bruto/index.html', priority: '0.6', public: true },
   { path: '/es/hipoteca', file: 'es/hipoteca/index.html', priority: '0.6', public: true },
   { path: '/es/iva', file: 'es/iva/index.html', priority: '0.6', public: true },
+  { path: '/pt', file: 'pt/index.html', priority: '0.7', public: true },
+  { path: '/pt/idade-reforma', file: 'pt/idade-reforma/index.html', priority: '0.6', public: true },
+  { path: '/pt/adiamento-reforma', file: 'pt/adiamento-reforma/index.html', priority: '0.6', public: true },
+  { path: '/pt/salario-bruto', file: 'pt/salario-bruto/index.html', priority: '0.6', public: true },
+  { path: '/pt/credito-habitacao', file: 'pt/credito-habitacao/index.html', priority: '0.6', public: true },
+  { path: '/pt/iva', file: 'pt/iva/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

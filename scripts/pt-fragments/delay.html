@@ -1,0 +1,15 @@
+      <form class="calc" data-calc="delay" novalidate>
+        <label>Pensão mensal prevista (€, 14 pagamentos)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <label>Anos com descontos<input name="years" inputmode="numeric" autocomplete="off" placeholder="35"></label>
+        <label>Meses de adiamento (0–39)<input name="delayMonths" inputmode="numeric" autocomplete="off" placeholder="12"></label>
+        <p class="hint full">O adiamento conta a partir dos 66 anos e 9 meses e até aos 70 anos.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>Por cada mês de adiamento a pensão sobe 0,33 % (15 a 24 anos de descontos), 0,5 % (25 a 34), 0,65 % (35 a 39) ou 1 % (40 ou mais). Os valores devem ser confirmados na Segurança Social.</li>
+            <li>A pensão não pode ultrapassar 92 % da melhor remuneração de referência. Este cálculo não verifica esse limite.</li>
+            <li>Valores brutos, antes de IRS.</li>
+          </ul>
+        </details>
+      </form>
