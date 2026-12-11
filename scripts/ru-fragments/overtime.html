@@ -1,0 +1,13 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>Оклад в месяц (₽)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="80000"></label>
+        <label>Норма часов в месяце<input name="monthHours" inputmode="decimal" autocomplete="off" value="165"></label>
+        <label>Сверхурочных часов<input name="hours" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Основа расчёта</summary>
+          <ul>
+            <li>Первые два часа сверхурочной работы оплачиваются не менее чем в полуторном размере, остальные — не менее чем в двойном (ТК РФ, ст. 152).</li>
+            <li>Почасовая ставка = оклад ÷ норма часов в месяце. Норма зависит от производственного календаря. Надбавки и условия коллективного договора не учитываются.</li>
+          </ul>
+        </details>
+      </form>

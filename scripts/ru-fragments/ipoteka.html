@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="ipoteka" novalidate>
+        <label>Стоимость жилья (₽)<input name="price" inputmode="decimal" autocomplete="off" placeholder="8000000"></label>
+        <label>Первоначальный взнос (₽)<input name="down" inputmode="decimal" autocomplete="off" placeholder="2000000"></label>
+        <label>Ставка в год (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="12"></label>
+        <label>Срок (лет)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Основа расчёта</summary>
+          <ul>
+            <li>Аннуитетный платёж: сумма одинакова каждый месяц, ставка фиксированная.</li>
+            <li>Страхование, комиссии и льготные программы не учитываются. Реальные условия определяет банк.</li>
+          </ul>
+        </details>
+      </form>

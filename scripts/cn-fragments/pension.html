@@ -1,0 +1,17 @@
+      <form class="calc" data-calc="pension" novalidate>
+        <label>退休上年度当地社平工资（元/月）<input name="avgWage" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+        <label>本人指数化月平均缴费工资（元/月）<input name="indexed" inputmode="decimal" autocomplete="off" placeholder="8000"></label>
+        <label>累计缴费年限（年）<input name="years" inputmode="decimal" autocomplete="off" placeholder="30"></label>
+        <label>个人账户储存额（元，选填）<input name="account" inputmode="decimal" autocomplete="off" placeholder="100000"></label>
+        <label>个人账户计发月数（选填）<input name="months" inputmode="numeric" autocomplete="off" placeholder="139"></label>
+        <p class="hint full">计发月数：60岁退休为139，55岁为170，50岁为195（国发〔2005〕38号）。其他年龄请查官方表格。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>基础养老金 = （当地社平工资 + 本人指数化月平均缴费工资）÷ 2 × 缴费年限 × 1%。</li>
+            <li>个人账户养老金 = 个人账户储存额 ÷ 计发月数。</li>
+            <li>按月领取养老金至少需缴费15年。过渡性养老金、调整待遇等未计入，实际金额以社保经办机构核定为准（<a href="https://www.mohrss.gov.cn/" rel="noopener">人社部</a>）。</li>
+          </ul>
+        </details>
+      </form>

@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="rumah" novalidate>
+        <label>Harga rumah (RM)<input name="price" inputmode="decimal" autocomplete="off" placeholder="500,000"></label>
+        <label>Bayaran pendahuluan (RM)<input name="down" inputmode="decimal" autocomplete="off" placeholder="50,000"></label>
+        <label>Kadar faedah setahun (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="4.2"></label>
+        <label>Tempoh (tahun)<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Asas pengiraan</summary>
+          <ul>
+            <li>Ansuran bulanan tetap dengan kadar faedah tetap sepanjang tempoh.</li>
+            <li>Insurans, yuran guaman dan duti setem tidak termasuk. Syarat sebenar ditentukan oleh bank.</li>
+          </ul>
+        </details>
+      </form>

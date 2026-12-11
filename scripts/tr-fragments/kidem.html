@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="kidem" novalidate>
+        <label>Aylık brüt ücret (₺)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="60.000"></label>
+        <label>Çalışılan tam yıl<input name="years" inputmode="numeric" autocomplete="off" placeholder="10"></label>
+        <label>Ek ay (0–11)<input name="months" inputmode="numeric" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Hesaplama dayanağı</summary>
+          <ul>
+            <li>Her tam yıl için 30 günlük brüt ücret ödenir; artan süre için kıst hesabı yapılır. En az 1 yıl çalışmış olmak gerekir.</li>
+            <li>Ücret, dönemin kıdem tazminatı tavanını geçemez: 1 Temmuz – 31 Aralık 2026 için 73.729,87 ₺ (<a href="https://www.hmb.gov.tr/" rel="noopener">Hazine ve Maliye Bakanlığı</a>). 2027 tavanı henüz açıklanmadı.</li>
+            <li>Tazminattan yalnızca %0,759 damga vergisi kesilir. Yol, yemek gibi yan hakların brüte dahil edilmesi ve işten ayrılma nedeninin hak doğurup doğurmadığı bu hesapta kontrol edilmez.</li>
+          </ul>
+        </details>
+      </form>

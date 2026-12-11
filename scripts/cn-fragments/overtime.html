@@ -1,0 +1,15 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>月工资（元）<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="8700"></label>
+        <label>工作日加班（小时）<input name="weekday" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>休息日加班（小时）<input name="rest" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>法定节假日加班（小时）<input name="holiday" inputmode="decimal" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>小时工资 = 月工资 ÷ 21.75天 ÷ 8小时。</li>
+            <li>工作日加班不低于150%，休息日加班（不能补休时）不低于200%，法定节假日加班不低于300%（《劳动法》第44条）。</li>
+            <li>综合计算工时制、不定时工作制等特殊情形不适用，请以单位约定和当地规定为准。</li>
+          </ul>
+        </details>
+      </form>

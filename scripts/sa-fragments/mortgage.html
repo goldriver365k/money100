@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>سعر العقار (ريال)<input name="price" inputmode="decimal" autocomplete="off" placeholder="1,000,000"></label>
+        <label>الدفعة الأولى (ريال)<input name="down" inputmode="decimal" autocomplete="off" placeholder="200,000"></label>
+        <label>نسبة الربح السنوية (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <label>المدة (سنوات)<input name="years" inputmode="numeric" autocomplete="off" value="25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>أساس الحساب</summary>
+          <ul>
+            <li>قسط شهري ثابت بنسبة ثابتة طوال المدة (تقدير تقريبي).</li>
+            <li>الرسوم والتأمين والضمانات غير مشمولة. الشروط الفعلية يحددها البنك أو الجهة المموّلة.</li>
+          </ul>
+        </details>
+      </form>

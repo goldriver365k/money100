@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>হিসাবের দিক</legend>
+          <div class="pills" role="group" aria-label="হিসাবের দিক">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">ভ্যাট যোগ করুন</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">ভ্যাট আলাদা করুন</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>পরিমাণ (টাকা)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1,000"></label>
+        <label>ভ্যাটের হার<select name="rate"><option value="5">৫%</option><option value="7.5">৭.৫%</option><option value="10">১০%</option><option value="15" selected>১৫%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>হিসাবের ভিত্তি</summary>
+          <ul>
+            <li>সাধারণ ভ্যাটের হার ১৫%। কিছু পণ্য ও সেবায় ৫%, ৭.৫% ও ১০% হার আছে (<a href="https://nbr.gov.bd/" rel="noopener">এনবিআর</a>)।</li>
+            <li>আপনার পণ্য বা সেবায় কোন হার প্রযোজ্য তা এনবিআরের ওয়েবসাইটে দেখে নিন।</li>
+          </ul>
+        </details>
+      </form>

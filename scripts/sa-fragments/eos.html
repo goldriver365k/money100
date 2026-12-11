@@ -1,0 +1,21 @@
+      <form class="calc" data-calc="eos" novalidate>
+        <fieldset><legend>سبب انتهاء العمل</legend>
+          <div class="pills" role="group" aria-label="سبب انتهاء العمل">
+            <button type="button" data-set="resign" data-val="no" aria-pressed="true">إنهاء العقد أو التقاعد</button>
+            <button type="button" data-set="resign" data-val="yes" aria-pressed="false">استقالة العامل</button>
+          </div>
+          <input type="hidden" name="resign" value="no">
+        </fieldset>
+        <label>آخر أجر شهري (ريال)<input name="wage" inputmode="decimal" autocomplete="off" placeholder="10,000"></label>
+        <label>سنوات الخدمة الكاملة<input name="years" inputmode="numeric" autocomplete="off" placeholder="8"></label>
+        <label>أشهر إضافية (0–11)<input name="months" inputmode="numeric" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>أساس الحساب</summary>
+          <ul>
+            <li>تُحسب المكافأة بنصف شهر عن كل سنة من السنوات الخمس الأولى، وبشهر كامل عن كل سنة بعد ذلك، ويُحتسب الجزء من السنة بالتناسب (نظام العمل، المادة 84) (<a href="https://www.hrsd.gov.sa/" rel="noopener">وزارة الموارد البشرية والتنمية الاجتماعية</a>).</li>
+            <li>عند استقالة العامل تُخفَّض المكافأة: لا شيء قبل سنتين، ثلث المكافأة من سنتين إلى أقل من خمس، ثلثاها من خمس إلى أقل من عشر، وكاملة بعد عشر سنوات (المادة 85).</li>
+            <li>الأجر المعتمد هو آخر أجر فعلي. تفاصيل العقد والحالات الخاصة تُراجع مع جهة العمل.</li>
+          </ul>
+        </details>
+      </form>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Ипотечный калькулятор: платёж и переплата | HelloLife365</title>
+  <meta name="description" content="Рассчитайте ежемесячный платёж по ипотеке, общую сумму и переплату по стоимости жилья, взносу, ставке и сроку. Бесплатно и просто.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ипотечный калькулятор: платёж и переплата | HelloLife365">
+  <meta property="og:description" content="Рассчитайте ежемесячный платёж по ипотеке, общую сумму и переплату по стоимости жилья, взносу, ставке и сроку. Бесплатно и просто.">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/ru/ru-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к основному содержанию</a>
+  <header class="top">
+    <a class="brand" href="/ru">HelloLife365 · Калькуляторы на каждый день</a>
+  </header>
+  <nav class="cat-nav" aria-label="Категории калькуляторов">
+    <a href="/ru">Все калькуляторы</a>
+    <a href="/ru#seniors">Пенсия и пожилые</a>
+    <a href="/ru#work">Работа и налоги</a>
+    <a href="/ru#home" aria-current="page">Жильё и деньги</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/ru">Все калькуляторы</a> › <a href="/ru#home">Жильё и деньги</a></p>
+    <p class="badges"><span class="badge cat-home">Жильё и деньги</span><span class="badge plain">Правила РФ 2026</span></p>
+    <h1>Платёж по ипотеке</h1>
+    <p class="lead">Введите стоимость, взнос, ставку и срок.</p>
+
+    <section class="card" id="calc" aria-label="Ипотечный калькулятор">
+      <form class="calc" data-calc="ipoteka" novalidate>
+        <label>Стоимость жилья (₽)<input name="price" inputmode="decimal" autocomplete="off" placeholder="8000000"></label>
+        <label>Первоначальный взнос (₽)<input name="down" inputmode="decimal" autocomplete="off" placeholder="2000000"></label>
+        <label>Ставка в год (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="12"></label>
+        <label>Срок (лет)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Основа расчёта</summary>
+          <ul>
+            <li>Аннуитетный платёж: сумма одинакова каждый месяц, ставка фиксированная.</li>
+            <li>Страхование, комиссии и льготные программы не учитываются. Реальные условия определяет банк.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Как пользоваться</h2>
+      <ol>
+        <li>Введите стоимость и первоначальный взнос.</li>
+        <li>Введите ставку и срок.</li>
+        <li>Посмотрите платёж и переплату.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Пример</h2>
+      <p>Жильё 8 000 000 ₽, взнос 2 000 000 ₽, 12% годовых, 20 лет: платёж 66 065,17 ₽ в месяц, переплата 9 855 640 ₽.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Частые вопросы</h2>
+      <details class="faq"><summary>Какой платёж?</summary><p>Аннуитетный: одинаковый каждый месяц.</p></details>
+      <details class="faq"><summary>Что не учтено?</summary><p>Страховка, комиссии и льготные программы.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Похожие калькуляторы</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/ru/nds"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">Жильё и деньги</span><span class="us-card-title">Калькулятор НДС</span><span class="us-card-desc">Добавить или выделить НДС: 22%, 10%, 0%.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/ru/ndfl"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Работа и налоги</span><span class="us-card-title">НДФЛ 2026</span><span class="us-card-desc">Прогрессивная шкала: 13%, 15%, 18%, 20%, 22%.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/ru/overtime"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Работа и налоги</span><span class="us-card-title">Оплата сверхурочных</span><span class="us-card-desc">Первые 2 часа — 1,5×, дальше — 2× (ст. 152 ТК РФ).</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Все результаты — оценка. Официальные данные у СФР, ФНС и вашего банка. Это не юридическая, налоговая или финансовая консультация.</p>
+  </main>
+</body>
+</html>

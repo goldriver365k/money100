@@ -1,0 +1,20 @@
+      <form class="calc" data-calc="fdr" novalidate>
+        <fieldset><legend>সুদের ধরন</legend>
+          <div class="pills" role="group" aria-label="সুদের ধরন">
+            <button type="button" data-set="compound" data-val="yes" aria-pressed="true">চক্রবৃদ্ধি (প্রতি বছর)</button>
+            <button type="button" data-set="compound" data-val="no" aria-pressed="false">সরল সুদ</button>
+          </div>
+          <input type="hidden" name="compound" value="yes">
+        </fieldset>
+        <label>জমার পরিমাণ (টাকা)<input name="principal" inputmode="decimal" autocomplete="off" placeholder="1,000,000"></label>
+        <label>বার্ষিক সুদের হার (%)<input name="ratePct" inputmode="decimal" autocomplete="off" placeholder="8"></label>
+        <label>মেয়াদ (বছর)<input name="years" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>হিসাবের ভিত্তি</summary>
+          <ul>
+            <li>চক্রবৃদ্ধি: জমা × (১ + হার)^বছর। সরল সুদ: জমা × (১ + হার × বছর)।</li>
+            <li>সুদের হার ব্যাংক অনুযায়ী ভিন্ন হয়। উৎসে কর, আবগারি শুল্ক ও ব্যাংক চার্জ এখানে ধরা হয়নি। আপনার ব্যাংকের সঙ্গে নিশ্চিত করুন।</li>
+          </ul>
+        </details>
+      </form>

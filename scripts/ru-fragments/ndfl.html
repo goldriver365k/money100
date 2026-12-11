@@ -1,0 +1,12 @@
+      <form class="calc" data-calc="ndfl" novalidate>
+        <label>Доход в месяц до налога (₽)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="300000"></label>
+        <label>Месяцев в году<input name="months" inputmode="numeric" autocomplete="off" value="12"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Основа расчёта</summary>
+          <ul>
+            <li>С 2025 года НДФЛ — прогрессивный: 13% до 2,4 млн ₽ в год, 15% от 2,4 до 5 млн ₽, 18% от 5 до 20 млн ₽, 20% от 20 до 50 млн ₽, 22% свыше 50 млн ₽ (<a href="https://www.nalog.gov.ru/" rel="noopener">ФНС</a>).</li>
+            <li>Вычеты и льготы не учитываются. Границы ставок 18% и 20% проверьте на сайте ФНС.</li>
+          </ul>
+        </details>
+      </form>

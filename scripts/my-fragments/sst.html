@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="sst" novalidate>
+        <fieldset><legend>Arah pengiraan</legend>
+          <div class="pills" role="group" aria-label="Arah pengiraan">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Tambah cukai</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Asingkan cukai</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Jumlah (RM)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1,000"></label>
+        <label>Kadar cukai<select name="rate"><option value="5">5% (cukai jualan)</option><option value="8" selected>8% (cukai perkhidmatan)</option><option value="10">10% (cukai jualan)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Asas pengiraan</summary>
+          <ul>
+            <li>Cukai jualan 5% atau 10% dan cukai perkhidmatan 8% (<a href="https://mysst.customs.gov.my/" rel="noopener">Kastam Malaysia</a>).</li>
+            <li>Semak kadar yang terpakai untuk barang atau perkhidmatan anda di portal MySST.</li>
+          </ul>
+        </details>
+      </form>

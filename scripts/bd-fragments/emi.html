@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="emi" novalidate>
+        <label>বাড়ির দাম (টাকা)<input name="price" inputmode="decimal" autocomplete="off" placeholder="5,000,000"></label>
+        <label>ডাউন পেমেন্ট (টাকা)<input name="down" inputmode="decimal" autocomplete="off" placeholder="1,000,000"></label>
+        <label>বার্ষিক সুদের হার (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="11"></label>
+        <label>মেয়াদ (বছর)<input name="years" inputmode="numeric" autocomplete="off" value="20"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>হিসাবের ভিত্তি</summary>
+          <ul>
+            <li>পুরো মেয়াদে নির্দিষ্ট সুদের হারে প্রতি মাসে সমান কিস্তি ধরা হয়েছে।</li>
+            <li>প্রক্রিয়াকরণ ফি, বিমা ও রেজিস্ট্রেশন খরচ ধরা হয়নি। প্রকৃত শর্ত ব্যাংক ঠিক করে।</li>
+          </ul>
+        </details>
+      </form>

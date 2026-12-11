@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>房贷计算器：等额本息与等额本金月供 | HelloLife365</title>
+  <meta name="description" content="输入房价、首付、年利率和年限，计算等额本息和等额本金的月供、总还款额与总利息。免费、简单。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="房贷计算器：等额本息与等额本金月供 | HelloLife365">
+  <meta property="og:description" content="输入房价、首付、年利率和年限，计算等额本息和等额本金的月供、总还款额与总利息。免费、简单。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/cn/cn-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="top">
+    <a class="brand" href="/cn">HelloLife365 · 生活计算器</a>
+  </header>
+  <nav class="cat-nav" aria-label="计算器分类">
+    <a href="/cn">全部计算器</a>
+    <a href="/cn#seniors">老年人</a>
+    <a href="/cn#work">工作与工资</a>
+    <a href="/cn#home" aria-current="page">住房与金钱</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/cn">全部计算器</a> › <a href="/cn#home">住房与金钱</a></p>
+    <p class="badges"><span class="badge cat-home">住房与金钱</span><span class="badge plain">中国规则 2026</span></p>
+    <h1>房贷月供</h1>
+    <p class="lead">输入房价、首付、年利率和年限。</p>
+
+    <section class="card" id="calc" aria-label="房贷月供计算器">
+      <form class="calc" data-calc="mortgage" novalidate>
+        <fieldset><legend>还款方式</legend>
+          <div class="pills" role="group" aria-label="还款方式">
+            <button type="button" data-set="method" data-val="annuity" aria-pressed="true">等额本息</button>
+            <button type="button" data-set="method" data-val="principal" aria-pressed="false">等额本金</button>
+          </div>
+          <input type="hidden" name="method" value="annuity">
+        </fieldset>
+        <label>房价（元）<input name="price" inputmode="decimal" autocomplete="off" placeholder="3000000"></label>
+        <label>首付（元）<input name="down" inputmode="decimal" autocomplete="off" placeholder="900000"></label>
+        <label>年利率（%）<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3.5"></label>
+        <label>贷款年限（年）<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>等额本息：每月还款额固定。等额本金：每月还本金固定，利息逐月递减，月供逐月减少。</li>
+            <li>贷款利率以银行实际利率为准（参考中国人民银行授权公布的LPR）。公积金贷款、手续费、保险等未计入。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使用方法</h2>
+      <ol>
+        <li>选择还款方式。</li>
+        <li>输入房价、首付、年利率和贷款年限。</li>
+        <li>查看月供、总还款额和总利息。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">示例</h2>
+      <p>房价3,000,000元、首付900,000元、年利率3.5%、30年（等额本息）：贷款¥2,100,000，月供约¥9,429.94，总利息约¥1,294,778。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">常见问题</h2>
+      <details class="faq"><summary>两种方式有什么区别？</summary><p>等额本息每月还款额固定；等额本金月供逐月递减，总利息更少。</p></details>
+      <details class="faq"><summary>利率从哪里查？</summary><p>以银行实际利率为准，可参考中国人民银行授权公布的LPR。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">相关计算器</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/cn/income-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">工作与工资</span><span class="us-card-title">个人所得税计算器</span><span class="us-card-desc">估算全年个税、每月平均个税和税后收入。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/cn/overtime"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">工作与工资</span><span class="us-card-title">加班费计算器</span><span class="us-card-desc">按工作日150%、休息日200%、节假日300%计算加班费。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/cn/pension"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">老年人</span><span class="us-card-title">基本养老金估算</span><span class="us-card-desc">用社平工资、缴费工资和缴费年限估算每月养老金。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">所有结果仅为估算，官方数据以社保经办机构、税务部门和您的银行为准，不构成法律、税务或理财建议。</p>
+  </main>
+</body>
+</html>

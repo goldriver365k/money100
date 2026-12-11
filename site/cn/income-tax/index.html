@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>个人所得税计算器 2026：综合所得税率表 | HelloLife365</title>
+  <meta name="description" content="按综合所得7级超额累进税率（3%–45%）和每年6万元基本减除费用，估算全年个税与税后收入。免费、简单。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="个人所得税计算器 2026：综合所得税率表 | HelloLife365">
+  <meta property="og:description" content="按综合所得7级超额累进税率（3%–45%）和每年6万元基本减除费用，估算全年个税与税后收入。免费、简单。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/cn/cn-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="top">
+    <a class="brand" href="/cn">HelloLife365 · 生活计算器</a>
+  </header>
+  <nav class="cat-nav" aria-label="计算器分类">
+    <a href="/cn">全部计算器</a>
+    <a href="/cn#seniors">老年人</a>
+    <a href="/cn#work" aria-current="page">工作与工资</a>
+    <a href="/cn#home">住房与金钱</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/cn">全部计算器</a> › <a href="/cn#work">工作与工资</a></p>
+    <p class="badges"><span class="badge cat-work">工作与工资</span><span class="badge plain">中国规则 2026</span></p>
+    <h1>个人所得税估算</h1>
+    <p class="lead">输入月工资、五险一金和专项附加扣除。</p>
+
+    <section class="card" id="calc" aria-label="个人所得税计算器">
+      <form class="calc" data-calc="tax" novalidate>
+        <label>每月税前工资（元）<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="20000"></label>
+        <label>每月“五险一金”个人缴纳（元）<input name="insurance" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>每月专项附加扣除合计（元）<input name="extra" inputmode="decimal" autocomplete="off" value="0"></label>
+        <label>年终奖（几个月工资）<input name="bonus" inputmode="decimal" autocomplete="off" value="0"></label>
+        <p class="hint full">年终奖并入综合所得合并计算（简化口径）。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>计算依据</summary>
+          <ul>
+            <li>应纳税所得额 = 年收入 − 6万元基本减除费用 − 专项扣除 − 专项附加扣除。</li>
+            <li>综合所得税率：3%、10%、20%、25%、30%、35%、45%，分7级超额累进（<a href="https://www.chinatax.gov.cn/" rel="noopener">国家税务总局</a>）。</li>
+            <li>本页按全年汇算口径估算，不含其他扣除和单独计税的项目。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使用方法</h2>
+      <ol>
+        <li>输入每月税前工资。</li>
+        <li>输入每月五险一金个人缴纳额和专项附加扣除。</li>
+        <li>查看全年个税和税后收入。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">示例</h2>
+      <p>月薪20,000元、五险一金3,000元、专项附加扣除2,000元：应纳税所得额¥120,000，适用税率10%，全年个税约¥9,480（每月约¥790）。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">常见问题</h2>
+      <details class="faq"><summary>起征点是多少？</summary><p>每年6万元基本减除费用，相当于每月5,000元。</p></details>
+      <details class="faq"><summary>年终奖怎么算？</summary><p>本页按并入综合所得的简化口径估算，实际可能有单独计税等方式。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">相关计算器</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/cn/overtime"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">工作与工资</span><span class="us-card-title">加班费计算器</span><span class="us-card-desc">按工作日150%、休息日200%、节假日300%计算加班费。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/cn/pension"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">老年人</span><span class="us-card-title">基本养老金估算</span><span class="us-card-desc">用社平工资、缴费工资和缴费年限估算每月养老金。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/cn/mortgage"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">住房与金钱</span><span class="us-card-title">房贷月供计算器</span><span class="us-card-desc">等额本息与等额本金，计算月供、总利息。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">所有结果仅为估算，官方数据以社保经办机构、税务部门和您的银行为准，不构成法律、税务或理财建议。</p>
+  </main>
+</body>
+</html>

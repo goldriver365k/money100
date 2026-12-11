@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>اتجاه الحساب</legend>
+          <div class="pills" role="group" aria-label="اتجاه الحساب">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">إضافة الضريبة</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">استخراج الضريبة</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>المبلغ (ريال)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1,000"></label>
+        <label>النسبة<select name="rate"><option value="15" selected>15%</option><option value="0">0%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>أساس الحساب</summary>
+          <ul>
+            <li>النسبة الأساسية لضريبة القيمة المضافة 15% منذ 1 يوليو 2020، وبعض السلع والخدمات بنسبة صفر (<a href="https://zatca.gov.sa/" rel="noopener">هيئة الزكاة والضريبة والجمارك</a>).</li>
+            <li>تأكد من النسبة المطبقة على سلعتك أو خدمتك.</li>
+          </ul>
+        </details>
+      </form>

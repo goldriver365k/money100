@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>ভ্যাট ক্যালকুলেটর: ১৫%, ১০%, ৭.৫% ও ৫% | HelloLife365</title>
+  <meta name="description" content="ভ্যাট যোগ করুন বা আলাদা করুন: সাধারণ হার ১৫%। ভ্যাট ছাড়া দাম, ভ্যাট ও মোট টাকা সঙ্গে সঙ্গে। বিনামূল্যে ও সহজ।">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ভ্যাট ক্যালকুলেটর: ১৫%, ১০%, ৭.৫% ও ৫% | HelloLife365">
+  <meta property="og:description" content="ভ্যাট যোগ করুন বা আলাদা করুন: সাধারণ হার ১৫%। ভ্যাট ছাড়া দাম, ভ্যাট ও মোট টাকা সঙ্গে সঙ্গে। বিনামূল্যে ও সহজ।">
+  <meta property="og:locale" content="bn_BD">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/bd/bd-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">মূল বিষয়ে যান</a>
+  <header class="top">
+    <a class="brand" href="/bd">HelloLife365 · দৈনন্দিন জীবনের ক্যালকুলেটর</a>
+  </header>
+  <nav class="cat-nav" aria-label="ক্যালকুলেটরের বিভাগ">
+    <a href="/bd">সব ক্যালকুলেটর</a>
+    <a href="/bd#seniors">অবসর ও প্রবীণ</a>
+    <a href="/bd#work">চাকরি ও মজুরি</a>
+    <a href="/bd#home" aria-current="page">বাড়ি ও টাকা</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/bd">সব ক্যালকুলেটর</a> › <a href="/bd#home">বাড়ি ও টাকা</a></p>
+    <p class="badges"><span class="badge cat-home">বাড়ি ও টাকা</span><span class="badge plain">বাংলাদেশের নিয়ম ২০২৬</span></p>
+    <h1>ভ্যাট ক্যালকুলেটর</h1>
+    <p class="lead">পরিমাণ লিখুন, হার ও দিক বেছে নিন।</p>
+
+    <section class="card" id="calc" aria-label="ভ্যাট ক্যালকুলেটর">
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>হিসাবের দিক</legend>
+          <div class="pills" role="group" aria-label="হিসাবের দিক">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">ভ্যাট যোগ করুন</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">ভ্যাট আলাদা করুন</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>পরিমাণ (টাকা)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1,000"></label>
+        <label>ভ্যাটের হার<select name="rate"><option value="5">৫%</option><option value="7.5">৭.৫%</option><option value="10">১০%</option><option value="15" selected>১৫%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>হিসাবের ভিত্তি</summary>
+          <ul>
+            <li>সাধারণ ভ্যাটের হার ১৫%। কিছু পণ্য ও সেবায় ৫%, ৭.৫% ও ১০% হার আছে (<a href="https://nbr.gov.bd/" rel="noopener">এনবিআর</a>)।</li>
+            <li>আপনার পণ্য বা সেবায় কোন হার প্রযোজ্য তা এনবিআরের ওয়েবসাইটে দেখে নিন।</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">কীভাবে ব্যবহার করবেন</h2>
+      <ol>
+        <li>হিসাবের দিক বেছে নিন।</li>
+        <li>পরিমাণ লিখুন ও হার বাছুন।</li>
+        <li>ভ্যাট ছাড়া দাম, ভ্যাট ও মোট দেখুন।</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">উদাহরণ</h2>
+      <p>১,০০০ টাকার সঙ্গে ১৫% ভ্যাট: ভ্যাট ১৫০.০০৳, মোট ১,১৫০.০০৳।</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">সাধারণ প্রশ্ন</h2>
+      <details class="faq"><summary>সাধারণ হার কত?</summary><p>১৫%। কিছু পণ্যে ৫%, ৭.৫% বা ১০%।</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">সম্পর্কিত ক্যালকুলেটর</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/bd/emi"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">বাড়ি ও টাকা</span><span class="us-card-title">গৃহঋণের কিস্তি</span><span class="us-card-desc">মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/bd/fdr"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.8-2.5 2.2-2.5 1-2.5 2.2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg></span><span class="us-card-body"><span class="us-card-cat">অবসর ও প্রবীণ</span><span class="us-card-title">এফডিআর ও সঞ্চয়ের সুদ</span><span class="us-card-desc">জমার উপর সুদ ও মেয়াদ শেষে মোট টাকা হিসাব করুন।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/bd/overtime"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="us-card-body"><span class="us-card-cat">চাকরি ও মজুরি</span><span class="us-card-title">ওভারটাইমের হিসাব</span><span class="us-card-desc">ঘণ্টার মজুরি ও দ্বিগুণ হারে ওভারটাইমের টাকা।</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">সব ফলাফল আনুমানিক। সরকারি তথ্য এনবিআর, শ্রম মন্ত্রণালয় ও আপনার ব্যাংকের কাছে। এটি আইনি, কর বা আর্থিক পরামর্শ নয়।</p>
+  </main>
+</body>
+</html>
