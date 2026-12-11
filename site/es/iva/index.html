@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Calculadora de IVA: 21 %, 10 % y 4 % | HelloLife365</title>
+  <meta name="description" content="Calcule el IVA al instante: de precio sin IVA a con IVA y al revés, con los tipos del 21 %, 10 % y 4 %. Gratis.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculadora de IVA: 21 %, 10 % y 4 % | HelloLife365">
+  <meta property="og:description" content="Calcule el IVA al instante: de precio sin IVA a con IVA y al revés, con los tipos del 21 %, 10 % y 4 %. Gratis.">
+  <meta property="og:locale" content="es_ES">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/es/es-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <a class="brand" href="/es">HelloLife365 · Calculadoras de la vida</a>
+  </header>
+  <nav class="cat-nav" aria-label="Categorías de calculadoras">
+    <a href="/es">Todas las calculadoras</a>
+    <a href="/es#seniors">Mayores</a>
+    <a href="/es#work">Trabajo y sueldo</a>
+    <a href="/es#home" aria-current="page">Casa y dinero</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/es">Todas las calculadoras</a> › <a href="/es#home">Casa y dinero</a></p>
+    <p class="badges"><span class="badge cat-home">Casa y dinero</span><span class="badge plain">Normas de España 2026</span></p>
+    <h1>Calculadora de IVA</h1>
+    <p class="lead">Escriba el importe, elija el tipo y vea el resultado.</p>
+
+    <section class="card" id="calc" aria-label="Calculadora de IVA">
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Dirección</legend>
+          <div class="pills" role="group" aria-label="Dirección">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Sin IVA → con IVA</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Con IVA → sin IVA</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Importe (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Tipo de IVA<select name="rate"><option value="21" selected>21 % (general)</option><option value="10">10 % (reducido)</option><option value="4">4 % (superreducido)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base del cálculo</summary>
+          <ul>
+            <li>Tipos de IVA en España: 21 % general, 10 % reducido, 4 % superreducido (pan, leche, frutas, libros…).</li>
+            <li>Los importes se redondean al céntimo. Algunos productos tienen un tipo distinto: consulte a la Agencia Tributaria.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Cómo se usa</h2>
+      <ol>
+        <li>Elija la dirección del cálculo.</li>
+        <li>Escriba el importe y elija el tipo de IVA.</li>
+        <li>Lea el precio sin IVA, el IVA y el total.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Ejemplo</h2>
+      <p>100 € sin IVA al 21 %: 21,00 € de IVA, 121,00 € en total.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Preguntas frecuentes</h2>
+      <details class="faq"><summary>¿Qué es el IVA superreducido?</summary><p>Un 4 % para productos básicos como pan, leche, frutas, verduras y libros.</p></estails>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Calculadoras relacionadas</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/es/hipoteca"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Casa y dinero</span><span class="us-card-title">Calculadora de hipoteca</span><span class="us-card-desc">Calcule la cuota mensual de su hipoteca según precio, entrada, interés y plazo.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/es/salario-bruto"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Trabajo y sueldo</span><span class="us-card-title">Sueldo bruto anual y mensual</span><span class="us-card-desc">Pase de sueldo anual a mensual (12 o 14 pagas) y compárelo con el salario mínimo.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/es/jubilacion-demorada"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="us-card-body"><span class="us-card-cat">Mayores</span><span class="us-card-title">Jubilación demorada: cuánto sube la pensión</span><span class="us-card-desc">Vea cuánto aumenta su pensión si retrasa la jubilación, con un 4 % por cada año.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Todos los resultados son estimaciones. Valen las cifras oficiales de la Seguridad Social, la Agencia Tributaria y su banco. Esto no es asesoramiento legal, fiscal ni financiero.</p>
+  </main>
+</body>
+</html>

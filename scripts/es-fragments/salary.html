@@ -1,0 +1,20 @@
+      <form class="calc" data-calc="salary" novalidate>
+        <fieldset><legend>Conozco el salario</legend>
+          <div class="pills" role="group" aria-label="Tipo de salario">
+            <button type="button" data-set="mode" data-val="yearly" aria-pressed="true">Anual</button>
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="false">Mensual</button>
+          </div>
+          <input type="hidden" name="mode" value="yearly">
+        </fieldset>
+        <label>Importe bruto (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="24000"></label>
+        <label>Número de pagas<select name="payments"><option value="14" selected>14 pagas</option><option value="12">12 pagas</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base del cálculo</summary>
+          <ul>
+            <li>Salario mensual ＝ salario anual ÷ número de pagas.</li>
+            <li>El salario mínimo interprofesional 2026 es de 1.221 € al mes en 14 pagas, es decir 17.094 € al año (<a href="https://www.boe.es/" rel="noopener">BOE</a>).</li>
+            <li>Importes brutos, antes de IRPF y de la cotización a la Seguridad Social.</li>
+          </ul>
+        </details>
+      </form>

@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Dirección</legend>
+          <div class="pills" role="group" aria-label="Dirección">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Sin IVA → con IVA</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Con IVA → sin IVA</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Importe (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Tipo de IVA<select name="rate"><option value="21" selected>21 % (general)</option><option value="10">10 % (reducido)</option><option value="4">4 % (superreducido)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base del cálculo</summary>
+          <ul>
+            <li>Tipos de IVA en España: 21 % general, 10 % reducido, 4 % superreducido (pan, leche, frutas, libros…).</li>
+            <li>Los importes se redondean al céntimo. Algunos productos tienen un tipo distinto: consulte a la Agencia Tributaria.</li>
+          </ul>
+        </details>
+      </form>

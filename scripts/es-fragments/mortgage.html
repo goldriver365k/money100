@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>Precio de la vivienda (€)<input name="price" inputmode="numeric" autocomplete="off" placeholder="250000"></label>
+        <label>Entrada (€)<input name="down" inputmode="numeric" autocomplete="off" placeholder="50000"></label>
+        <label>Interés anual (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3,2"></label>
+        <label>Plazo (años)<input name="years" inputmode="numeric" autocomplete="off" value="25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base del cálculo</summary>
+          <ul>
+            <li>Cuota constante (sistema francés) con interés fijo.</li>
+            <li>No incluye gastos de compra (impuestos, notaría, registro), seguros ni comisiones. Las condiciones reales las da su banco.</li>
+          </ul>
+        </details>
+      </form>
