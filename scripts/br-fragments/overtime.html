@@ -1,0 +1,15 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>Salário bruto mensal (R$)<input name="salary" inputmode="decimal" autocomplete="off" placeholder="2.200"></label>
+        <label>Jornada semanal<select name="weekly"><option value="44" selected>44 horas (220 h/mês)</option><option value="40">40 horas (200 h/mês)</option><option value="36">36 horas (180 h/mês)</option><option value="30">30 horas (150 h/mês)</option></select></label>
+        <label>Horas extras com 50 % (dias úteis)<input name="h50" inputmode="decimal" autocomplete="off" placeholder="10"></label>
+        <label>Horas extras com 100 % (domingos e feriados)<input name="h100" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>Valor da hora normal = salário mensal ÷ (horas semanais × 5). Com 44 horas, o divisor é 220.</li>
+            <li>A hora extra tem adicional de, no mínimo, 50 % (Constituição, art. 7º). Domingos e feriados trabalhados costumam ter 100 %, conforme a convenção coletiva.</li>
+            <li>Não inclui o reflexo no descanso semanal remunerado (DSR), nas férias e no 13º salário, nem o adicional noturno. Confira a sua convenção coletiva.</li>
+          </ul>
+        </details>
+      </form>

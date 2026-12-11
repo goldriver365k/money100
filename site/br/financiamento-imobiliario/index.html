@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Simulador de financiamento imobiliário: SAC e Price | HelloLife365</title>
+  <meta name="description" content="Simule a parcela do financiamento imobiliário pelo SAC ou pela Tabela Price a partir do valor do imóvel, da entrada, dos juros e do prazo. Grátis.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulador de financiamento imobiliário: SAC e Price | HelloLife365">
+  <meta property="og:description" content="Simule a parcela do financiamento imobiliário pelo SAC ou pela Tabela Price a partir do valor do imóvel, da entrada, dos juros e do prazo. Grátis.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/br/br-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="/br">HelloLife365 · Calculadoras do dia a dia</a>
+  </header>
+  <nav class="cat-nav" aria-label="Categorias de calculadoras">
+    <a href="/br">Todas as calculadoras</a>
+    <a href="/br#seniors">Aposentadoria</a>
+    <a href="/br#work">Trabalho e salário</a>
+    <a href="/br#home" aria-current="page">Casa e dinheiro</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/br">Todas as calculadoras</a> › <a href="/br#home">Casa e dinheiro</a></p>
+    <p class="badges"><span class="badge cat-home">Casa e dinheiro</span><span class="badge plain">Regras do Brasil 2026</span></p>
+    <h1>Financiamento imobiliário: parcela mensal</h1>
+    <p class="lead">Escolha o sistema e escreva o valor do imóvel, a entrada, os juros e o prazo.</p>
+
+    <section class="card" id="calc" aria-label="Simulador de financiamento imobiliário">
+      <form class="calc" data-calc="mortgage" novalidate>
+        <fieldset><legend>Sistema de amortização</legend>
+          <div class="pills" role="group" aria-label="Sistema de amortização">
+            <button type="button" data-set="system" data-val="sac" aria-pressed="true">SAC</button>
+            <button type="button" data-set="system" data-val="price" aria-pressed="false">Price</button>
+          </div>
+          <input type="hidden" name="system" value="sac">
+        </fieldset>
+        <label>Valor do imóvel (R$)<input name="price" inputmode="numeric" autocomplete="off" placeholder="400.000"></label>
+        <label>Entrada (R$)<input name="down" inputmode="numeric" autocomplete="off" placeholder="100.000"></label>
+        <label>Taxa de juros efetiva anual (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="11,5"></label>
+        <label>Prazo (anos)<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>SAC: a amortização é constante e a parcela cai com o tempo. Price: a parcela é fixa.</li>
+            <li>A taxa mensal é obtida da taxa efetiva anual. Não inclui seguros, tarifas, ITBI, escritura nem correção pela TR. As condições reais dependem do banco.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Como usar</h2>
+      <ol>
+        <li>Escolha SAC ou Price.</li>
+        <li>Escreva o valor do imóvel e a entrada.</li>
+        <li>Escreva os juros efetivos anuais e o prazo e leia a parcela.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Exemplo</h2>
+      <p>Imóvel de R$ 400.000,00, entrada de R$ 100.000,00, juros de 11,5 % ao ano por 30 anos no SAC: primeira parcela de R$ 3.567,07, última de R$ 840,93 e cerca de R$ 493.440,00 de juros.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Perguntas frequentes</h2>
+      <details class="faq"><summary>Qual é a diferença entre SAC e Price?</summary><p>No SAC a parcela começa maior e diminui. Na Price a parcela é fixa, mas os juros totais costumam ser maiores.</p></brtails>
+      <details class="faq"><summary>O que não está incluído?</summary><p>Seguros, tarifas, ITBI, escritura e a correção pela TR.</p></brtails>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Calculadoras relacionadas</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/br/salario-liquido"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Trabalho e salário</span><span class="us-card-title">Salário líquido (INSS e Imposto de Renda)</span><span class="us-card-desc">Calcule o salário líquido depois do INSS e do Imposto de Renda, com a isenção até R$ 5.000.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/br/hora-extra"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Trabalho e salário</span><span class="us-card-title">Calculadora de horas extras</span><span class="us-card-desc">Calcule as horas extras com adicional de 50 % ou 100 % a partir do salário.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/br/idade-aposentadoria"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="us-card-body"><span class="us-card-cat">Aposentadoria</span><span class="us-card-title">Idade para se aposentar (INSS)</span><span class="us-card-desc">Veja a idade mínima para a aposentadoria por idade e se você já cumpre a carência.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Todos os resultados são estimativas. Valem os valores oficiais do INSS, da Receita Federal, da Caixa e do seu banco. Isto não é aconselhamento jurídico, fiscal nem financeiro.</p>
+  </main>
+</body>
+</html>

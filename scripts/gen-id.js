@@ -174,7 +174,7 @@ ${p.how.map((x) => `        <li>${esc(x)}</li>`).join('\n')}
 
     <section class="content" aria-labelledby="h-faq">
       <h2 id="h-faq">Pertanyaan umum</h2>
-${p.faq.map(([q, a]) => `      <details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></idtails>`).join('\n')}
+${p.faq.map(([q, a]) => `      <details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
     </section>
 
     <section class="content" aria-labelledby="h-rel">

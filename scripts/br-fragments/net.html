@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="net" novalidate>
+        <label>Salário bruto mensal (R$)<input name="gross" inputmode="decimal" autocomplete="off" placeholder="5.000"></label>
+        <label>Dependentes<input name="dependents" inputmode="numeric" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>INSS do empregado em 2026: 7,5 % até R$ 1.621,00, 9 % até R$ 2.902,84, 12 % até R$ 4.354,27 e 14 % até o teto de R$ 8.475,55, por faixas. A contribuição máxima é R$ 988,09.</li>
+            <li>Imposto de Renda na fonte: tabela progressiva mensal (isento até R$ 2.428,80; alíquotas de 7,5 % a 27,5 %), com dedução de R$ 189,59 por dependente ou o desconto simplificado de R$ 607,20, o que for maior.</li>
+            <li>Em 2026, quem ganha até R$ 5.000 por mês fica isento de IR; entre R$ 5.000,01 e R$ 7.350 há uma redução gradual (<a href="https://www.gov.br/receitafederal/" rel="noopener">Receita Federal</a>).</li>
+            <li>Não inclui vale-transporte, plano de saúde, pensão alimentícia nem outros descontos.</li>
+          </ul>
+        </details>
+      </form>
