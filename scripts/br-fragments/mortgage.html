@@ -1,0 +1,21 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <fieldset><legend>Sistema de amortização</legend>
+          <div class="pills" role="group" aria-label="Sistema de amortização">
+            <button type="button" data-set="system" data-val="sac" aria-pressed="true">SAC</button>
+            <button type="button" data-set="system" data-val="price" aria-pressed="false">Price</button>
+          </div>
+          <input type="hidden" name="system" value="sac">
+        </fieldset>
+        <label>Valor do imóvel (R$)<input name="price" inputmode="numeric" autocomplete="off" placeholder="400.000"></label>
+        <label>Entrada (R$)<input name="down" inputmode="numeric" autocomplete="off" placeholder="100.000"></label>
+        <label>Taxa de juros efetiva anual (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="11,5"></label>
+        <label>Prazo (anos)<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>SAC: a amortização é constante e a parcela cai com o tempo. Price: a parcela é fixa.</li>
+            <li>A taxa mensal é obtida da taxa efetiva anual. Não inclui seguros, tarifas, ITBI, escritura nem correção pela TR. As condições reais dependem do banco.</li>
+          </ul>
+        </details>
+      </form>

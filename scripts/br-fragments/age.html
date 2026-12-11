@@ -1,0 +1,21 @@
+      <form class="calc" data-calc="age" novalidate>
+        <fieldset><legend>Sexo</legend>
+          <div class="pills" role="group" aria-label="Sexo">
+            <button type="button" data-set="sex" data-val="f" aria-pressed="true">Mulher</button>
+            <button type="button" data-set="sex" data-val="m" aria-pressed="false">Homem</button>
+          </div>
+          <input type="hidden" name="sex" value="f">
+        </fieldset>
+        <label>Anos de contribuição ao INSS<input name="years" inputmode="numeric" autocomplete="off" placeholder="20"></label>
+        <label>Quando começou a contribuir?<select name="before"><option value="1" selected>Antes de 13/11/2019</option><option value="0">Depois de 13/11/2019</option></select></label>
+        <p class="hint full">Veja o seu tempo de contribuição no aplicativo ou no site Meu INSS.</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>Aposentadoria por idade (regra permanente, Reforma da Previdência de 2019): 62 anos para mulheres e 65 anos para homens (<a href="https://www.gov.br/inss/" rel="noopener">INSS</a>).</li>
+            <li>Carência: 15 anos de contribuição. Para homens que começaram a contribuir depois de 13/11/2019, 20 anos.</li>
+            <li>Não inclui regras de transição por pontos ou pedágio, aposentadoria especial, rural nem por incapacidade. O valor do benefício não é calculado aqui.</li>
+          </ul>
+        </details>
+      </form>

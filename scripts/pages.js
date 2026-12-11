@@ -161,6 +161,12 @@ export const PAGES = [
   { path: '/sa/overtime', file: 'sa/overtime/index.html', priority: '0.6', public: true },
   { path: '/sa/mortgage', file: 'sa/mortgage/index.html', priority: '0.6', public: true },
   { path: '/sa/vat', file: 'sa/vat/index.html', priority: '0.6', public: true },
+  { path: '/br', file: 'br/index.html', priority: '0.7', public: true },
+  { path: '/br/idade-aposentadoria', file: 'br/idade-aposentadoria/index.html', priority: '0.6', public: true },
+  { path: '/br/fgts', file: 'br/fgts/index.html', priority: '0.6', public: true },
+  { path: '/br/salario-liquido', file: 'br/salario-liquido/index.html', priority: '0.6', public: true },
+  { path: '/br/financiamento-imobiliario', file: 'br/financiamento-imobiliario/index.html', priority: '0.6', public: true },
+  { path: '/br/hora-extra', file: 'br/hora-extra/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

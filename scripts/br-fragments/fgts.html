@@ -1,0 +1,13 @@
+      <form class="calc" data-calc="fgts" novalidate>
+        <label>Salário bruto mensal (R$)<input name="salary" inputmode="decimal" autocomplete="off" placeholder="3.000"></label>
+        <label>Meses de trabalho na empresa<input name="months" inputmode="numeric" autocomplete="off" placeholder="24"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>A empresa deposita 8 % do salário por mês na conta do FGTS (<a href="https://www.caixa.gov.br/" rel="noopener">Caixa</a>).</li>
+            <li>Na dispensa sem justa causa, o trabalhador recebe uma multa de 40 % sobre o saldo, paga pela empresa.</li>
+            <li>É uma estimativa: o saldo real tem correção (TR e juros de 3 % ao ano) e depende dos saques feitos. Confira no aplicativo FGTS.</li>
+          </ul>
+        </details>
+      </form>
