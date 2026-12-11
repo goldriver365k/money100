@@ -1,0 +1,13 @@
+      <form class="calc" data-calc="tfr" novalidate>
+        <label>Retribuzione annua lorda (RAL, €)<input name="ral" inputmode="decimal" autocomplete="off" placeholder="27000"></label>
+        <label>Anni di servizio<input name="years" inputmode="numeric" autocomplete="off" placeholder="10"></label>
+        <label>Mesi in più (0–11)<input name="months" inputmode="numeric" autocomplete="off" value="0"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base di calcolo</summary>
+          <ul>
+            <li>Quota annua di TFR = retribuzione annua ÷ 13,5 (art. 2120 del Codice civile).</li>
+            <li>La rivalutazione annua (1,5% fisso + 75% dell'inflazione) e la tassazione non sono incluse. Per la RAL si usano le voci che entrano nella base TFR del tuo contratto.</li>
+          </ul>
+        </details>
+      </form>

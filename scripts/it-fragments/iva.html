@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="iva" novalidate>
+        <fieldset><legend>Direzione del calcolo</legend>
+          <div class="pills" role="group" aria-label="Direzione del calcolo">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Da netto a lordo (+ IVA)</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Da lordo a netto (− IVA)</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Importo (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <label>Aliquota IVA<select name="rate"><option value="4">4%</option><option value="5">5%</option><option value="10">10%</option><option value="22" selected>22%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base di calcolo</summary>
+          <ul>
+            <li>Aliquota ordinaria 22%; aliquote ridotte 10%, 5% e 4% per beni e servizi specifici (<a href="https://www.agenziaentrate.gov.it/" rel="noopener">Agenzia delle Entrate</a>).</li>
+            <li>Controlla quale aliquota si applica al tuo bene o servizio.</li>
+          </ul>
+        </details>
+      </form>

@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mutuo" novalidate>
+        <label>Prezzo della casa (€)<input name="price" inputmode="decimal" autocomplete="off" placeholder="250000"></label>
+        <label>Anticipo (€)<input name="down" inputmode="decimal" autocomplete="off" placeholder="50000"></label>
+        <label>Tasso annuo (TAN, %)<input name="tanPct" inputmode="decimal" autocomplete="off" placeholder="3,5"></label>
+        <label>Durata (anni)<input name="years" inputmode="numeric" autocomplete="off" value="25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base di calcolo</summary>
+          <ul>
+            <li>Rata costante (ammortamento alla francese) con tasso fisso per tutta la durata.</li>
+            <li>Spese di istruttoria, assicurazioni e imposte non sono incluse. Le condizioni reali dipendono dalla banca.</li>
+          </ul>
+        </details>
+      </form>

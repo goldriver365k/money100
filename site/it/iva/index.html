@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>Calcolo IVA: scorporo e aggiunta al 22%, 10%, 5% e 4% | HelloLife365</title>
+  <meta name="description" content="Aggiungi o scorpora l'IVA: aliquote 22%, 10%, 5% e 4%. Importo netto, IVA e totale subito. Gratuito e semplice.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calcolo IVA: scorporo e aggiunta al 22%, 10%, 5% e 4% | HelloLife365">
+  <meta property="og:description" content="Aggiungi o scorpora l'IVA: aliquote 22%, 10%, 5% e 4%. Importo netto, IVA e totale subito. Gratuito e semplice.">
+  <meta property="og:locale" content="it_IT">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/it/it-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto principale</a>
+  <header class="top">
+    <a class="brand" href="/it">HelloLife365 · Calcolatori della vita quotidiana</a>
+  </header>
+  <nav class="cat-nav" aria-label="Categorie di calcolatori">
+    <a href="/it">Tutti i calcolatori</a>
+    <a href="/it#seniors">Pensione e anziani</a>
+    <a href="/it#work">Lavoro e tasse</a>
+    <a href="/it#home" aria-current="page">Casa e soldi</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/it">Tutti i calcolatori</a> › <a href="/it#home">Casa e soldi</a></p>
+    <p class="badges"><span class="badge cat-home">Casa e soldi</span><span class="badge plain">Regole Italia 2026</span></p>
+    <h1>Calcolo IVA</h1>
+    <p class="lead">Inserisci l'importo, scegli l'aliquota e il verso del calcolo.</p>
+
+    <section class="card" id="calc" aria-label="Calcolo IVA">
+      <form class="calc" data-calc="iva" novalidate>
+        <fieldset><legend>Direzione del calcolo</legend>
+          <div class="pills" role="group" aria-label="Direzione del calcolo">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Da netto a lordo (+ IVA)</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Da lordo a netto (− IVA)</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Importo (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="1000"></label>
+        <label>Aliquota IVA<select name="rate"><option value="4">4%</option><option value="5">5%</option><option value="10">10%</option><option value="22" selected>22%</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base di calcolo</summary>
+          <ul>
+            <li>Aliquota ordinaria 22%; aliquote ridotte 10%, 5% e 4% per beni e servizi specifici (<a href="https://www.agenziaentrate.gov.it/" rel="noopener">Agenzia delle Entrate</a>).</li>
+            <li>Controlla quale aliquota si applica al tuo bene o servizio.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">Come si usa</h2>
+      <ol>
+        <li>Scegli la direzione.</li>
+        <li>Inserisci importo e aliquota.</li>
+        <li>Leggi netto, IVA e totale.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Esempio</h2>
+      <p>1.000 € più IVA al 22%: IVA 220,00 €, totale 1220,00 €.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Domande frequenti</h2>
+      <details class="faq"><summary>Quali aliquote esistono?</summary><p>22% ordinaria; ridotte 10%, 5% e 4%.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Calcolatori correlati</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/it/mutuo"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Casa e soldi</span><span class="us-card-title">Calcolo rata del mutuo</span><span class="us-card-desc">Rata mensile, totale pagato e interessi del mutuo.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/it/irpef"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">Lavoro e tasse</span><span class="us-card-title">Calcolo IRPEF 2026</span><span class="us-card-desc">Imposta lorda per scaglioni: 23%, 33% e 43%.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/it/tfr"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">Pensione e anziani</span><span class="us-card-title">Calcolo TFR (liquidazione)</span><span class="us-card-desc">Stima il trattamento di fine rapporto con RAL e anni di servizio.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Tutti i risultati sono stime. I dati ufficiali sono quelli di INPS, Agenzia delle Entrate e della tua banca. Non è consulenza legale, fiscale o finanziaria.</p>
+  </main>
+</body>
+</html>

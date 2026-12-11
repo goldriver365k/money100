@@ -119,6 +119,12 @@ export const PAGES = [
   { path: '/cn/income-tax', file: 'cn/income-tax/index.html', priority: '0.6', public: true },
   { path: '/cn/overtime', file: 'cn/overtime/index.html', priority: '0.6', public: true },
   { path: '/cn/mortgage', file: 'cn/mortgage/index.html', priority: '0.6', public: true },
+  { path: '/it', file: 'it/index.html', priority: '0.7', public: true },
+  { path: '/it/eta-pensione', file: 'it/eta-pensione/index.html', priority: '0.6', public: true },
+  { path: '/it/tfr', file: 'it/tfr/index.html', priority: '0.6', public: true },
+  { path: '/it/irpef', file: 'it/irpef/index.html', priority: '0.6', public: true },
+  { path: '/it/mutuo', file: 'it/mutuo/index.html', priority: '0.6', public: true },
+  { path: '/it/iva', file: 'it/iva/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
