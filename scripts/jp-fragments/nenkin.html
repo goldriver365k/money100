@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="nenkin" novalidate>
+        <label>保険料を納めた月数（最大480）<input name="months" inputmode="numeric" autocomplete="off" placeholder="480"></label>
+        <label>受け取りを始める年齢（60〜75歳）<input name="startAge" inputmode="numeric" autocomplete="off" value="65"></label>
+        <p class="hint full">40年（480か月）すべて納めると満額です。60〜64歳は繰上げ、66〜75歳は繰下げになります。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>老齢基礎年金（令和8年度）＝ 満額 847,300円 × 納めた月数 ÷ 480（<a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" rel="noopener">日本年金機構</a>）。</li>
+            <li>繰上げは1か月ごとに0.4%減（昭和37年4月2日以後生まれ）、繰下げは1か月ごとに0.7%増。最大で60歳は24%減、75歳は84%増です。</li>
+            <li>昭和37年4月1日以前生まれの方は繰上げの減額率が異なります。厚生年金やその他の加算は含みません。</li>
+          </ul>
+        </details>
+      </form>

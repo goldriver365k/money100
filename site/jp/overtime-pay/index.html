@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>残業代の計算 割増25%・60時間超50% | HelloLife365</title>
+  <meta name="description" content="月給と1か月の残業時間から時間外手当を計算。労働基準法第37条にもとづき、25%割増、月60時間を超える分は50%割増。無料・かんたん。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="残業代の計算 割増25%・60時間超50% | HelloLife365">
+  <meta property="og:description" content="月給と1か月の残業時間から時間外手当を計算。労働基準法第37条にもとづき、25%割増、月60時間を超える分は50%割増。無料・かんたん。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/jp/jp-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">メインコンテンツへ</a>
+  <header class="top">
+    <a class="brand" href="/jp">HelloLife365 · 生活計算機</a>
+  </header>
+  <nav class="cat-nav" aria-label="計算機のカテゴリ">
+    <a href="/jp">すべての計算機</a>
+    <a href="/jp#seniors">シニア</a>
+    <a href="/jp#work" aria-current="page">給与・働き方</a>
+    <a href="/jp#home">住まい・お金</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/jp">すべての計算機</a> › <a href="/jp#work">給与・働き方</a></p>
+    <p class="badges"><span class="badge cat-work">給与・働き方</span><span class="badge plain">2026年度の日本の制度</span></p>
+    <h1>残業代（時間外手当）の計算</h1>
+    <p class="lead">月給と残業した時間を入れると、残業代がわかります。</p>
+
+    <section class="card" id="calc" aria-label="残業代（時間外手当）の計算">
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>月給（円）<input name="monthly" inputmode="numeric" autocomplete="off" placeholder="320000"></label>
+        <label>月の平均所定労働時間<input name="monthlyHours" inputmode="decimal" autocomplete="off" value="160"></label>
+        <label>1か月の時間外労働（時間）<input name="hours" inputmode="decimal" autocomplete="off" placeholder="45"></label>
+        <p class="hint full">時間外労働のみの計算です。深夜や休日の割増は含みません。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>労働基準法第37条：時間外労働は25%以上の割増、月60時間を超えた分は50%以上の割増です。</li>
+            <li>1時間あたりの賃金 ＝ 月給 ÷ 月平均所定労働時間。会社の規定や手当の扱いで変わることがあります。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使い方</h2>
+      <ol>
+        <li>月給と、月の平均所定労働時間を入力します（わからなければ160のまま）。</li>
+        <li>1か月の時間外労働の時間を入力します。</li>
+        <li>残業代の合計を確認します。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">計算例</h2>
+      <p>月給320,000円（時給換算2,000円）で残業70時間：60時間は25%増、残り10時間は50%増で、残業代は180,000円です。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">よくある質問</h2>
+      <details class="faq"><summary>時給はどう計算しますか？</summary><p>月給 ÷ 月平均所定労働時間です。手当によっては月給に含めない場合があります。</p></details>
+      <details class="faq"><summary>深夜や休日は？</summary><p>この計算は時間外労働のみです。深夜（25%）や法定休日（35%）の割増は含みません。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">関連する計算機</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/jp/wage-convert"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">給与・働き方</span><span class="us-card-title">月給・時給の換算</span><span class="us-card-desc">月給を時給に、時給を月給に換算します。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/jp/basic-pension"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="us-card-body"><span class="us-card-cat">シニア</span><span class="us-card-title">老齢基礎年金（国民年金）の受給額</span><span class="us-card-desc">納めた月数と受け取り開始年齢から、毎月の年金額を計算します。繰上げ・繰下げも比べられます。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/jp/consumption-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">住まい・お金</span><span class="us-card-title">消費税の計算</span><span class="us-card-desc">税抜と税込を、10%・8%で相互に計算します。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">計算結果は目安です。実際の金額は日本年金機構、税務署、金融機関などの公式の案内をご確認ください。専門的な助言ではありません。</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>月給（円）<input name="monthly" inputmode="numeric" autocomplete="off" placeholder="320000"></label>
+        <label>月の平均所定労働時間<input name="monthlyHours" inputmode="decimal" autocomplete="off" value="160"></label>
+        <label>1か月の時間外労働（時間）<input name="hours" inputmode="decimal" autocomplete="off" placeholder="45"></label>
+        <p class="hint full">時間外労働のみの計算です。深夜や休日の割増は含みません。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>労働基準法第37条：時間外労働は25%以上の割増、月60時間を超えた分は50%以上の割増です。</li>
+            <li>1時間あたりの賃金 ＝ 月給 ÷ 月平均所定労働時間。会社の規定や手当の扱いで変わることがあります。</li>
+          </ul>
+        </details>
+      </form>

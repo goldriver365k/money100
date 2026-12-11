@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>住宅ローン返済額シミュレーション | HelloLife365</title>
+  <meta name="description" content="物件価格、頭金、年利、返済期間から、元利均等返済の毎月の返済額と総利息を計算。無料・かんたん。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="住宅ローン返済額シミュレーション | HelloLife365">
+  <meta property="og:description" content="物件価格、頭金、年利、返済期間から、元利均等返済の毎月の返済額と総利息を計算。無料・かんたん。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/jp/jp-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">メインコンテンツへ</a>
+  <header class="top">
+    <a class="brand" href="/jp">HelloLife365 · 生活計算機</a>
+  </header>
+  <nav class="cat-nav" aria-label="計算機のカテゴリ">
+    <a href="/jp">すべての計算機</a>
+    <a href="/jp#seniors">シニア</a>
+    <a href="/jp#work">給与・働き方</a>
+    <a href="/jp#home" aria-current="page">住まい・お金</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/jp">すべての計算機</a> › <a href="/jp#home">住まい・お金</a></p>
+    <p class="badges"><span class="badge cat-home">住まい・お金</span><span class="badge plain">2026年度の日本の制度</span></p>
+    <h1>住宅ローンの毎月の返済額</h1>
+    <p class="lead">物件価格、頭金、金利、返済期間を入れてください。</p>
+
+    <section class="card" id="calc" aria-label="住宅ローンの返済額">
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>物件価格（円）<input name="price" inputmode="numeric" autocomplete="off" placeholder="40000000"></label>
+        <label>頭金（円）<input name="down" inputmode="numeric" autocomplete="off" placeholder="5000000"></label>
+        <label>年利（%）<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="1.5"></label>
+        <label>返済期間（年）<input name="years" inputmode="numeric" autocomplete="off" value="35"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>「元利均等返済」：毎月の返済額が同じになる方式です。金利は固定として計算します。</li>
+            <li>手数料、保証料、固定資産税などは含みません。実際の条件は金融機関でご確認ください。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使い方</h2>
+      <ol>
+        <li>物件価格と頭金を入力します。</li>
+        <li>年利と返済期間を入力します。</li>
+        <li>毎月の返済額と総利息を確認します。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">計算例</h2>
+      <p>4,000万円の物件、頭金500万円、年利1.5%、35年：借入35,000,000円、毎月107,165円、総利息およそ10,009,113円です。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">よくある質問</h2>
+      <details class="faq"><summary>元利均等返済とは？</summary><p>毎月の返済額が同じ方式です。最初は利息の割合が大きく、だんだん元金の割合が増えます。</p></details>
+      <details class="faq"><summary>金利が変わると？</summary><p>変動金利では返済額が変わります。この計算は金利が一定として計算しています。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">関連する計算機</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-home" href="/jp/consumption-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg></span><span class="us-card-body"><span class="us-card-cat">住まい・お金</span><span class="us-card-title">消費税の計算</span><span class="us-card-desc">税抜と税込を、10%・8%で相互に計算します。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/jp/wage-convert"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">給与・働き方</span><span class="us-card-title">月給・時給の換算</span><span class="us-card-desc">月給を時給に、時給を月給に換算します。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/jp/basic-pension"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="us-card-body"><span class="us-card-cat">シニア</span><span class="us-card-title">老齢基礎年金（国民年金）の受給額</span><span class="us-card-desc">納めた月数と受け取り開始年齢から、毎月の年金額を計算します。繰上げ・繰下げも比べられます。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">計算結果は目安です。実際の金額は日本年金機構、税務署、金融機関などの公式の案内をご確認ください。専門的な助言ではありません。</p>
+  </main>
+</body>
+</html>

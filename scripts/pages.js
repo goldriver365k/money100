@@ -59,6 +59,12 @@ export const PAGES = [
   { path: '/tw/overtime-pay', file: 'tw/overtime-pay/index.html', priority: '0.6', public: true },
   { path: '/tw/wage-convert', file: 'tw/wage-convert/index.html', priority: '0.6', public: true },
   { path: '/tw/mortgage-loan', file: 'tw/mortgage-loan/index.html', priority: '0.6', public: true },
+  { path: '/jp', file: 'jp/index.html', priority: '0.7', public: true },
+  { path: '/jp/basic-pension', file: 'jp/basic-pension/index.html', priority: '0.6', public: true },
+  { path: '/jp/overtime-pay', file: 'jp/overtime-pay/index.html', priority: '0.6', public: true },
+  { path: '/jp/wage-convert', file: 'jp/wage-convert/index.html', priority: '0.6', public: true },
+  { path: '/jp/mortgage-loan', file: 'jp/mortgage-loan/index.html', priority: '0.6', public: true },
+  { path: '/jp/consumption-tax', file: 'jp/consumption-tax/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
