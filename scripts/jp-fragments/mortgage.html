@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>物件価格（円）<input name="price" inputmode="numeric" autocomplete="off" placeholder="40000000"></label>
+        <label>頭金（円）<input name="down" inputmode="numeric" autocomplete="off" placeholder="5000000"></label>
+        <label>年利（%）<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="1.5"></label>
+        <label>返済期間（年）<input name="years" inputmode="numeric" autocomplete="off" value="35"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>「元利均等返済」：毎月の返済額が同じになる方式です。金利は固定として計算します。</li>
+            <li>手数料、保証料、固定資産税などは含みません。実際の条件は金融機関でご確認ください。</li>
+          </ul>
+        </details>
+      </form>

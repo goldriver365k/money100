@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="tax" novalidate>
+        <fieldset><legend>計算の向き</legend>
+          <div class="pills" role="group" aria-label="計算の向き">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">税抜 → 税込</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">税込 → 税抜</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>金額（円）<input name="amount" inputmode="numeric" autocomplete="off" placeholder="1000"></label>
+        <label>税率<select name="rate"><option value="10" selected>10%（標準）</option><option value="8">8%（軽減税率）</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>消費税率は標準10%、飲食料品などの軽減税率は8%です。</li>
+            <li>端数は円未満を切り捨てて計算します。お店によって端数処理が違うことがあります。</li>
+          </ul>
+        </details>
+      </form>

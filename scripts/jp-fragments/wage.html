@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="wage" novalidate>
+        <fieldset><legend>わかっているのは</legend>
+          <div class="pills" role="group" aria-label="換算の向き">
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="true">月給</button>
+            <button type="button" data-set="mode" data-val="hourly" aria-pressed="false">時給</button>
+          </div>
+          <input type="hidden" name="mode" value="monthly">
+        </fieldset>
+        <label>金額（円）<input name="amount" inputmode="decimal" autocomplete="off" placeholder="250000"></label>
+        <label>月の平均所定労働時間<input name="monthlyHours" inputmode="decimal" autocomplete="off" value="160"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>月給 ＝ 時給 × 月平均所定労働時間。</li>
+            <li>令和8年度の地域別最低賃金は全国加重平均で1,177円です。都道府県ごとに金額と発効日が異なります（<a href="https://www.mhlw.go.jp/" rel="noopener">厚生労働省</a>）。</li>
+          </ul>
+        </details>
+      </form>

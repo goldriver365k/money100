@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>老齢基礎年金の計算 令和8年度｜繰上げ・繰下げの受給額 | HelloLife365</title>
+  <meta name="description" content="令和8年度の満額（月70,608円）をもとに、納付月数と受け取り開始年齢から老齢基礎年金の月額を計算。繰上げは1か月0.4%減、繰下げは0.7%増。無料・かんたん。">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="老齢基礎年金の計算 令和8年度｜繰上げ・繰下げの受給額 | HelloLife365">
+  <meta property="og:description" content="令和8年度の満額（月70,608円）をもとに、納付月数と受け取り開始年齢から老齢基礎年金の月額を計算。繰上げは1か月0.4%減、繰下げは0.7%増。無料・かんたん。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/jp/jp-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">メインコンテンツへ</a>
+  <header class="top">
+    <a class="brand" href="/jp">HelloLife365 · 生活計算機</a>
+  </header>
+  <nav class="cat-nav" aria-label="計算機のカテゴリ">
+    <a href="/jp">すべての計算機</a>
+    <a href="/jp#seniors" aria-current="page">シニア</a>
+    <a href="/jp#work">給与・働き方</a>
+    <a href="/jp#home">住まい・お金</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/jp">すべての計算機</a> › <a href="/jp#seniors">シニア</a></p>
+    <p class="badges"><span class="badge cat-seniors">シニア</span><span class="badge plain">2026年度の日本の制度</span></p>
+    <h1>老齢基礎年金の受給額</h1>
+    <p class="lead">納めた月数と、年金を受け取り始める年齢を入れてください。毎月の年金額がすぐわかります。</p>
+
+    <section class="card" id="calc" aria-label="老齢基礎年金（国民年金）の受給額">
+      <form class="calc" data-calc="nenkin" novalidate>
+        <label>保険料を納めた月数（最大480）<input name="months" inputmode="numeric" autocomplete="off" placeholder="480"></label>
+        <label>受け取りを始める年齢（60〜75歳）<input name="startAge" inputmode="numeric" autocomplete="off" value="65"></label>
+        <p class="hint full">40年（480か月）すべて納めると満額です。60〜64歳は繰上げ、66〜75歳は繰下げになります。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算のもと</summary>
+          <ul>
+            <li>老齢基礎年金（令和8年度）＝ 満額 847,300円 × 納めた月数 ÷ 480（<a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" rel="noopener">日本年金機構</a>）。</li>
+            <li>繰上げは1か月ごとに0.4%減（昭和37年4月2日以後生まれ）、繰下げは1か月ごとに0.7%増。最大で60歳は24%減、75歳は84%増です。</li>
+            <li>昭和37年4月1日以前生まれの方は繰上げの減額率が異なります。厚生年金やその他の加算は含みません。</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">使い方</h2>
+      <ol>
+        <li>ねんきん定期便などで、保険料を納めた月数を確認します。</li>
+        <li>月数と、受け取り開始の年齢を入力します。</li>
+        <li>65歳で受け取る場合と比べて、月額がどう変わるか見ます。</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">計算例</h2>
+      <p>満額（480か月）の場合：65歳で月70,608円、60歳に繰上げると月53,662円（24%減）、70歳に繰下げると月100,264円（42%増）です。</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">よくある質問</h2>
+      <details class="faq"><summary>満額はいくらですか？</summary><p>令和8年度は、昭和31年4月2日以後生まれの方で年額847,300円（月70,608円）です。</p></details>
+      <details class="faq"><summary>繰上げすると損ですか？</summary><p>繰上げた減額は一生続きます。長生きするほど、65歳から受け取るより総額が少なくなる可能性があります。</p></details>
+      <details class="faq"><summary>厚生年金は含まれますか？</summary><p>含まれません。この計算は国民年金（老齢基礎年金）だけです。</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">関連する計算機</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-work" href="/jp/overtime-pay"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="us-card-body"><span class="us-card-cat">給与・働き方</span><span class="us-card-title">残業代（時間外手当）の計算</span><span class="us-card-desc">月給と残業時間から、時間外手当を計算します。月60時間超の割増にも対応。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-work" href="/jp/wage-convert"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">給与・働き方</span><span class="us-card-title">月給・時給の換算</span><span class="us-card-desc">月給を時給に、時給を月給に換算します。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-home" href="/jp/mortgage-loan"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="us-card-body"><span class="us-card-cat">住まい・お金</span><span class="us-card-title">住宅ローンの返済額</span><span class="us-card-desc">物件価格・頭金・金利・期間から、毎月の返済額を計算します。</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">計算結果は目安です。実際の金額は日本年金機構、税務署、金融機関などの公式の案内をご確認ください。専門的な助言ではありません。</p>
+  </main>
+</body>
+</html>
