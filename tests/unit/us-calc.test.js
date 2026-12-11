@@ -88,3 +88,44 @@ describe('저축 불리기', () => {
     assert.equal(savings({ aprPct: 3, years: 5 }), null);
   });
 });
+
+import { paycheck, federalIncomeTax } from '../../site/us/us-calc.js';
+describe('월급 실수령액 (2026 연방세 + FICA)', () => {
+  test('단독, 연 $60,000(월 $5,000): 연방세 $5,020 · 사회보장 $3,720 · 메디케어 $870 → 연 실수령 $50,390', () => {
+    const r = paycheck({ amount: 5000, frequency: 'monthly', status: 'single' });
+    assert.deepEqual(r.year, { gross: 60000, federal: 5020, socialSecurity: 3720, medicare: 870, state: 0, retirement: 0, health: 0, net: 50390 });
+    assert.equal(r.perPaycheck.net, 4199.17); assert.equal(r.fedTaxable, 43900);
+  });
+  test('부부합산 $150,000, 401(k) $10,000 + 건강보험 $3,000: 건강보험은 FICA도 줄이고 401(k)는 안 줄인다', () => {
+    const r = paycheck({ amount: 150000, basis: 'year', frequency: 'biweekly', status: 'mfj', retirement: 10000 / 26, health: 3000 / 26 });
+    assert.equal(r.fedTaxable, 104800); assert.equal(r.year.federal, 12480);
+    assert.equal(r.year.socialSecurity, 9114); assert.equal(r.year.medicare, 2131.5);
+    close(r.year.net, 150000 - 12480 - 9114 - 2131.5 - 13000, 0.05);
+  });
+  test('단독 $250,000: 사회보장 상한 $11,439 · 추가 메디케어 0.9% 포함 · 연방세 $51,304', () => {
+    const r = paycheck({ amount: 250000, basis: 'year', status: 'single' });
+    assert.equal(r.year.socialSecurity, 11439); assert.equal(r.year.medicare, 4075); assert.equal(r.year.federal, 51304);
+  });
+  test('표준공제보다 적게 벌면 연방 소득세 0, FICA 7.65% 만 낸다', () => {
+    const r = paycheck({ amount: 10000, basis: 'year', status: 'single' });
+    assert.equal(r.year.federal, 0); assert.equal(r.year.socialSecurity + r.year.medicare, 765);
+  });
+  test('주 소득세 5%는 세전 공제 후 급여에 적용', () => {
+    const r = paycheck({ amount: 100000, basis: 'year', status: 'single', retirement: 1000, statePct: 5 });
+    assert.equal(r.year.state, cents5((100000 - 26000) * 0.05));
+  });
+  test('세대주 구간: 연 $100,000 → 과세표준 $75,850, 연방세 $9,588 (10%·12%·22% 구간)', () => {
+    close(federalIncomeTax(75850, 'hoh'), 9588, 1e-6);
+    assert.equal(paycheck({ amount: 100000, basis: 'year', status: 'hoh' }).fedTaxable, 75850);
+  });
+  test('구간 경계: 단독 과세표준 $12,400 → $1,240, $12,401 → $1,240.12', () => {
+    close(federalIncomeTax(12400, 'single'), 1240, 1e-9); close(federalIncomeTax(12401, 'single'), 1240.12, 1e-9);
+  });
+  test('잘못된 입력은 null: 공제가 급여보다 큼, 모르는 주기·신고 유형, 주 세율 범위 밖', () => {
+    assert.equal(paycheck({ amount: 1000, frequency: 'monthly', retirement: 1500 }), null);
+    assert.equal(paycheck({ amount: 1000, frequency: 'daily' }), null);
+    assert.equal(paycheck({ amount: 1000, status: 'x' }), null);
+    assert.equal(paycheck({ amount: 1000, statePct: 40 }), null);
+  });
+});
+function cents5(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }

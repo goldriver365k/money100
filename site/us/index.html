@@ -36,10 +36,11 @@
     <nav class="chips" aria-label="Calculators">
       <a href="#tip">Tip &amp; split</a>
       <a href="#sales">Sales tax</a>
+      <a href="#units">Units &amp; temperature</a>
+      <a href="#save">Savings</a>
       <a href="#home">Home &amp; car loan</a>
       <a href="#pay">Hourly ⇄ yearly pay</a>
-      <a href="#units">Units</a>
-      <a href="#save">Savings</a>
+      <a href="#paycheck">Take-home pay</a>
     </nav>
 
     <!-- 1. 팁 -->
@@ -69,6 +70,31 @@
         <label>Price before tax ($)<input name="price" inputmode="decimal" autocomplete="off" placeholder="100"></label>
         <label>Discount (%) <span class="opt">optional</span><input name="discountPct" inputmode="decimal" autocomplete="off" placeholder="20"></label>
         <label>Sales tax rate (%)<input name="taxPct" inputmode="decimal" autocomplete="off" placeholder="8.25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 5. 단위 -->
+    <section class="card" id="units" aria-labelledby="h-units">
+      <h2 id="h-units">Unit converter</h2>
+      <form class="calc" data-calc="units" novalidate>
+        <label>What are you converting?<select name="category"></select></label>
+        <label>Amount<input name="value" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+        <label>From<select name="from"></select></label>
+        <label>To<select name="to"></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- 6. 저축 -->
+    <section class="card" id="save" aria-labelledby="h-save">
+      <h2 id="h-save">Savings growth</h2>
+      <p class="hint">Interest is added every month (monthly compounding).</p>
+      <form class="calc" data-calc="save" novalidate>
+        <label>Starting amount ($)<input name="initial" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+        <label>Add each month ($)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="200"></label>
+        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="4"></label>
+        <label>Years<input name="years" inputmode="decimal" autocomplete="off" placeholder="10"></label>
         <div class="result" role="status" aria-live="polite"></div>
       </form>
     </section>
@@ -109,28 +135,30 @@
       </form>
     </section>
 
-    <!-- 5. 단위 -->
-    <section class="card" id="units" aria-labelledby="h-units">
-      <h2 id="h-units">Unit converter</h2>
-      <form class="calc" data-calc="units" novalidate>
-        <label>What are you converting?<select name="category"></select></label>
-        <label>Amount<input name="value" inputmode="decimal" autocomplete="off" placeholder="1"></label>
-        <label>From<select name="from"></select></label>
-        <label>To<select name="to"></select></label>
+    <!-- 0. 월급 실수령액 -->
+    <section class="card" id="paycheck" aria-labelledby="h-paycheck">
+      <h2 id="h-paycheck">Take-home pay (paycheck estimate)</h2>
+      <p class="hint">Estimates your paycheck after federal income tax, Social Security and Medicare, using 2026 federal rules. State tax is a rate you enter.</p>
+      <form class="calc" data-calc="paycheck" novalidate>
+        <label>Pay before taxes ($)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="60000"></label>
+        <label>That amount is<select name="basis"><option value="year" selected>Per year (salary)</option><option value="paycheck">Per paycheck</option></select></label>
+        <label>How often are you paid?<select name="frequency"><option value="weekly">Every week</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice a month</option><option value="monthly">Once a month</option></select></label>
+        <label>Tax filing status<select name="status"><option value="single" selected>Single (or married filing separately)</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+        <label>401(k) or other pre-tax retirement ($ per paycheck) <span class="opt">optional</span><input name="retirement" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>Health insurance premium ($ per paycheck, pre-tax) <span class="opt">optional</span><input name="health" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>State and local income tax (% of pay) <span class="opt">optional</span><input name="statePct" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <p class="hint full">No state income tax on wages: AK, FL, NV, NH, SD, TN, TX, WA, WY. In other states, enter your state's rate (check your pay stub).</p>
         <div class="result" role="status" aria-live="polite"></div>
-      </form>
-    </section>
-
-    <!-- 6. 저축 -->
-    <section class="card" id="save" aria-labelledby="h-save">
-      <h2 id="h-save">Savings growth</h2>
-      <p class="hint">Interest is added every month (monthly compounding).</p>
-      <form class="calc" data-calc="save" novalidate>
-        <label>Starting amount ($)<input name="initial" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
-        <label>Add each month ($)<input name="monthly" inputmode="decimal" autocomplete="off" placeholder="200"></label>
-        <label>Interest rate (% per year)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="4"></label>
-        <label>Years<input name="years" inputmode="decimal" autocomplete="off" placeholder="10"></label>
-        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>Federal income tax with the 2026 standard deduction and tax brackets (<a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" rel="noopener">IRS</a>).</li>
+            <li>Social Security 6.2% up to $184,500 of pay (<a href="https://www.ssa.gov/cola/factsheets/2026.html" rel="noopener">SSA</a>) and Medicare 1.45%, plus 0.9% on pay above $200,000.</li>
+            <li>Pre-tax 401(k) lowers federal income tax only. Pre-tax health premiums lower income tax and Social Security/Medicare tax.</li>
+            <li>Not included: tax credits (such as the child tax credit), other income, itemized deductions, extra withholding on your W-4, local or state disability taxes, and more than one job. Your real paycheck can differ.</li>
+            <li>Head-of-household 32% bracket top ($256,200) is derived from nearby published figures.</li>
+          </ul>
+        </details>
       </form>
     </section>
 

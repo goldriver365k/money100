@@ -36,3 +36,8 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:4px solid 
 .result .warn{color:#8a2c0d;font-weight:700}
 .note{font-size:16px;color:#2b3d62;margin:6px 4px 0}
 @media (min-width:760px){h1{font-size:38px}form.calc{grid-template-columns:1fr 1fr}.result,fieldset,.calc>.full{grid-column:1/-1}}
+.hint.full,details.full{grid-column:1/-1}
+.basis{border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.basis summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.basis ul{margin:4px 0 0;padding-left:20px}.basis li{margin:0 0 6px}
+.basis a{color:var(--primary);font-weight:700}

@@ -1,6 +1,6 @@
 /* 미국판 생활 계산기 화면 연결. 계산은 us-calc.js, 여기서는 입력 읽기·결과 표시·나라 기억만 한다. */
 import { tip, salesTax, loan, mortgage, payFromHourly, payFromYearly, convert, UNITS } from './us-calc.js';
-import { savings } from './us-calc.js';
+import { savings, paycheck } from './us-calc.js';
 
 // '한국 버전'을 직접 누르면 그 선택을 기억해 다음부터 자동으로 미국판을 열지 않는다.
 // (미국판이 열렸다는 이유만으로 '미국'을 저장하지는 않는다: 여행 중이던 사용자가 돌아와도 한국 홈이 열려야 한다)
@@ -25,6 +25,16 @@ const clear = (form) => form.querySelector('.result').replaceChildren();
 const empty = (...vs) => vs.some((v) => v === undefined);
 
 const run = {
+  paycheck(f) {
+    const amount = val(f, 'amount'); if (empty(amount)) return clear(f);
+    const r = paycheck({ amount, basis: f.elements.basis.value, frequency: f.elements.frequency.value, status: f.elements.status.value, retirement: val(f, 'retirement') ?? 0, health: val(f, 'health') ?? 0, statePct: val(f, 'statePct') ?? 0 });
+    if (!r) return say(f, 'Please check the numbers: pre-tax deductions cannot be more than your pay, and the state rate must be between 0 and 25.');
+    const p = r.perPaycheck, y = r.year;
+    show(f, usd.format(p.net), 'Take-home pay per paycheck (estimate)', [
+      ['Pay before taxes', usd.format(p.gross)], ['Federal income tax', '−' + usd.format(p.federal)], ['Social Security', '−' + usd.format(p.socialSecurity)], ['Medicare', '−' + usd.format(p.medicare)],
+      ...(p.state ? [['State and local tax', '−' + usd.format(p.state)]] : []), ...(p.retirement ? [['Retirement (pre-tax)', '−' + usd.format(p.retirement)]] : []), ...(p.health ? [['Health insurance (pre-tax)', '−' + usd.format(p.health)]] : []),
+      ['Take-home per year', usd.format(y.net)], ['Taxes as share of pay', r.taxRate + '%'], ['Paychecks per year', String(r.periods)]]);
+  },
   tip(f) {
     const bill = val(f, 'bill'), tipPct = val(f, 'tipPct'), people = val(f, 'people') ?? 1;
     if (empty(bill)) return clear(f);

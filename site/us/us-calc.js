@@ -91,3 +91,57 @@ export function savings({ initial = 0, monthly = 0, aprPct, years }) {
   const contributed = initial + monthly * n;
   return { future: cents(fv), contributed: cents(contributed), interest: cents(fv - contributed) };
 }
+
+/* ===== 월급 실수령액 추정 (미국 연방세 + FICA, 2026년 기준) =====
+   출처: IRS Rev. Proc. 2025-32(표준공제·세율 구간), SSA 2026 사회보장세 상한 $184,500,
+         IRS 추가 메디케어(연 급여 $200,000 초과분 0.9%, 고용주 부담 없음).
+   주의: 세대주(hoh) 32% 구간 상단 256,200 은 인접한 공표값(24% 상단 201,750, 35% 시작 256,201)에서 도출한 값. */
+export const TAX_YEAR = 2026;
+const FED = {
+  // [구간 상단, 세율] — 마지막은 상단 없음(Infinity)
+  single: { std: 16100, brackets: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]] },
+  mfj: { std: 32200, brackets: [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]] },
+  hoh: { std: 24150, brackets: [[17700, .10], [67450, .12], [105700, .22], [201750, .24], [256200, .32], [640600, .35], [Infinity, .37]] },
+};
+export const FILING = { single: 'Single or married filing separately', mfj: 'Married filing jointly', hoh: 'Head of household' };
+export const PAY_PERIODS = { weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 };
+const SS_RATE = 0.062, SS_BASE = 184500, MEDICARE_RATE = 0.0145, ADD_MEDICARE_RATE = 0.009, ADD_MEDICARE_FROM = 200000;
+
+export function federalIncomeTax(taxable, status) {
+  const t = FED[status]; if (!t || !(taxable >= 0)) return NaN;
+  let tax = 0, lower = 0;
+  for (const [top, rate] of t.brackets) {
+    if (taxable > lower) tax += (Math.min(taxable, top) - lower) * rate;
+    lower = top; if (taxable <= top) break;
+  }
+  return tax;
+}
+
+/**
+ * amount: 세전 급여, basis: 'paycheck' | 'year', frequency: weekly|biweekly|semimonthly|monthly,
+ * retirement·health: 월급 한 번당 세전 공제 금액(401(k)=연방 소득세만 줄임, 건강보험(Section 125)=소득세·FICA 모두 줄임),
+ * statePct: 주·지방 소득세 추정 세율(%) — 세전 공제 후 급여에 적용
+ */
+export function paycheck({ amount, basis = 'paycheck', frequency = 'biweekly', status = 'single', retirement = 0, health = 0, statePct = 0 }) {
+  amount = num(amount); retirement = num(retirement); health = num(health); statePct = num(statePct);
+  const n = PAY_PERIODS[frequency];
+  if (!n || !FED[status] || !(amount >= 0) || !(retirement >= 0) || !(health >= 0) || !(statePct >= 0 && statePct <= 25)) return null;
+  const gross = basis === 'year' ? amount : amount * n;
+  const k401 = retirement * n, hlth = health * n;
+  if (k401 + hlth > gross) return null;
+  const ficaWages = gross - hlth;
+  const fedTaxable = Math.max(0, gross - hlth - k401 - FED[status].std);
+  const fed = federalIncomeTax(fedTaxable, status);
+  const ss = SS_RATE * Math.min(ficaWages, SS_BASE);
+  const medicare = MEDICARE_RATE * ficaWages + ADD_MEDICARE_RATE * Math.max(0, ficaWages - ADD_MEDICARE_FROM);
+  const state = (gross - hlth - k401) * statePct / 100;
+  const net = gross - fed - ss - medicare - state - k401 - hlth;
+  const per = (x) => cents(x / n);
+  return {
+    periods: n, taxYear: TAX_YEAR,
+    year: { gross: cents(gross), federal: cents(fed), socialSecurity: cents(ss), medicare: cents(medicare), state: cents(state), retirement: cents(k401), health: cents(hlth), net: cents(net) },
+    perPaycheck: { gross: per(gross), federal: per(fed), socialSecurity: per(ss), medicare: per(medicare), state: per(state), retirement: per(k401), health: per(hlth), net: per(net) },
+    taxRate: gross > 0 ? cents((fed + ss + medicare + state) / gross * 100) : 0,
+    fedTaxable: cents(fedTaxable),
+  };
+}
