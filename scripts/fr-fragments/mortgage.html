@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>Prix du logement (€)<input name="price" inputmode="numeric" autocomplete="off" placeholder="250000"></label>
+        <label>Apport (€)<input name="down" inputmode="numeric" autocomplete="off" placeholder="50000"></label>
+        <label>Taux d’intérêt annuel (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3,5"></label>
+        <label>Durée (années)<input name="years" inputmode="numeric" autocomplete="off" value="25"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base du calcul</summary>
+          <ul>
+            <li>Mensualité constante, taux fixe, hors assurance emprunteur.</li>
+            <li>Les frais de notaire, les frais de dossier et la garantie ne sont pas inclus. Les conditions réelles sont celles de votre banque.</li>
+          </ul>
+        </details>
+      </form>

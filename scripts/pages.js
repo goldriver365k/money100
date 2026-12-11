@@ -83,6 +83,12 @@ export const PAGES = [
   { path: '/pt/salario-bruto', file: 'pt/salario-bruto/index.html', priority: '0.6', public: true },
   { path: '/pt/credito-habitacao', file: 'pt/credito-habitacao/index.html', priority: '0.6', public: true },
   { path: '/pt/iva', file: 'pt/iva/index.html', priority: '0.6', public: true },
+  { path: '/fr', file: 'fr/index.html', priority: '0.7', public: true },
+  { path: '/fr/retraite-surcote-decote', file: 'fr/retraite-surcote-decote/index.html', priority: '0.6', public: true },
+  { path: '/fr/salaire-horaire', file: 'fr/salaire-horaire/index.html', priority: '0.6', public: true },
+  { path: '/fr/credit-immobilier', file: 'fr/credit-immobilier/index.html', priority: '0.6', public: true },
+  { path: '/fr/tva', file: 'fr/tva/index.html', priority: '0.6', public: true },
+  { path: '/fr/epargne', file: 'fr/epargne/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
