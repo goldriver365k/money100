@@ -1,0 +1,19 @@
+      <form class="calc" data-calc="vat" novalidate>
+        <fieldset><legend>Sentido</legend>
+          <div class="pills" role="group" aria-label="Sentido">
+            <button type="button" data-set="mode" data-val="add" aria-pressed="true">Sem IVA → com IVA</button>
+            <button type="button" data-set="mode" data-val="sub" aria-pressed="false">Com IVA → sem IVA</button>
+          </div>
+          <input type="hidden" name="mode" value="add">
+        </fieldset>
+        <label>Valor (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="100"></label>
+        <label>Taxa de IVA<select name="rate"><option value="23" selected>23 % (normal)</option><option value="13">13 % (intermédia)</option><option value="6">6 % (reduzida)</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>Taxas de IVA no Continente: 23 % normal, 13 % intermédia e 6 % reduzida. Os Açores e a Madeira têm taxas mais baixas.</li>
+            <li>Os valores são arredondados ao cêntimo. Confirme a taxa de cada produto no Portal das Finanças.</li>
+          </ul>
+        </details>
+      </form>

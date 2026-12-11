@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="mortgage" novalidate>
+        <label>Preço da casa (€)<input name="price" inputmode="numeric" autocomplete="off" placeholder="250000"></label>
+        <label>Entrada (€)<input name="down" inputmode="numeric" autocomplete="off" placeholder="50000"></label>
+        <label>Taxa de juro anual (%)<input name="aprPct" inputmode="decimal" autocomplete="off" placeholder="3,2"></label>
+        <label>Prazo (anos)<input name="years" inputmode="numeric" autocomplete="off" value="30"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>Prestação constante com taxa de juro fixa.</li>
+            <li>Não inclui IMT, imposto do selo, escritura, seguros nem comissões. As condições reais dependem do banco.</li>
+          </ul>
+        </details>
+      </form>

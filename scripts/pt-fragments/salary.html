@@ -1,0 +1,20 @@
+      <form class="calc" data-calc="salary" novalidate>
+        <fieldset><legend>Conheço o salário</legend>
+          <div class="pills" role="group" aria-label="Tipo de salário">
+            <button type="button" data-set="mode" data-val="yearly" aria-pressed="true">Anual</button>
+            <button type="button" data-set="mode" data-val="monthly" aria-pressed="false">Mensal</button>
+          </div>
+          <input type="hidden" name="mode" value="yearly">
+        </fieldset>
+        <label>Valor bruto (€)<input name="amount" inputmode="decimal" autocomplete="off" placeholder="14000"></label>
+        <label>Número de pagamentos<select name="payments"><option value="14" selected>14 pagamentos</option><option value="12">12 pagamentos</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>Base do cálculo</summary>
+          <ul>
+            <li>Salário mensal ＝ salário anual ÷ número de pagamentos.</li>
+            <li>O salário mínimo nacional de 2026 é 920 € por mês (Continente), pago 14 vezes, ou seja 12 880 € por ano (<a href="https://portugal.gov.pt/" rel="noopener">Governo</a>).</li>
+            <li>Valores brutos, antes de IRS e de contribuições para a Segurança Social.</li>
+          </ul>
+        </details>
+      </form>
