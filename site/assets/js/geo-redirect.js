@@ -1,8 +1,8 @@
 /**
  * 홈(/)에서만 쓰는 나라 자동 안내.
- *  - 주소의 ?country=us|kr 은 사용자가 직접 고른 것으로 보고 저장한다(hl_country).
- *  - 직접 고른 나라가 있으면 그대로 따른다: us → /us/, kr → 한국 홈 유지.
- *  - 고른 적이 없으면 브라우저 시간대가 미국이면 /us/ 로 보낸다(자동 판단 결과는 저장하지 않는다).
+ *  - 주소의 ?country=us|tw|kr 은 사용자가 직접 고른 것으로 보고 저장한다(hl_country).
+ *  - 직접 고른 나라가 있으면 그대로 따른다: us → /us/, tw → /tw/, kr → 한국 홈 유지.
+ *  - 고른 적이 없으면 브라우저 시간대가 미국이면 /us/, 대만이면 /tw/ 로 보낸다(자동 판단 결과는 저장하지 않는다).
  *  - 검색 로봇·미리보기 봇은 옮기지 않는다(한국 홈의 검색 노출 유지).
  * 모든 예외는 조용히 무시하고 한국 홈을 그대로 보여 준다.
  */
@@ -10,16 +10,18 @@
   try {
     var KEY = 'hl_country';
     var q = new URLSearchParams(location.search).get('country');
-    if (q === 'us' || q === 'kr') { try { localStorage.setItem(KEY, q); } catch (e) { /* 저장 불가 */ } }
+    if (q === 'us' || q === 'tw' || q === 'kr') { try { localStorage.setItem(KEY, q); } catch (e) { /* 저장 불가 */ } }
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) { /* 저장 불가 */ }
     if (q === 'kr' || saved === 'kr') return;
     if (q === 'us' || saved === 'us') { location.replace('/us'); return; }
+    if (q === 'tw' || saved === 'tw') { location.replace('/tw'); return; }
     if (/bot|crawl|spider|slurp|yeti|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
     var tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* 시간대 확인 불가 */ }
     var usZone = /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Menominee|Indiana\/[A-Za-z_]+|Kentucky\/[A-Za-z_]+|North_Dakota\/[A-Za-z_]+)$|^Pacific\/Honolulu$|^US\//.test(tz);
     var noTz = !tz && /^en-US$/i.test(navigator.language || '');
-    if (usZone || noTz) location.replace('/us');
+    if (usZone || noTz) { location.replace('/us'); return; }
+    if (/^Asia\/(Taipei|Taiwan)$/.test(tz)) location.replace('/tw');
   } catch (e) { /* 한국 홈 유지 */ }
 })();

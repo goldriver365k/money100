@@ -53,6 +53,12 @@ export const PAGES = [
   { path: '/us/tip-calculator', file: 'us/tip-calculator/index.html', priority: '0.6', public: true },
   { path: '/us/unit-converter', file: 'us/unit-converter/index.html', priority: '0.6', public: true },
   { path: '/us/savings-growth', file: 'us/savings-growth/index.html', priority: '0.6', public: true },
+  { path: '/tw', file: 'tw/index.html', priority: '0.7', public: true },
+  { path: '/tw/labor-pension', file: 'tw/labor-pension/index.html', priority: '0.6', public: true },
+  { path: '/tw/national-pension', file: 'tw/national-pension/index.html', priority: '0.6', public: true },
+  { path: '/tw/overtime-pay', file: 'tw/overtime-pay/index.html', priority: '0.6', public: true },
+  { path: '/tw/wage-convert', file: 'tw/wage-convert/index.html', priority: '0.6', public: true },
+  { path: '/tw/mortgage-loan', file: 'tw/mortgage-loan/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

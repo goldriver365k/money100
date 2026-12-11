@@ -1,0 +1,14 @@
+      <form class="calc" data-calc="overtime" novalidate>
+        <label>月薪（元）<input name="monthly" inputmode="numeric" autocomplete="off" placeholder="48000"></label>
+        <label>平日每天加班幾小時（最多 4）<input name="hoursPerDay" inputmode="decimal" autocomplete="off" placeholder="3"></label>
+        <label>一個月加班幾天<input name="days" inputmode="numeric" autocomplete="off" placeholder="10"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算依據</summary>
+          <ul>
+            <li>勞動基準法第 24 條：平日延長工時，前 2 小時按平日每小時工資加給 1/3 以上，再延長的時間加給 2/3 以上。</li>
+            <li>時薪以月薪 ÷ 240 估算（月薪 ÷ 30 ÷ 8）。休息日、國定假日加班另有規定，本計算器只算平日加班。</li>
+            <li>結果為稅前金額，雇主給的可以更多，但不能更少。</li>
+          </ul>
+        </details>
+      </form>

@@ -1,0 +1,16 @@
+      <form class="calc" data-calc="labor" novalidate>
+        <label>平均月投保薪資（元）<input name="avgSalary" inputmode="numeric" autocomplete="off" placeholder="45800"></label>
+        <label>勞保年資（年）<input name="years" inputmode="decimal" autocomplete="off" placeholder="30"></label>
+        <label>法定請領年齡<select name="legalAge"><option value="65" selected>65 歲（1962 年以後出生）</option><option value="64">64 歲</option><option value="63">63 歲</option><option value="62">62 歲</option><option value="61">61 歲</option><option value="60">60 歲</option></select></label>
+        <label>實際請領年齡（歲）<input name="claimAge" inputmode="numeric" autocomplete="off" value="65"></label>
+        <p class="hint full">平均月投保薪資是「投保薪資最高的 60 個月」的平均。提前或延後最多 5 年。</p>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>計算依據</summary>
+          <ul>
+            <li>A 式＝平均月投保薪資 × 年資 × 0.775% ＋ 3,000；B 式＝平均月投保薪資 × 年資 × 1.55%，兩式取金額較高者（<a href="https://www.bli.gov.tw/" rel="noopener">勞保局</a>）。</li>
+            <li>每提前 1 年減給 4%，每延後 1 年增給 4%，最多提前或延後 5 年。</li>
+            <li>勞保年金需年資滿 15 年。合併國民年金年資者，不適用提前減給與延後增給。</li>
+          </ul>
+        </details>
+      </form>
