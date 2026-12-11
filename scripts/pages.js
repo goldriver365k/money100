@@ -40,6 +40,19 @@ export const PAGES = [
   { path: '/jeonse-safety', file: 'jeonse-safety/index.html', priority: '0.8', public: true },
   // 미국판 생활 계산기: 공개 검수 전이라 사이트맵 제외·noindex (검수 후 public: true)
   { path: '/us', file: 'us/index.html', priority: '0.7', public: true },
+  { path: '/us/social-security', file: 'us/social-security/index.html', priority: '0.6', public: true },
+  { path: '/us/medicare', file: 'us/medicare/index.html', priority: '0.6', public: true },
+  { path: '/us/rmd', file: 'us/rmd/index.html', priority: '0.6', public: true },
+  { path: '/us/take-home-pay', file: 'us/take-home-pay/index.html', priority: '0.6', public: true },
+  { path: '/us/hourly-pay', file: 'us/hourly-pay/index.html', priority: '0.6', public: true },
+  { path: '/us/overtime-pay', file: 'us/overtime-pay/index.html', priority: '0.6', public: true },
+  { path: '/us/federal-income-tax', file: 'us/federal-income-tax/index.html', priority: '0.6', public: true },
+  { path: '/us/self-employment-tax', file: 'us/self-employment-tax/index.html', priority: '0.6', public: true },
+  { path: '/us/sales-tax', file: 'us/sales-tax/index.html', priority: '0.6', public: true },
+  { path: '/us/mortgage-loan', file: 'us/mortgage-loan/index.html', priority: '0.6', public: true },
+  { path: '/us/tip-calculator', file: 'us/tip-calculator/index.html', priority: '0.6', public: true },
+  { path: '/us/unit-converter', file: 'us/unit-converter/index.html', priority: '0.6', public: true },
+  { path: '/us/savings-growth', file: 'us/savings-growth/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];

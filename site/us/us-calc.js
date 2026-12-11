@@ -208,3 +208,36 @@ export function rmd({ age, balance }) {
   const divisor = UNIFORM_LIFETIME[Math.min(age, 120)];
   return { required: true, divisor, amount: cents(balance / divisor), monthly: cents(balance / divisor / 12) };
 }
+
+/* ───────── 급여·세금 추가: 초과근무, 연방 소득세, 자영업세 ───────── */
+
+/** 주 40시간 초과분을 1.5배로 계산(연방 공정근로기준법 FLSA). 주(州) 규칙(예: 캘리포니아 일 8시간 초과)은 반영하지 않는다. */
+export function overtime({ hourly, hours, multiplier = 1.5, threshold = 40 }) {
+  hourly = num(hourly); hours = num(hours);
+  if (!(hourly >= 0) || !(hours >= 0 && hours <= 168)) return null;
+  const regularHours = Math.min(hours, threshold), overtimeHours = Math.max(hours - threshold, 0);
+  const regularPay = cents(hourly * regularHours), overtimePay = cents(hourly * multiplier * overtimeHours);
+  return { regularHours, overtimeHours, overtimeRate: cents(hourly * multiplier), regularPay, overtimePay, total: cents(regularPay + overtimePay) };
+}
+
+/** 연 소득(공제 전)에서 표준공제를 뺀 뒤 연방 소득세. 세액공제·기타 공제·다른 세금은 포함하지 않는다. */
+export function federalTax({ income, status = 'single' }) {
+  income = num(income);
+  const t = FED[status]; if (!t || !(income >= 0)) return null;
+  const taxable = Math.max(0, income - t.std);
+  const tax = federalIncomeTax(taxable, status);
+  const marginal = (t.brackets.find(([top]) => taxable <= top) ?? t.brackets[t.brackets.length - 1])[1];
+  return { standardDeduction: t.std, taxable: cents(taxable), tax: cents(tax), effectiveRate: income > 0 ? Math.round(tax / income * 10000) / 100 : 0, marginalRate: Math.round(marginal * 100), afterTax: cents(income - tax) };
+}
+
+/** 자영업세(Schedule SE): 순이익의 92.35%에 사회보장 12.4%(상한 $184,500, 급여가 있으면 그만큼 상한이 줄어듦) + 메디케어 2.9%. 추가 메디케어세 0.9%는 포함하지 않는다. */
+export function selfEmployment({ netProfit, wages = 0 }) {
+  netProfit = num(netProfit); wages = num(wages);
+  if (!(netProfit >= 0) || !(wages >= 0)) return null;
+  const earnings = cents(netProfit * 0.9235);
+  if (earnings < 400) return { earnings, socialSecurity: 0, medicare: 0, total: 0, deduction: 0, belowMinimum: true };
+  const room = Math.max(0, SS_BASE - wages);
+  const ss = cents(0.124 * Math.min(earnings, room)), med = cents(0.029 * earnings);
+  const total = cents(ss + med);
+  return { earnings, socialSecurity: ss, medicare: med, total, deduction: cents(total / 2), belowMinimum: false };
+}

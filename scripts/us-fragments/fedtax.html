@@ -1,0 +1,14 @@
+      <p class="hint">Estimates federal income tax from your yearly income using the 2026 standard deduction and tax brackets.</p>
+      <form class="calc" data-calc="fedtax" novalidate>
+        <label>Income for the year before deductions ($)<input name="income" inputmode="decimal" autocomplete="off" placeholder="60000"></label>
+        <label>Tax filing status<select name="status"><option value="single" selected>Single (or married filing separately)</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>2026 standard deduction and tax brackets (<a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" rel="noopener">IRS</a>).</li>
+            <li>Not included: extra deductions for age 65 and older, itemized deductions, tax credits, capital gains rates, Social Security benefit taxes, and state tax.</li>
+            <li>Head-of-household 32% bracket top ($256,200) is derived from nearby published figures.</li>
+          </ul>
+        </details>
+      </form>

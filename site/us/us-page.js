@@ -1,10 +1,7 @@
 /* 미국판 생활 계산기 화면 연결. 계산은 us-calc.js, 여기서는 입력 읽기·결과 표시·나라 기억만 한다. */
 import { tip, salesTax, loan, mortgage, payFromHourly, payFromYearly, convert, UNITS } from './us-calc.js';
-import { savings, paycheck, socialSecurity, medicare, rmd, MEDICARE_2026 } from './us-calc.js';
+import { savings, paycheck, socialSecurity, medicare, rmd, overtime, federalTax, selfEmployment } from './us-calc.js';
 
-// '한국 버전'을 직접 누르면 그 선택을 기억해 다음부터 자동으로 미국판을 열지 않는다.
-// (미국판이 열렸다는 이유만으로 '미국'을 저장하지는 않는다: 여행 중이던 사용자가 돌아와도 한국 홈이 열려야 한다)
-document.getElementById('to-korea')?.addEventListener('click', () => { try { localStorage.setItem('hl_country', 'kr'); } catch { /* */ } });
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const dec = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
@@ -25,6 +22,25 @@ const clear = (form) => form.querySelector('.result').replaceChildren();
 const empty = (...vs) => vs.some((v) => v === undefined);
 
 const run = {
+  overtime(f) {
+    const hourly = val(f, 'hourly'), hours = val(f, 'hours'); if (empty(hourly, hours)) return clear(f);
+    const r = overtime({ hourly, hours });
+    if (!r) return say(f, 'Please check the numbers: hours per week can be up to 168.');
+    show(f, usd.format(r.total), 'Pay for the week (before taxes)', [['Regular pay (' + dec.format(r.regularHours) + ' hours)', usd.format(r.regularPay)], ['Overtime pay (' + dec.format(r.overtimeHours) + ' hours × 1.5)', usd.format(r.overtimePay)], ['Overtime rate per hour', usd.format(r.overtimeRate)]]);
+  },
+  fedtax(f) {
+    const income = val(f, 'income'); if (empty(income)) return clear(f);
+    const r = federalTax({ income, status: f.elements.status.value });
+    if (!r) return say(f, 'Please enter an income of $0 or more.');
+    show(f, usd.format(r.tax), 'Estimated federal income tax for the year', [['Standard deduction', '−' + usd.format(r.standardDeduction)], ['Taxable income', usd.format(r.taxable)], ['Share of your income paid in tax', r.effectiveRate + '%'], ['Tax bracket for your last dollar', r.marginalRate + '%'], ['Income after federal tax', usd.format(r.afterTax)]]);
+  },
+  se(f) {
+    const netProfit = val(f, 'netProfit'); if (empty(netProfit)) return clear(f);
+    const r = selfEmployment({ netProfit, wages: val(f, 'wages') ?? 0 });
+    if (!r) return say(f, 'Please enter numbers of $0 or more.');
+    if (r.belowMinimum) return say(f, 'Self-employment tax applies when your net earnings are $400 or more.');
+    show(f, usd.format(r.total), 'Self-employment tax for the year', [['Social Security (12.4%)', usd.format(r.socialSecurity)], ['Medicare (2.9%)', usd.format(r.medicare)], ['Half you can deduct from income', usd.format(r.deduction)]]);
+  },
   ss(f) {
     const birthYear = val(f, 'birthYear'), benefit = val(f, 'benefit'); if (empty(birthYear, benefit)) return clear(f);
     const r = socialSecurity({ birthYear, benefitAtFra: benefit });
@@ -110,6 +126,7 @@ const run = {
 };
 
 document.querySelectorAll('form.calc').forEach((f) => {
+  if (!run[f.dataset.calc]) return;
   const go = () => run[f.dataset.calc](f);
   f.addEventListener('input', go); f.addEventListener('change', go);
   f.addEventListener('submit', (e) => { e.preventDefault(); go(); });
@@ -117,9 +134,11 @@ document.querySelectorAll('form.calc').forEach((f) => {
 
 // 팁 퍼센트 버튼
 const tipForm = document.querySelector('[data-calc="tip"]');
+if (tipForm) {
 function markTip() { tipForm.querySelectorAll('[data-set="tipPct"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.val) === val(tipForm, 'tipPct')))); }
 tipForm.querySelectorAll('[data-set="tipPct"]').forEach((b) => b.addEventListener('click', () => { tipForm.elements.tipPct.value = b.dataset.val; markTip(); run.tip(tipForm); }));
 tipForm.elements.tipPct.addEventListener('input', markTip); markTip();
+}
 
 // 대출 탭 (화살표 키로도 이동)
 const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
@@ -136,6 +155,7 @@ tabs.forEach((t, i) => {
 
 // 단위 변환 선택 목록
 const uf = document.querySelector('[data-calc="units"]');
+if (uf) {
 const catSel = uf.elements.category, fromSel = uf.elements.from, toSel = uf.elements.to;
 Object.entries(UNITS).forEach(([k, c]) => catSel.append(new Option(c.label, k)));
 function fillUnits() {
@@ -144,3 +164,4 @@ function fillUnits() {
   fromSel.value = c.defaults[0]; toSel.value = c.defaults[1];
 }
 catSel.addEventListener('change', fillUnits); fillUnits();
+}

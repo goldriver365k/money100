@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/assets/js/analytics.js" async></script>
+  <title>RMD Calculator: Required Minimum Distribution | HelloLife365</title>
+  <meta name="description" content="Calculate your required minimum distribution (RMD) from a traditional IRA or 401(k) using the IRS Uniform Lifetime Table. Free and simple.">
+  <!-- seo:start -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- seo:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RMD Calculator: Required Minimum Distribution | HelloLife365">
+  <meta property="og:description" content="Calculate your required minimum distribution (RMD) from a traditional IRA or 401(k) using the IRS Uniform Lifetime Table. Free and simple.">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#14316b">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/us/us.css">
+  <script type="module" src="/us/us-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/us">HelloLife365 · Life Calculator</a>
+  </header>
+  <nav class="cat-nav" aria-label="Calculator categories">
+    <a href="/us">All calculators</a>
+    <a href="/us#seniors" aria-current="page">Seniors</a>
+    <a href="/us#work">Work & Pay</a>
+    <a href="/us#taxes">Taxes</a>
+    <a href="/us#home">Home & Loans</a>
+    <a href="/us#everyday">Everyday</a>
+  </nav>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="/us">All calculators</a> › <a href="/us#seniors">Seniors</a></p>
+    <p class="badges"><span class="badge cat-seniors">Seniors</span><span class="badge plain">2026 U.S. rules</span></p>
+    <h1>Required Withdrawal From Retirement Accounts (RMD)</h1>
+    <p class="lead">Enter the age you turn this year and your account balance on December 31 of last year.</p>
+
+    <section class="card" id="calc" aria-label="RMD Calculator (Required Withdrawal)">
+      <p class="hint">For traditional IRAs and 401(k)s. Roth IRAs have no required withdrawals during your life.</p>
+      <form class="calc" data-calc="rmd" novalidate>
+        <label>Age you turn this year<input name="age" inputmode="numeric" autocomplete="off" placeholder="75"></label>
+        <label>Account balance on December 31 of last year ($)<input name="balance" inputmode="decimal" autocomplete="off" placeholder="400000"></label>
+        <div class="result" role="status" aria-live="polite"></div>
+        <details class="full basis">
+          <summary>What is included?</summary>
+          <ul>
+            <li>Amount = last year-end balance ÷ the divisor from the IRS Uniform Lifetime Table (<a href="https://www.irs.gov/publications/p590b" rel="noopener">IRS Publication 590-B</a>, Table III).</li>
+            <li>Withdrawals start the year you turn 73 (75 if you were born in 1960 or later). The first one can wait until April 1 of the next year.</li>
+            <li>Use a different table if your spouse is the only beneficiary and is more than 10 years younger, or for inherited accounts. With several IRAs you add the amounts; with several 401(k)s each plan is separate.</li>
+            <li>Missing a withdrawal can cost a penalty tax. Check with your account provider.</li>
+          </ul>
+        </details>
+      </form>
+    </section>
+
+    <section class="content" aria-labelledby="h-how">
+      <h2 id="h-how">How to use it</h2>
+      <ol>
+        <li>Enter the age you reach this year.</li>
+        <li>Enter the account balance as of December 31 of last year.</li>
+        <li>The calculator divides the balance by the IRS divisor for your age.</li>
+      </ol>
+    </section>
+
+    <section class="content" aria-labelledby="h-ex">
+      <h2 id="h-ex">Example</h2>
+      <p>Turning 75 with $400,000 in the account: divisor 24.6, so the required withdrawal is $16,260.16 for the year.</p>
+    </section>
+
+    <section class="content" aria-labelledby="h-faq">
+      <h2 id="h-faq">Common questions</h2>
+      <details class="faq"><summary>When do withdrawals start?</summary><p>The year you turn 73 (75 if you were born in 1960 or later). The first one can wait until April 1 of the next year.</p></details>
+      <details class="faq"><summary>Do Roth IRAs have RMDs?</summary><p>Not during your lifetime.</p></details>
+      <details class="faq"><summary>What if I miss one?</summary><p>There can be a penalty tax. Talk with your account provider or a tax professional.</p></details>
+    </section>
+
+    <section class="content" aria-labelledby="h-rel">
+      <h2 id="h-rel">Related calculators</h2>
+      <ul class="us-grid">
+        <li><a class="us-card cat-seniors" href="/us/social-security"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="us-card-body"><span class="us-card-cat">Seniors</span><span class="us-card-title">Social Security Start Age Calculator</span><span class="us-card-desc">See how your monthly check changes if you start between age 62 and 70.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-taxes" href="/us/federal-income-tax"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg></span><span class="us-card-body"><span class="us-card-cat">Taxes</span><span class="us-card-title">Federal Income Tax Calculator</span><span class="us-card-desc">Estimate your 2026 federal income tax from your yearly income.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+        <li><a class="us-card cat-seniors" href="/us/medicare"><span class="us-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4 4 0 0 1 12 7.6a4 4 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6z"/></svg></span><span class="us-card-body"><span class="us-card-cat">Seniors</span><span class="us-card-title">Medicare Part B Cost Calculator</span><span class="us-card-desc">Estimate your yearly Part B premium, deductible and 20% share.</span></span><span class="us-go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">These are estimates for general information only. Real bills, taxes, rates and fees can differ. This page is not tax, legal, or financial advice.</p>
+  </main>
+</body>
+</html>
