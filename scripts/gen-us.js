@@ -191,7 +191,6 @@ const head = ({ title, description, urlPath }) => `<!doctype html>
 const top = (current) => `  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="/us">HelloLife365 · Life Calculator</a>
-    <a class="switch" id="to-korea" href="/?country=kr" lang="ko">한국 버전 · Korea version</a>
   </header>
   <nav class="cat-nav" aria-label="Calculator categories">
     <a href="/us"${current === 'hub' ? ' aria-current="page"' : ''}>All calculators</a>

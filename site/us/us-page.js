@@ -2,9 +2,6 @@
 import { tip, salesTax, loan, mortgage, payFromHourly, payFromYearly, convert, UNITS } from './us-calc.js';
 import { savings, paycheck, socialSecurity, medicare, rmd, overtime, federalTax, selfEmployment } from './us-calc.js';
 
-// '한국 버전'을 직접 누르면 그 선택을 기억해 다음부터 자동으로 미국판을 열지 않는다.
-// (미국판이 열렸다는 이유만으로 '미국'을 저장하지는 않는다: 여행 중이던 사용자가 돌아와도 한국 홈이 열려야 한다)
-document.getElementById('to-korea')?.addEventListener('click', () => { try { localStorage.setItem('hl_country', 'kr'); } catch { /* */ } });
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const dec = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
