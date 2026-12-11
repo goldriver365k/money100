@@ -71,6 +71,12 @@ export const PAGES = [
   { path: '/de/mehrwertsteuer', file: 'de/mehrwertsteuer/index.html', priority: '0.6', public: true },
   { path: '/de/baukredit', file: 'de/baukredit/index.html', priority: '0.6', public: true },
   { path: '/de/sparplan', file: 'de/sparplan/index.html', priority: '0.6', public: true },
+  { path: '/es', file: 'es/index.html', priority: '0.7', public: true },
+  { path: '/es/edad-jubilacion', file: 'es/edad-jubilacion/index.html', priority: '0.6', public: true },
+  { path: '/es/jubilacion-demorada', file: 'es/jubilacion-demorada/index.html', priority: '0.6', public: true },
+  { path: '/es/salario-bruto', file: 'es/salario-bruto/index.html', priority: '0.6', public: true },
+  { path: '/es/hipoteca', file: 'es/hipoteca/index.html', priority: '0.6', public: true },
+  { path: '/es/iva', file: 'es/iva/index.html', priority: '0.6', public: true },
   // 정책 페이지: 누구나 접근 가능하지만 색인·사이트맵에서는 제외 (public: false)
   { path: '/privacy', file: 'privacy/index.html', priority: '0.1', public: false },
 ];
