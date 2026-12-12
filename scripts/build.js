@@ -91,6 +91,30 @@ for (const page of PAGES) {
   fs.writeFileSync(file, out);
 }
 
+// 모든 페이지 맨 위에 HelloLife365 홈으로 가는 줄을 넣는다(언어는 <html lang> 기준, 스타일은 CSP 때문에 별도 CSS 파일(hl-bar.css)로).
+const HL_LABEL = {
+  ko: '홈으로 가기', en: 'Back to home', 'zh-hant': '回首頁', 'zh-hans': '返回首页', ja: 'ホームへ', de: 'Zur Startseite', es: 'Ir al inicio',
+  pt: 'Voltar ao início', fr: "Retour à l'accueil", vi: 'Về trang chủ', id: 'Ke beranda', th: 'กลับหน้าแรก', hi: 'होम पर जाएँ', it: 'Vai alla home',
+  ru: 'На главную', tr: 'Ana sayfaya dön', ms: 'Kembali ke laman utama', fil: 'Bumalik sa home', bn: 'হোমে ফিরুন', ar: 'العودة إلى الرئيسية',
+};
+function addHomeBar(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fp = path.join(dir, entry.name);
+    if (entry.isDirectory()) { addHomeBar(fp); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    let html = fs.readFileSync(fp, 'utf8');
+    if (!html.includes('<header') || html.includes('class="hl-bar"')) continue;
+    const lang = (html.match(/<html[^>]*\slang="([^"]+)"/) || [])[1] || 'ko';
+    const rtl = /<html[^>]*\sdir="rtl"/.test(html);
+    const key = lang.toLowerCase().startsWith('zh') ? (/hant|tw/i.test(lang) ? 'zh-hant' : 'zh-hans') : lang.toLowerCase().split('-')[0];
+    const label = HL_LABEL[key] || HL_LABEL.en;
+    const bar = `<div class="hl-bar"><a href="https://hellolife365.com"><span aria-hidden="true">🏠</span><span>HelloLife365</span><span>${label}</span></a></div>\n  `;
+    html = html.replace(/<header/, `${bar}<header`).replace('</head>', '  <link rel="stylesheet" href="/assets/css/hl-bar.css">\n</head>');
+    fs.writeFileSync(fp, html);
+  }
+}
+addHomeBar(OUT);
+
 if (production) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = PAGES.filter((p) => p.public).map(
