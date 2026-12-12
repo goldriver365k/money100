@@ -108,7 +108,7 @@ function addHomeBar(dir) {
     const rtl = /<html[^>]*\sdir="rtl"/.test(html);
     const key = lang.toLowerCase().startsWith('zh') ? (/hant|tw/i.test(lang) ? 'zh-hant' : 'zh-hans') : lang.toLowerCase().split('-')[0];
     const label = HL_LABEL[key] || HL_LABEL.en;
-    const bar = `<div class="hl-bar"><a href="https://hellolife365.com"><span aria-hidden="true">${rtl ? '→' : '←'}</span><span>HelloLife365</span><span>${label}</span></a></div>\n  `;
+    const bar = `<div class="hl-bar"><a href="https://hellolife365.com"><span aria-hidden="true">🏠</span><span>HelloLife365</span><span>${label}</span></a></div>\n  `;
     html = html.replace(/<header/, `${bar}<header`).replace('</head>', '  <link rel="stylesheet" href="/assets/css/hl-bar.css">\n</head>');
     fs.writeFileSync(fp, html);
   }
