@@ -123,7 +123,7 @@ describe('운영 도메인 설정', () => {
     const D = '급여 실수령액, 퇴직금, 4대보험, 부가세, 대출이자, 부동산 세금까지! 생활에 필요한 계산기 33종을 무료로 이용하세요.';
     assert.ok(home.includes(`<meta name="description" content="${D}">`));
     assert.ok(home.includes(`<meta property="og:description" content="${D}">`));
-    assert.ok(home.includes('<title>급여·세금·부동산·시니어 계산기 33종 | 생활계산서</title>'));
+    assert.ok(home.includes('<title>급여·세금·부동산·시니어 계산기 33종 | 생활계산기</title>'));
     assert.ok(home.includes(`<link rel="canonical" href="${SITE}/">`));
   });
 

@@ -1,6 +1,6 @@
 {
-  "name": "생활계산서",
-  "short_name": "생활계산서",
+  "name": "생활계산기",
+  "short_name": "생활계산기",
   "description": "급여·세금·부동산 계산기 30종. 입력값은 서버로 전송되지 않습니다.",
   "lang": "ko",
   "start_url": "/",

@@ -19,7 +19,7 @@ test('모든 페이지에 파비콘·애플 터치 아이콘·매니페스트 �
 
 test('매니페스트: 이름·시작 주소·192/512·마스크 아이콘, 파일 존재와 크기 일치', () => {
   const m = JSON.parse(fs.readFileSync(path.join(SITE, 'site.webmanifest'), 'utf8'));
-  assert.equal(m.name, '생활계산서'); assert.equal(m.start_url, '/');
+  assert.equal(m.name, '생활계산기'); assert.equal(m.start_url, '/');
   assert.ok(m.icons.some((i) => i.sizes === '192x192') && m.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'));
   for (const i of m.icons) {
     const buf = fs.readFileSync(path.join(SITE, i.src));

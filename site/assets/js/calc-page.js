@@ -125,7 +125,7 @@ function render(r) {
   $('hero-basis').textContent = basisText();
   $('copy-status').textContent = '';
   const title = document.getElementById('page-title').textContent;
-  lastSummary = `[생활계산서 ${title}] ${r.headline.label}: ${r.headline.value} (${basisText().replace(/^적용 기준: /, '')} · 입력: ${r.meta}) ${location.origin}${location.pathname}`;
+  lastSummary = `[생활계산기 ${title}] ${r.headline.label}: ${r.headline.value} (${basisText().replace(/^적용 기준: /, '')} · 입력: ${r.meta}) ${location.origin}${location.pathname}`;
   $('result-unavailable').hidden = true;
   $('result-body').hidden = false;
   $('result-meta').textContent = r.meta;

@@ -965,7 +965,7 @@ html { scroll-padding-top: 84px; }
 .home-btn:hover { background: var(--brand-soft); border-color: var(--brand); }
 .home-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* ===== 생활계산서 상단 메뉴 (분야 드롭다운 · 모바일 햄버거) ===== */
+/* ===== 생활계산기 상단 메뉴 (분야 드롭다운 · 모바일 햄버거) ===== */
 .site-header .header-inner { display: flex; align-items: center; gap: 12px 20px; min-height: 64px; flex-wrap: wrap; }
 .site-header .brand { flex: none; }
 .site-header .main-nav { margin-left: auto; }
