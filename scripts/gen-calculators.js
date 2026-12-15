@@ -13,6 +13,7 @@ import { CHECKED_DATE } from '../site/assets/js/rules/rules-data.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const koDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
 const checkedKo = (() => { const [y, m, d] = CHECKED_DATE.split('-').map(Number); return `${y}년 ${m}월 ${d}일`; })();
 const bySlug = Object.fromEntries(CATALOG.filter((c) => c.slug).map((c) => [c.slug, c]));
 
@@ -22,6 +23,7 @@ const QUICK = {
   'monthly-salary-net': { pay: [2500000, 3000000, 3500000, 4000000, 5000000] },
   'social-insurance': { pay: [2500000, 3000000, 4000000, 5000000] },
   'national-pension': { income: [2500000, 3000000, 4000000, 5000000] },
+  'pension-benefit': { income: [2000000, 3000000, 4000000, 5000000] },
   'year-end-tax': { totalPay: [30000000, 40000000, 50000000, 70000000] },
   'parental-leave-pay': { wage: [2500000, 3000000, 4000000] },
   'loan-interest': { principal: [100000000, 200000000, 300000000, 500000000] },
@@ -254,7 +256,7 @@ const NAV_ICON_OF = {
   'hourly-wage': 'clock', 'unemployment-benefit': 'briefcase', 'annual-leave-pay': 'calendar', 'overtime-pay': 'clock',
   'salary-proration': 'calendar', 'parental-leave-pay': 'heart',
   'social-insurance': 'shield', 'comprehensive-income-tax': 'doc', vat: 'receipt', 'year-end-tax': 'receipt', 'freelancer-tax': 'percent',
-  'income-tax': 'doc', 'health-insurance': 'shield', 'national-pension': 'shield', 'gift-tax': 'gift', 'inheritance-tax': 'doc',
+  'income-tax': 'doc', 'health-insurance': 'shield', 'national-pension': 'shield', 'pension-benefit': 'money', 'basic-pension': 'heart', 'gift-tax': 'gift', 'inheritance-tax': 'doc',
   'loan-interest': 'loan', 'acquisition-tax': 'house', 'capital-gains-tax': 'house', 'brokerage-fee': 'key', 'rent-conversion': 'swap',
   'dsr-limit': 'gauge', 'property-tax': 'house', pyeong: 'ruler', 'subscription-points': 'star', 'jeonse-safety': 'alert',
 };
@@ -367,7 +369,7 @@ async function page(spec) {
   <meta property="og:image" content="/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="생활계산서 — 급여·세금·부동산 계산기 30종">
+  <meta property="og:image:alt" content="생활계산서 — 급여·세금·부동산 계산기 32종">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#2563e2">
   <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
@@ -476,7 +478,7 @@ ${[...spec.fields.filter((f) => f.type !== 'year'), ...spec.fields.filter((f) =>
       <ul class="sources">
         ${sources}
       </ul>
-      <p class="checked-date">공식 자료 확인일: <time datetime="${CHECKED_DATE}">${checkedKo}</time></p>
+      <p class="checked-date">공식 자료 확인일: <time datetime="${spec.checkedDate ?? CHECKED_DATE}">${spec.checkedDate ? koDate(spec.checkedDate) : checkedKo}</time></p>
       </section>
     </div>
     </details>

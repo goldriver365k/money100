@@ -1,7 +1,7 @@
 # 생활계산서 검수 결과표
 
-- 실행: 2026-11-24T12:17:26.380Z · 미리보기(site/) · `npm run test:e2e` · Chromium(Playwright) · 시간대 Pacific/Kiritimati(UTC+14)
-- 집계: 통과 101 · 실패 0 · 미확인 3
+- 실행: 2026-12-15T08:09:45.610Z · 미리보기(site/) · `npm run test:e2e` · Chromium(Playwright) · 시간대 Pacific/Kiritimati(UTC+14)
+- 집계: 통과 100 · 실패 0 · 미확인 4
 
 ## 월급 일할계산기 — 필수 검증 사례 5건 (회귀, 브라우저 직접 입력)
 
@@ -40,21 +40,21 @@
 
 | 검수 항목 | 입력 또는 재현 방법 | 기대값 | 실제값 | 상태 |
 |---|---|---|---|---|
-| 뒤로가기 후 정산월·달력·날짜 범위 일치 | 2026년 3월·입사일 3/16 계산 → 홈 링크 → 브라우저 뒤로가기 | 선택된 정산월과 달력 일수·날짜 선택 범위가 같은 달을 가리킴 | 정산월 2026년 11월 · 달력 30일 · 날짜 범위 시작 2026-11-01 | 통과 |
+| 뒤로가기 후 정산월·달력·날짜 범위 일치 | 2026년 3월·입사일 3/16 계산 → 홈 링크 → 브라우저 뒤로가기 | 선택된 정산월과 달력 일수·날짜 선택 범위가 같은 달을 가리킴 | 정산월 2026년 12월 · 달력 31일 · 날짜 범위 시작 2026-12-01 | 통과 |
 | 뒤로가기 후 다시 계산한 결과가 처음과 같음 | 위 상태에서 2026년 3월·3/16·3,100,000원 재입력 후 [계산하기] | 소정근로일 12일/22일 → 1,690,909원 (뒤로가기 전과 동일) | 처음 12일/22일 → 1,690,909원 · 뒤로가기 후 12일/22일 → 1,690,909원 | 통과 |
 | 정산월과 달력이 어긋나면 화면 표시 시 자동 재동기화 | 이벤트 없이 정산월 값만 2026년 3월로 바꾼 뒤 pageshow 발생 | 달력이 2026년 3월(31일)로 다시 그려짐 | 달력 31일 (2026-3) | 통과 |
-| 계산 후 새로고침 | 사례 1 계산 → 새로고침 | 입력·결과가 초기화되고 정산월과 달력이 일치 | 금액 "", 입사일 "", 결과 표시=false, 정산월 2026-11 / 달력 2026-11 | 통과 |
+| 계산 후 새로고침 | 사례 1 계산 → 새로고침 | 입력·결과가 초기화되고 정산월과 달력이 일치 | 금액 "", 입사일 "", 결과 표시=false, 정산월 2026-12 / 달력 2026-12 | 통과 |
 
 ## 주소 직접 접속·새로고침과 링크
 
 | 검수 항목 | 입력 또는 재현 방법 | 기대값 | 실제값 | 상태 |
 |---|---|---|---|---|
-| / 직접 접속 후 새로고침 | 새 탭에서 / 주소 입력 → 새로고침 | HTTP 200, 제목 “급여·세금·부동산 계산기 30종 \| 생활계산서”, 화면 제목 “생활에 필요한 계산을 한곳에서” | 200/200 · “급여·세금·부동산 계산기 30종 \| 생활계산서” · “생활에 필요한 계산을 한곳에서” | 통과 |
+| / 직접 접속 후 새로고침 | 새 탭에서 / 주소 입력 → 새로고침 | HTTP 200, 제목 “급여·세금·부동산 계산기 32종 \| 생활계산서”, 화면 제목 “생활에 필요한 계산을 한곳에서” | 200/200 · “급여·세금·부동산 계산기 32종 \| 생활계산서” · “생활에 필요한 계산을 한곳에서” | 통과 |
 | /salary-proration 직접 접속 후 새로고침 | 새 탭에서 /salary-proration 주소 입력 → 새로고침 | HTTP 200, 제목 “월급 일할계산기 — 중도 입사·퇴사 급여 계산 \| 생활계산서”, 화면 제목 “월급 일할계산기” | 200/200 · “월급 일할계산기 — 중도 입사·퇴사 급여 계산 \| 생활계산서” · “월급 일할계산기” | 통과 |
 | 끝 슬래시 주소 | /salary-proration/ 접속 | 계산기가 열리고, 슬래시 없는 주소로 이동하거나 canonical 이 슬래시 없는 주소를 가리킴 | /salary-proration (200) · canonical 없음(미리보기) | 통과 |
 | 없는 주소 | /salary-proration-x 접속 | 404 안내 페이지와 홈 링크 | 404 · 페이지를 찾을 수 없습니다 | 통과 |
-| 홈 → 계산기 이동 | 홈에서 “월급 일할계산기” 카드 클릭 | 이용 가능 카드 30개(30종 중), /salary-proration 으로 이동 | 카드 30개 → /salary-proration “월급 일할계산기 — 중도 입사·퇴사 급여 계산 \| 생활계산서” | 통과 |
-| 계산기 → 홈 이동 | 계산기 상단 “← 홈” 버튼 클릭 | / 로 이동 | / “급여·세금·부동산 계산기 30종 \| 생활계산서” | 통과 |
+| 홈 → 계산기 이동 | 홈에서 “월급 일할계산기” 카드 클릭 | 이용 가능 카드 32개(32종 중), /salary-proration 으로 이동 | 카드 32개 → /salary-proration “월급 일할계산기 — 중도 입사·퇴사 급여 계산 \| 생활계산서” | 통과 |
+| 계산기 → 홈 이동 | 계산기 상단 “← 홈” 버튼 클릭 | / 로 이동 | / “급여·세금·부동산 계산기 32종 \| 생활계산서” | 통과 |
 | 계산기 → 홈 이동(브랜드) | 상단 “생활계산서” 로고 클릭 | / 로 이동 | / | 통과 |
 
 ## 안내 문구·FAQ·공식 출처
@@ -65,7 +65,7 @@
 | FAQ 3건 | 계산기 하단 “자주 묻는 질문” | 퇴사일 / 토요일·공휴일 / 실제 지급액 질문 3건 | 퇴사일에는 어떤 날짜를 입력하나요? / 토요일이나 공휴일은 어떻게 처리하나요? / 어느 쪽이 실제 지급액인가요? | 통과 |
 | 공식 자료 확인일 · “법정 의무 산식” 미사용 | “적용 기준과 공식 출처” 확인 | “공식 자료 확인일: 2026년 11월 21일” 표시, “법정” 표현 없음 | 확인일 표시 · 법정 표현 없음 | 통과 |
 | 공식 출처 링크: 근로기준법 제43조 (임금 지급) | 링크 클릭 | 새 창에서 https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027161983 열림 | 새 창(_blank noopener noreferrer) “국가법령정보센터 \| 조문정보” | 통과 |
-| 공식 출처 링크: 근로기준법 제48조 (임금대장 및 임금명세서) | 링크 클릭 | 새 창에서 https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728419 열림 | 새 창(_blank noopener noreferrer) “국가법령정보센터 \| 조문정보” | 통과 |
+| 공식 출처 링크: 근로기준법 제48조 (임금대장 및 임금명세서) | 링크 클릭 | 새 창에서 https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728419 열림 | 새 창 주소는 일치하나 외부 사이트 응답을 받지 못함(네트워크 제한) | 미확인 |
 | 조문 내용과 안내 문구의 대응 | 조문 본문 열람 | 제43조·제48조 본문이 안내 문구의 근거로 적절함 | 법령 해석 판단이 필요해 자동 검수 대상이 아님 — 담당자 확인 필요 | 미확인 |
 
 ## 키보드 조작과 접근성
@@ -139,7 +139,7 @@
 |---|---|---|---|---|
 | /weekly-holiday-pay 직접 접속 후 새로고침 | 새 탭에서 주소 입력 → 새로고침 | HTTP 200, 제목 “주휴수당 계산기 — 주 15시간·변동 근무 판독 \| 생활계산서”, 화면 제목 “주휴수당 계산기” | 200/200 · “주휴수당 계산기 — 주 15시간·변동 근무 판독 \| 생활계산서” · “주휴수당 계산기” | 통과 |
 | /weekly-holiday-pay/ 끝 슬래시 주소 | 끝 슬래시 주소 접속 | 계산기가 열리고, 슬래시 없는 주소로 이동하거나 canonical 이 슬래시 없는 주소를 가리킴 | /weekly-holiday-pay (200) · canonical 없음(미리보기) | 통과 |
-| 홈 ↔ 주휴수당 계산기 이동 | 홈 “주휴수당 계산기” 카드 클릭 → “← 홈” 버튼 클릭 | 계산기로 이동 후 홈으로 복귀 | 계산기 열림 → 급여·세금·부동산 계산기 30종 \| 생활계산서 | 통과 |
+| 홈 ↔ 주휴수당 계산기 이동 | 홈 “주휴수당 계산기” 카드 클릭 → “← 홈” 버튼 클릭 | 계산기로 이동 후 홈으로 복귀 | 계산기 열림 → 급여·세금·부동산 계산기 32종 \| 생활계산서 | 통과 |
 | 모바일 360px 주휴수당 계산기 | 모바일 360px에서 사례 4 입력·판정 | 가로 스크롤 없음, 입력칸·버튼·판정표가 화면 안, 4주 탭이 스크롤 없이 보임 | 입력 화면 넘침 0px, 화면 밖 요소 0개 , 4주 탭 한 화면=true · 결과 화면 넘침 0px | 통과 |
 | 데스크톱 1280px 주휴수당 계산기 | 데스크톱 1280px에서 사례 4 입력·판정 | 가로 스크롤 없음, 입력칸·버튼·판정표가 화면 안, 4주 탭이 스크롤 없이 보임 | 입력 화면 넘침 0px, 화면 밖 요소 0개 , 4주 탭 한 화면=true · 결과 화면 넘침 0px | 통과 |
 
@@ -156,7 +156,7 @@
 | 주휴수당 계산기: 제목·기본 접힘·새로고침 후 접힘 | /weekly-holiday-pay 첫 접속 → 펼침 → 새로고침 | 제목 “계산 방법 · 실제 예제 · 공식출처”, 첫 접속 접힘, 새로고침 후 다시 접힘, 접힌 상태에서 확인일·링크 숨김 | 제목 “계산 방법 · 실제 예제 · 공식출처” · 첫 접속 접힘(링크 0개 보임) · 펼친 뒤 열림 · 새로고침 후 접힘 | 통과 |
 | 주휴수당 계산기: 제목줄 전체 클릭·화살표 방향 | 제목줄 오른쪽 끝(글자 밖)을 클릭 → 다시 클릭 | 열림 ↔ 접힘, 제목 오른쪽 화살표: 접힘 아래(45°) → 펼침 위(−135°) | 1회 열림(화살표 -135) · 2회 접힘(화살표 45) | 통과 |
 | 주휴수당 계산기: 키보드 Enter·Space | Tab으로 제목줄 포커스 → Enter → Enter → Space → Space | 열림 → 접힘 → 열림 → 접힘, 포커스 테두리 표시 | 열림 → 접힘 → 열림 → 접힘 · 포커스 테두리 solid | 통과 |
-| 주휴수당 계산기: 펼친 상태에서 공식 링크 열기 | 펼친 뒤 첫 번째 공식 출처 링크 클릭 | 새 창에서 https://www.law.go.kr/법령/근로기준법/제2조 열림 | https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C2%EC%A1%B0 “” | 통과 |
+| 주휴수당 계산기: 펼친 상태에서 공식 링크 열기 | 펼친 뒤 첫 번째 공식 출처 링크 클릭 | 새 창에서 https://www.law.go.kr/법령/근로기준법/제2조 열림 | https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C2%EC%A1%B0 “근로기준법 > 법령 > 본문 \| 국가법령정보센터” | 통과 |
 | 주휴수당 계산기: 다시 계산해도 열림 유지·결과는 영역 밖 | 영역 펼침 → 계산 → 입력 수정(결과 숨김) → 다시 계산 | 두 번의 계산 뒤에도 열림 유지, 산식/판정 이유·면책 문구는 접이식 영역 밖에 보임 | 1차 계산 후 열림 · 수정 시 결과 숨김=true · 재계산 후 열림 · 결과·면책 문구 영역 밖=true · 결과 산식/근거 표시=true | 통과 |
 | 주휴수당 계산기: 영역을 접어도 결과는 그대로 | 결과 표시 상태에서 영역 접기 | 결과표(산식·판정 이유)와 면책 문구가 계속 보임 | 결과 보임=true | 통과 |
 | 주휴수당 계산기: 이번 판정의 적용 규칙 | 판정 후 영역 펼침 → 입력 수정 | 영역 안에 “이번 판정에 적용한 규칙” 표시, 수정하면 그 목록만 숨기고 영역은 열린 채 유지 | 표시=true(“이번 판정에 적용한 규칙”) · 수정 후 숨김=true · 영역 열림 | 통과 |
@@ -175,4 +175,4 @@
 
 | 검수 항목 | 입력 또는 재현 방법 | 기대값 | 실제값 | 상태 |
 |---|---|---|---|---|
-| 검색 노출 차단 | 세 페이지의 meta robots, X-Robots-Tag 헤더, robots.txt 확인 | noindex, nofollow · Disallow: / | / noindex, nofollow / noindex, nofollow · /salary-proration noindex, nofollow / noindex, nofollow · /weekly-holiday-pay noindex, nofollow / noindex, nofollow · /annual-salary-net noindex, nofollow / noindex, nofollow · /severance-pay noindex, nofollow / noindex, nofollow · /hourly-wage noindex, nofollow / noindex, nofollow · /social-insurance noindex, nofollow / noindex, nofollow · /vat noindex, nofollow / noindex, nofollow · /loan-interest noindex, nofollow / noindex, nofollow · /monthly-salary-net noindex, nofollow / noindex, nofollow · /unemployment-benefit noindex, nofollow / noindex, nofollow · /annual-leave-pay noindex, nofollow / noindex, nofollow · /overtime-pay noindex, nofollow / noindex, nofollow · /parental-leave-pay noindex, nofollow / noindex, nofollow · /comprehensive-income-tax noindex, nofollow / noindex, nofollow · /year-end-tax noindex, nofollow / noindex, nofollow · /freelancer-tax noindex, nofollow / noindex, nofollow · /income-tax noindex, nofollow / noindex, nofollow · /health-insurance noindex, nofollow / noindex, nofollow · /national-pension noindex, nofollow / noindex, nofollow · /gift-tax noindex, nofollow / noindex, nofollow · /inheritance-tax noindex, nofollow / noindex, nofollow · /acquisition-tax noindex, nofollow / noindex, nofollow · /capital-gains-tax noindex, nofollow / noindex, nofollow · /brokerage-fee noindex, nofollow / noindex, nofollow · /rent-conversion noindex, nofollow / noindex, nofollow · /dsr-limit noindex, nofollow / noindex, nofollow · /property-tax noindex, nofollow / noindex, nofollow · /pyeong noindex, nofollow / noindex, nofollow · /subscription-points noindex, nofollow / noindex, nofollow · /jeonse-safety noindex, nofollow / noindex, nofollow · robots.txt Disallow: / | 통과 |
+| 검색 노출 차단 | 세 페이지의 meta robots, X-Robots-Tag 헤더, robots.txt 확인 | noindex, nofollow · Disallow: / | / noindex, nofollow / noindex, nofollow · /salary-proration noindex, nofollow / noindex, nofollow · /weekly-holiday-pay noindex, nofollow / noindex, nofollow · /annual-salary-net noindex, nofollow / noindex, nofollow · /severance-pay noindex, nofollow / noindex, nofollow · /hourly-wage noindex, nofollow / noindex, nofollow · /social-insurance noindex, nofollow / noindex, nofollow · /vat noindex, nofollow / noindex, nofollow · /loan-interest noindex, nofollow / noindex, nofollow · /monthly-salary-net noindex, nofollow / noindex, nofollow · /unemployment-benefit noindex, nofollow / noindex, nofollow · /annual-leave-pay noindex, nofollow / noindex, nofollow · /overtime-pay noindex, nofollow / noindex, nofollow · /parental-leave-pay noindex, nofollow / noindex, nofollow · /comprehensive-income-tax noindex, nofollow / noindex, nofollow · /year-end-tax noindex, nofollow / noindex, nofollow · /freelancer-tax noindex, nofollow / noindex, nofollow · /income-tax noindex, nofollow / noindex, nofollow · /health-insurance noindex, nofollow / noindex, nofollow · /national-pension noindex, nofollow / noindex, nofollow · /pension-benefit noindex, nofollow / noindex, nofollow · /basic-pension noindex, nofollow / noindex, nofollow · /gift-tax noindex, nofollow / noindex, nofollow · /inheritance-tax noindex, nofollow / noindex, nofollow · /acquisition-tax noindex, nofollow / noindex, nofollow · /capital-gains-tax noindex, nofollow / noindex, nofollow · /brokerage-fee noindex, nofollow / noindex, nofollow · /rent-conversion noindex, nofollow / noindex, nofollow · /dsr-limit noindex, nofollow / noindex, nofollow · /property-tax noindex, nofollow / noindex, nofollow · /pyeong noindex, nofollow / noindex, nofollow · /subscription-points noindex, nofollow / noindex, nofollow · /jeonse-safety noindex, nofollow / noindex, nofollow · robots.txt Disallow: / | 통과 |

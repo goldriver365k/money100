@@ -76,7 +76,12 @@ const check = (slug, w, item, ok, actual = '') => {
         }, firstText.name);
         // 오류 1개: 그 칸으로 포커스 / 2개 이상: 오류 요약 상자로 포커스, 요약에 해당 칸 링크 (칸별 오류 문구 유지)
         const focusOk = empty.errs >= 2 ? empty.focus === 'error-summary' && empty.summaryLinks?.includes(`#${firstText.name}`) : empty.focus === firstText.name && empty.summaryLinks === null;
-        check(spec.slug, w, '빈 입력 → 칸별 오류 문구·포커스(1개: 칸, 2개 이상: 오류 요약)·결과 숨김', !empty.hidden && empty.err.length > 0 && focusOk && empty.result, JSON.stringify(empty));
+        if (spec.slug !== 'basic-pension') {
+          check(spec.slug, w, '빈 입력 → 칸별 오류 문구·포커스(1개: 칸, 2개 이상: 오류 요약)·결과 숨김', !empty.hidden && empty.err.length > 0 && focusOk && empty.result, JSON.stringify(empty));
+        } else {
+          // 필수 칸이 없는 계산기(기초연금: 소득·재산 0원도 정상 상황) → 빈 입력도 오류 없이 계산
+          check(spec.slug, w, '필수 칸 없음: 빈 입력 → 오류 없이 계산(모든 값 0원)', empty.errs === 0 && empty.result === false, JSON.stringify(empty));
+        }
         if (empty.errs >= 2) {
           await p.click(`#error-summary a[href="#${firstText.name}"]`);
           const linked = await p.evaluate(() => document.activeElement?.name);

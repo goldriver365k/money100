@@ -8,7 +8,7 @@
 - 검색 로봇: Googlebot·Yeti(네이버) 사용자 에이전트로 홈·robots.txt·sitemap.xml·계산기 페이지 모두 200
 
 ## 빌드가 만드는 파일 (운영 빌드, 배포 폴더 루트)
-- `sitemap.xml`: 공개 페이지 31개(scripts/pages.js 의 public:true). 개인정보처리방침·404 제외
+- `sitemap.xml`: 공개 페이지 33개(scripts/pages.js 의 public:true). 개인정보처리방침·404 제외
 - `robots.txt`: `Allow: /` + `Sitemap: https://xn--989a2xnd520fn5f.site/sitemap.xml`
 - 모든 공개 페이지: canonical(자기 주소)·noindex 없음
 

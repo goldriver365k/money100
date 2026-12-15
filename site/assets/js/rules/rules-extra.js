@@ -55,6 +55,16 @@ export const EXTRA_SOURCES = {
   housingPoints: { title: '주택공급에 관한 규칙 제28조 및 별표 1 (청약 가점제 — 무주택기간 32점·부양가족 35점·입주자저축 17점, 배우자 통장 50% 최대 3점)', url: law('주택공급에관한규칙', '제28조') },
   smallTenant: { title: '주택임대차보호법 시행령 제10조·제11조 (소액임차인 최우선변제 — 서울 1억6,500만 원 이하 5,500만 원 등, 2023.2.21.~)', url: law('주택임대차보호법시행령', '제11조') },
   hugGuarantee: { title: '주택도시보증공사(HUG) — 전세보증금반환보증 주택가격 산정(공시가격 × 140%)·담보인정비율 90%', url: 'https://www.khug.or.kr/' },
+  npsBase: { title: '국민연금법 제51조 (기본연금액 — 비례상수 1천분의 1천290, 20년 초과 1년마다 5% 가산)', url: law('국민연금법', '제51조') },
+  npsSchedule: { title: '국민연금법 부칙(법률 제8541호) 제20조 (2008~2025년 비례상수 1.5 → 1.245)·국민연금공단 기본연금액 계산식 (1988~1998년 2.4(A+0.75B), 1999~2007년 1.8)', url: 'https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab3' },
+  npsA2026: { title: '국민연금공단 — 2025.12월~2026.11월 지급사유 발생자에게 적용할 A값 3,193,511원', url: 'https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab3' },
+  npsOldAge: { title: '국민연금법 제61조·제63조 (노령연금 — 가입 10년 이상, 10~20년 미만 지급률 50% + 1년마다 5%, 조기노령연금 70~94%)', url: law('국민연금법', '제63조') },
+  npsDefer: { title: '국민연금법 제62조 (연금 지급 연기 — 연기 1개월마다 1천분의 6 가산, 최대 5년)', url: law('국민연금법', '제62조') },
+  npsAge: { title: '국민연금법 부칙(법률 제8541호) 제8조 (지급연령 — 1953~56년생 +1세 … 1969년 이후 출생 +5세)', url: law('국민연금법', '부칙') },
+  bpAct: { title: '기초연금법 제3조(만 65세 이상·소득인정액이 선정기준액 이하, 직역연금 수급권자와 배우자 제외)·제5조(국민연금 연계 감액: 기준연금액 − 소득재분배급여 × 2/3 + 기준연금액 ÷ 2)·제6조·제7조·제8조(부부 각 20% 감액)', url: law('기초연금법', '제5조') },
+  bpDecree: { title: '기초연금법 시행령 제2조(소득 범위 — 국민연금 등 공적이전소득 포함)·제10조(국민연금 급여액 150~200% 구간 특례)·제11조(소득역전 방지 감액)', url: law('기초연금법시행령', '제11조') },
+  bpRule: { title: '기초연금법 시행규칙 제4조 (재산의 소득환산액 = (일반재산 − 기본재산액 + 금융재산 − 2,000만 원 − 부채) × 연 4% ÷ 12 + 고가 자동차 가액)', url: law('기초연금법시행규칙', '제4조') },
+  bpNotice2026: { title: '보건복지부고시 제2026-156호 (2026년 선정기준액 단독 247만 원·부부 395만 2천 원, 기준연금액 34만 9,700원, 근로소득 기본공제 116만 원 + 30%, 기본재산액 대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만 원, 금융재산 2,000만 원, 자동차 4천만 원)', url: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=56797&efYd=0' },
 };
 
 /** 2026년 추가 기준 */
@@ -118,6 +128,19 @@ export const EXTRA_2026 = {
   },
   rentConversion: { baseRate: 3.0, baseRateDate: '2026-10-22', add: 2.0, cap: 10.0, sources: ['rentConv', 'bokRate'] },
   dsr: { bankLimit: 40, nonBankLimit: 50, stressReference: 1.5, sources: ['dsrRule'] },
+  // 국민연금 예상 노령연금: 2025.12~2026.11 지급사유 발생자 A값 (현재 가치 기준 추정에 사용)
+  pensionBenefit: { A: 3193511, aPeriod: '2025.12월~2026.11월 지급사유 발생자', sources: ['npsBase', 'npsSchedule', 'npsA2026', 'npsOldAge', 'npsDefer', 'npsAge'] },
+  basicPension: {
+    standard: 349700,
+    threshold: { single: 2470000, couple: 3952000 },
+    work: { deduction: 1160000, rate: 0.3 },
+    baseProperty: { metro: 135000000, city: 85000000, rural: 72500000 },
+    financialDeduction: 20000000,
+    propertyRate: 0.04,
+    carValue: 40000000,
+    coupleCut: 0.2,
+    sources: ['bpAct', 'bpDecree', 'bpRule', 'bpNotice2026'],
+  },
   propertyTax: {
     ratio: { general: 0.6, one: [{ upTo: 300000000, ratio: 0.43 }, { upTo: 600000000, ratio: 0.44 }, { upTo: Infinity, ratio: 0.45 }] },
     standard: [
@@ -177,6 +200,24 @@ export const STATIC_RULES = {
   hug: { priceMultiplier: 1.4, ltv: 0.9, sources: ['hugGuarantee'] },
   // 생활계산서 참고 기준(법정 기준 아님): 전세가율·부채비율 위험 신호 구간
   jeonseReference: { ratioCaution: 0.7, ratioDanger: 0.8, debtCaution: 0.7, debtDanger: 0.9 },
+  // 국민연금 기본연금액 비례상수(가입 연도별)·지급연령·조기/연기 (법 제51조·제61~63조·부칙)
+  npsConstant(year) {
+    if (year <= 1998) return 2.4;          // 2.4 × (A + 0.75B)
+    if (year <= 2007) return 1.8;
+    if (year <= 2025) return Math.round((1.5 - 0.015 * (year - 2008)) * 1000) / 1000;
+    return 1.29;
+  },
+  npsBaseAge(birthYear) {
+    if (birthYear <= 1952) return 60;
+    if (birthYear <= 1956) return 61;
+    if (birthYear <= 1960) return 62;
+    if (birthYear <= 1964) return 63;
+    if (birthYear <= 1968) return 64;
+    return 65;
+  },
+  npsEarly: [0.94, 0.88, 0.82, 0.76, 0.70], // 1~5년 앞당김
+  npsDeferMonthly: 0.006,                     // 연기 1개월마다 0.6%
+
 };
 
 export const EXTRA_UNAVAILABLE_2027 = {
@@ -188,5 +229,7 @@ export const EXTRA_UNAVAILABLE_2027 = {
   acquisition: '2027년 취득세는 2026년 지방세제 개편안 확정 전이라 계산하지 않습니다.',
   capitalGains: '2027년 양도분은 세법개정 확정 전이라 계산하지 않습니다.',
   propertyTax: '2027년 재산세 공정시장가액비율(1세대1주택 특례)은 아직 정해지지 않았습니다.',
+  pensionBenefit: '2026.12월 이후 지급사유 발생자에게 적용할 A값은 아직 공표되지 않아 계산하지 않습니다.',
+  basicPension: '2027년 기초연금 선정기준액·기준연금액은 2027년 초 보건복지부 고시 전이라 계산하지 않습니다.',
   healthExtra: null,
 };

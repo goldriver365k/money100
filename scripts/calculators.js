@@ -1,5 +1,5 @@
 /**
- * 계산기 카탈로그(홈 30종)와 신규 계산기 페이지 정의.
+ * 계산기 카탈로그(홈 32종)와 신규 계산기 페이지 정의.
  * - CATALOG: 홈 카드. slug 가 있는 항목만 '이용 가능'으로 링크된다. slug 가 없으면 '준비 중'.
  * - PAGES_SPEC: scripts/gen-calculators.js 가 site/<slug>/index.html 을 만든다.
  *   example.raw 는 실제 계산 모듈로 계산해 페이지의 '계산 예제'에 넣는다 (숫자를 손으로 적지 않는다).
@@ -32,6 +32,8 @@ export const CATALOG = [
   { cat: 'tax', name: '소득세 계산기', desc: '과세표준별 기본세율로 소득세를 계산합니다.', slug: 'income-tax', kw: '소득세 세율' },
   { cat: 'tax', name: '건강보험료 계산기', desc: '직장·지역가입자 건강보험료를 확인합니다.', slug: 'health-insurance', kw: '건강보험료 건보료' },
   { cat: 'tax', name: '국민연금 계산기', desc: '기준소득월액에 따른 국민연금 보험료를 계산합니다.', slug: 'national-pension', kw: '국민연금 보험료' },
+  { cat: 'tax', name: '국민연금 예상 수령액 계산기', desc: '가입기간과 평균소득으로 매달 받을 노령연금을 추정합니다.', slug: 'pension-benefit', kw: '국민연금 예상 수령액 노령연금 연금 받는 돈 노후 은퇴 조기연금 연기연금 A값 소득대체율' },
+  { cat: 'tax', name: '기초연금 계산기', desc: '소득인정액으로 기초연금 대상 여부와 예상 금액을 확인합니다.', slug: 'basic-pension', kw: '기초연금 노인 65세 소득인정액 선정기준액 부부 감액 노후 연금 어르신' },
   { cat: 'tax', name: '증여세 계산기', desc: '증여재산 공제를 반영한 예상 증여세를 확인합니다.', slug: 'gift-tax', kw: '증여세 세금 증여 자녀 증여 재산' },
   { cat: 'tax', name: '상속세 계산기', desc: '상속공제를 반영한 예상 상속세를 확인합니다.', slug: 'inheritance-tax', kw: '상속세 세금 상속 유산 재산' },
   // 주거·부동산
@@ -520,6 +522,76 @@ export const PAGES_SPEC = [
       { q: '2027년 보험료율은?', a: '법률상 10%로 오르지만, 2027년 7월 이후 기준소득월액 상·하한은 아직 고시되지 않았습니다.' },
     ],
     related: ['social-insurance', 'health-insurance', 'annual-salary-net'],
+  },
+  {
+    slug: 'pension-benefit', module: 'pension-benefit', cat: 'tax',
+    checkedDate: '2026-12-15', // 법령·고시 원문(국가법령정보센터)·국민연금공단 A값 확인일
+    h1: '국민연금 예상 수령액 계산기',
+    title: '국민연금 예상 수령액 계산기 2026 — A값 319만·소득대체율 43% 반영 | 생활계산서',
+    description: '가입기간과 평균소득으로 국민연금 노령연금 월 예상 수령액을 계산합니다. 2026년 A값 3,193,511원, 가입 연도별 비례상수(2026년 이후 1.29), 조기·연기 수령, 수령 시작 나이를 반영합니다.',
+    lead: '가입기간과 평균 월소득으로 매달 받을 노령연금을 오늘 가치로 추정해 보세요.',
+    basisYear: '2026년 A값·국민연금법 기준',
+    fields: [
+      { type: 'amount', name: 'income', label: '가입기간 평균 월소득 (현재 가치)', required: true, placeholder: '예: 3000000', hint: '국민연금 신고 소득(세전, 비과세 제외)의 평균을 오늘 돈 가치로 넣습니다. 기준소득월액 상·하한(2026년 7월~ 41만~659만 원) 안으로 맞춰 계산합니다.' },
+      { type: 'count', name: 'birthYear', label: '출생 연도', required: true, unit: '년', placeholder: '예: 1975', hint: '출생 연도에 따라 연금을 받기 시작하는 나이(60~65세)가 정해집니다.' },
+      { type: 'count', name: 'startYear', label: '가입 시작 연도', required: true, unit: '년', placeholder: '예: 2000' },
+      { type: 'count', name: 'endYear', label: '가입 종료(예정) 연도', required: true, unit: '년', placeholder: '예: 2034', hint: '보통 만 59세가 되는 해까지 가입합니다. 앞으로 낼 기간도 포함하세요.' },
+      { type: 'count', name: 'gapMonths', label: '그중 보험료를 내지 않은 기간', unit: '개월', placeholder: '예: 24', hint: '실직·휴직 등으로 납부하지 않은 기간(납부예외·미가입)입니다. 없으면 비워 두세요.' },
+      { type: 'radio', name: 'claim', label: '수령 시기', choices: [['normal', '정상 수령', true], ['early', '조기 수령 (앞당기기)'], ['defer', '연기 수령 (늦추기)']] },
+      { type: 'count', name: 'shiftYears', label: '앞당기거나 늦출 기간', unit: '년', value: '1', hint: '1~5년. 조기는 1년마다 6% 줄고, 연기는 1년마다 7.2% 늘어납니다.' },
+      yearField,
+    ],
+    howto: [
+      '가입 연도마다 비례상수(1988~1998년 2.4, 1999~2007년 1.8, 2008년 1.5에서 매년 0.015 감소, 2026년 이후 1.29)를 곱해 가입월수 비율로 더합니다.',
+      'A값(전체 가입자 평균소득 3,193,511원)과 본인 평균소득(B값)을 더한 값에 곱하고, 가입 20년을 넘는 1년마다 5%를 더해 기본연금액을 구합니다.',
+      '가입 20년 미만은 지급률(10년 50% + 1년마다 5%)을, 조기·연기 수령은 감액(1년 6%)·가산(1년 7.2%)을 적용해 월액을 냅니다.',
+    ],
+    example: { raw: { year: '2026', birthYear: '1975', startYear: '2000', endYear: '2034', gapMonths: '', income: '3000000', claim: 'normal', shiftYears: '1' }, title: '1975년생, 2000~2034년 35년 가입, 평균 월소득 300만 원' },
+    faq: [
+      { q: '실제로 받는 금액과 같나요?', a: '아니요. 오늘의 A값과 입력한 평균소득으로 계산한 현재 가치 추정입니다. 실제 연금은 연도별 재평가된 소득 기록과 수급 시점 A값, 매년 물가 반영으로 달라지므로 국민연금공단 예상연금 조회로 확인하세요.' },
+      { q: '10년을 못 채우면?', a: '노령연금 대신 낸 보험료에 이자를 더한 반환일시금을 받습니다. 임의(계속)가입이나 추후납부로 10년을 채우면 노령연금을 받을 수 있습니다.' },
+      { q: '조기·연기 수령 중 무엇이 유리한가요?', a: '조기는 최대 5년 앞당기는 대신 1년마다 6%씩 평생 줄고, 연기는 최대 5년 늦추면 1년마다 7.2%씩 늘어납니다. 건강·소득·다른 노후 자금을 함께 따져 보세요.' },
+    ],
+    related: ['basic-pension', 'national-pension', 'social-insurance'],
+  },
+  {
+    slug: 'basic-pension', module: 'basic-pension', cat: 'tax',
+    checkedDate: '2026-12-15', // 법령·고시 원문(국가법령정보센터)·국민연금공단 A값 확인일
+    h1: '기초연금 계산기',
+    title: '기초연금 계산기 2026 — 기준연금액 34만 9,700원·선정기준액 247만 원 | 생활계산서',
+    description: '2026년 기초연금 선정기준액(단독 247만 원·부부 395만 2천 원)과 기준연금액 349,700원으로 소득인정액, 대상 여부, 국민연금 연계·부부 감액을 반영한 예상 기초연금을 계산합니다.',
+    lead: '소득과 재산으로 소득인정액을 구해 기초연금 대상 여부와 예상 금액을 확인하세요.',
+    basisYear: '2026년 보건복지부 고시 기준',
+    fields: [
+      { type: 'radio', name: 'household', label: '가구 형태', choices: [['single', '단독가구 (배우자 없음)', true], ['couple', '부부가구']] },
+      { type: 'radio', name: 'spouse65', label: '배우자도 만 65세 이상으로 기초연금을 받나요?', showWhen: 'household=couple', choices: [['yes', '예 (부부 모두 수급)', true], ['no', '아니요']] },
+      { type: 'select', name: 'region', label: '사는 지역', options: [['metro', '대도시 (특별시·광역시의 구, 특례시)', true], ['city', '중소도시 (도의 시, 세종)'], ['rural', '농어촌 (도의 군)']] },
+      { type: 'radio', name: 'civil', label: '본인이나 배우자가 공무원·군인·사학·별정우체국 연금을 받나요?', choices: [['no', '아니요', true], ['yes', '예']] },
+      { type: 'amount', name: 'work', label: '본인 근로소득 (월)', placeholder: '예: 0', hint: '월 116만 원을 빼고 남은 금액의 70%만 소득으로 봅니다.' },
+      { type: 'amount', name: 'spouseWork', label: '배우자 근로소득 (월)', placeholder: '예: 0', showWhen: 'household=couple' },
+      { type: 'amount', name: 'other', label: '그 밖의 소득 (월)', placeholder: '예: 0', hint: '사업·임대소득, 사적연금·연금보험 등 (부부 합계)입니다.' },
+      { type: 'amount', name: 'nps', label: '본인 국민연금 월 수령액', placeholder: '예: 800000', hint: '부양가족연금을 뺀 금액입니다. 기준연금액의 150%(524,550원)를 넘으면 아래 A급여가 필요합니다.' },
+      { type: 'amount', name: 'aBenefit', label: '본인 소득재분배급여(A급여) 월액', placeholder: '예: 400000', hint: '국민연금공단(1355)에서 확인하거나 국민연금 예상 수령액 계산기 결과의 ‘A급여 추정’을 넣으세요.' },
+      { type: 'amount', name: 'spouseNps', label: '배우자 국민연금 월 수령액', placeholder: '예: 0', showWhen: 'household=couple' },
+      { type: 'amount', name: 'spouseA', label: '배우자 소득재분배급여(A급여) 월액', placeholder: '예: 0', showWhen: 'household=couple' },
+      { type: 'amount', name: 'property', label: '일반재산 (주택·토지·건물·전월세 보증금)', placeholder: '예: 300000000', hint: '주택은 시가가 아니라 시가표준액(공시가격) 기준, 부부 합계입니다.' },
+      { type: 'amount', name: 'financial', label: '금융재산 (예금·적금·주식·보험 등)', placeholder: '예: 30000000', hint: '2,000만 원까지는 빼고 계산합니다.' },
+      { type: 'amount', name: 'debt', label: '부채 (대출·임대보증금 등)', placeholder: '예: 0' },
+      { type: 'amount', name: 'car', label: '차량가액 4천만 원 이상 자동차', placeholder: '예: 0', hint: '4천만 원 이상이면 차량가액 전액이 월 소득으로 잡힙니다(생업용 등 예외 있음).' },
+      yearField,
+    ],
+    howto: [
+      '소득인정액 = 소득평가액(근로소득은 116만 원 공제 후 70%, 그 밖의 소득·국민연금 등 포함) + 재산의 소득환산액입니다.',
+      '재산의 소득환산액 = (일반재산 − 지역별 기본재산액 + 금융재산 − 2,000만 원 − 부채) × 연 4% ÷ 12에 고가 자동차 가액을 더합니다.',
+      '소득인정액이 선정기준액(단독 247만 원·부부 395만 2천 원) 이하면 대상이며, 국민연금 연계·부부(각 20%)·소득역전 방지 감액을 거쳐 금액이 정해집니다.',
+    ],
+    example: { raw: { year: '2026', household: 'single', spouse65: 'yes', region: 'metro', civil: 'no', work: '', spouseWork: '', other: '', nps: '800000', aBenefit: '400000', spouseNps: '', spouseA: '', property: '200000000', financial: '30000000', debt: '', car: '' }, title: '대도시 단독가구, 국민연금 월 80만 원(A급여 40만 원), 주택 시가표준액 2억 원·예금 3천만 원' },
+    faq: [
+      { q: '국민연금을 받으면 기초연금이 줄어드나요?', a: '국민연금 월액이 기준연금액의 150%(2026년 524,550원) 이하면 줄지 않습니다. 넘으면 A급여의 2/3만큼 줄어들되 기준연금액의 절반(부가연금액)은 보장됩니다.' },
+      { q: '부부가 함께 받으면?', a: '부부가 모두 기초연금을 받으면 각각 20%씩 감액됩니다. 2026년 기준 각 279,760원, 합계 559,520원입니다.' },
+      { q: '언제 신청하나요?', a: '만 65세 생일이 속한 달의 한 달 전부터 주민센터, 국민연금공단 지사, 복지로에서 신청할 수 있습니다. 신청한 달부터 지급됩니다.' },
+    ],
+    related: ['pension-benefit', 'national-pension', 'health-insurance'],
   },
   {
     slug: 'gift-tax', module: 'gift-tax', cat: 'tax',
