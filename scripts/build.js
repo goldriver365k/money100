@@ -108,7 +108,9 @@ function addHomeBar(dir) {
     const rtl = /<html[^>]*\sdir="rtl"/.test(html);
     const key = lang.toLowerCase().startsWith('zh') ? (/hant|tw/i.test(lang) ? 'zh-hant' : 'zh-hans') : lang.toLowerCase().split('-')[0];
     const label = HL_LABEL[key] || HL_LABEL.en;
-    const bar = `<div class="hl-bar"><a href="https://hellolife365.com"><span aria-hidden="true">🏠</span><span>HelloLife365</span><span>${label}</span></a></div>\n  `;
+    const rabbit = '<svg class="hl-rab" viewBox="0 0 56 56" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="20" cy="14" rx="5" ry="12" fill="#fff" stroke="#18483F" stroke-width="2.5"/><ellipse cx="36" cy="14" rx="5" ry="12" fill="#fff" stroke="#18483F" stroke-width="2.5"/><ellipse cx="20" cy="15" rx="2" ry="7" fill="#FFB7C3"/><ellipse cx="36" cy="15" rx="2" ry="7" fill="#FFB7C3"/><circle cx="28" cy="35" r="17" fill="#fff" stroke="#18483F" stroke-width="2.5"/><circle cx="22" cy="33" r="2.2" fill="#18483F"/><circle cx="34" cy="33" r="2.2" fill="#18483F"/><path d="M25 40q3 3 6 0" fill="none" stroke="#18483F" stroke-width="2.2" stroke-linecap="round"/><path d="M14 46q14 8 28 0" fill="none" stroke="#F2B100" stroke-width="5" stroke-linecap="round"/></svg>';
+    // 토끼가 달려가면서 글자가 나타난다(처음 한 번). 움직임을 줄이는 설정이면 글자만 바로 보인다.
+    const bar = `<div class="hl-bar"><a href="https://hellolife365.com" aria-label="HelloLife365 ${label}"><span class="hl-txt"><span class="hl-t"><span aria-hidden="true">🏠</span><b>HelloLife365</b><span class="hl-sub">${label}</span></span><span class="hl-run" aria-hidden="true">${rabbit}</span></span></a></div>\n  `;
     html = html.replace(/<header/, `${bar}<header`).replace('</head>', '  <link rel="stylesheet" href="/assets/css/hl-bar.css">\n</head>');
     fs.writeFileSync(fp, html);
   }

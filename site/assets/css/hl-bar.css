@@ -1,6 +1,20 @@
-/* 모든 페이지 맨 위의 'HelloLife365 홈으로' 줄 (scripts/build.js 가 넣는다. CSP 때문에 인라인 스타일 대신 이 파일을 쓴다) */
-.hl-bar{background:#0e3b2f;padding:0 16px}
-.hl-bar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font:700 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
-.hl-bar a:hover,.hl-bar a:focus-visible{text-decoration:underline}
-.hl-bar a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
-.hl-bar a span:last-child{font-weight:500;opacity:.9}
+/* 모든 페이지 맨 위의 'HelloLife365 홈으로' 줄 (scripts/build.js 가 넣는다. CSP 때문에 인라인 스타일 대신 이 파일을 쓴다)
+   토끼가 왼쪽에서 달려오면서 글자가 나타난다(1회). prefers-reduced-motion 이면 움직임 없이 글자만 보인다. */
+.hl-bar{background:linear-gradient(90deg,#0b3328,#12493a);padding:0 16px;border-bottom:3px solid #f2c14e}
+.hl-bar a{display:flex;align-items:center;justify-content:center;min-height:64px;color:#fff;text-decoration:none;font:800 21px/1.3 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;letter-spacing:.2px}
+.hl-bar a:focus-visible{outline:3px solid #f2c14e;outline-offset:-3px}
+.hl-txt{position:relative;display:inline-block;padding-right:54px}
+.hl-t{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:hl-reveal 2.4s linear .15s forwards}
+.hl-t b{font-weight:800}
+.hl-sub{font-weight:600;color:#f2c14e;padding-left:2px}
+.hl-sub::after{content:" ›";font-weight:800}
+.hl-bar a:hover .hl-sub,.hl-bar a:focus-visible .hl-sub{text-decoration:underline}
+.hl-run{position:absolute;bottom:2px;left:-10px;width:44px;height:44px;animation:hl-go 2.4s linear .15s forwards}
+.hl-rab{display:block;animation:hl-hop .3s ease-in-out .15s 8,hl-idle 3.2s ease-in-out 2.7s infinite}
+@keyframes hl-reveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes hl-go{to{left:calc(100% - 44px + 6px)}}
+@keyframes hl-hop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(6deg)}}
+@keyframes hl-idle{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(-9px)}94%{transform:translateY(0)}}
+@media (max-width:480px){.hl-bar a{font-size:18px;min-height:56px}.hl-txt{padding-right:48px}}
+@media (prefers-reduced-motion:reduce){.hl-t{animation:none;clip-path:none}.hl-run{animation:none;left:calc(100% - 38px)}.hl-rab{animation:none}}
+html[dir=rtl] .hl-t{animation:none;clip-path:none}html[dir=rtl] .hl-run{animation:none;left:auto;right:-6px}html[dir=rtl] .hl-txt{padding-right:0;padding-left:54px}
