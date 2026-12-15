@@ -1345,3 +1345,15 @@ a.calc-card:hover .card-go, a.calc-card:focus-visible .card-go { background: var
 .senior-calcs { margin-top: 28px; }
 .senior-calcs .section-count { color: var(--cat-senior); }
 .section-sub { margin: -6px 0 14px; color: var(--muted); font-size: 0.95rem; }
+
+/* 상단 로고: 파나플렉스 라이트박스 + 은은한 자체 발광 (HelloLife365 계열 공통 스타일) */
+.site-header .brand {
+  display: inline-flex; align-items: center; gap: 8px; margin: 6px 0; padding: 5px 16px; border-radius: 10px;
+  color: #1c4fc4; background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f5f8ff 60%, #dde8fb 100%);
+  box-shadow: 0 0 0 2px #c9ced2, 0 0 0 4px #5b6166, 0 0 6px 1px rgb(110 160 255 / .3), 0 0 14px 3px rgb(80 130 240 / .16), inset 0 0 12px rgb(255 255 255 / .95);
+  animation: hl-sign 3.2s ease-in-out infinite;
+}
+@keyframes hl-sign {
+  50% { box-shadow: 0 0 0 2px #c9ced2, 0 0 0 4px #5b6166, 0 0 8px 2px rgb(110 160 255 / .38), 0 0 18px 4px rgb(80 130 240 / .22), inset 0 0 12px rgb(255 255 255 / .95); }
+}
+@media (prefers-reduced-motion: reduce) { .site-header .brand { animation: none; } }
