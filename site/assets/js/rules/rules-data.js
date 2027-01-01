@@ -31,6 +31,7 @@ export const SOURCES = {
   ltc2027: { title: '국민건강보험공단 — 2027년 장기요양보험료율 소득 대비 0.9994% (장기요양위원회 의결)', url: 'https://www.nhis.or.kr/' },
   healthAct: { title: '국민건강보험법 제69조·제76조 (보험료, 보험료의 부담)', url: law('국민건강보험법', '제69조') },
   employmentRate: { title: '고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조 (고용보험료율: 실업급여 1.8% 노사 각 0.9%, 고용안정·직업능력개발 0.25~0.85% 사업주)', url: law('고용보험및산업재해보상보험의보험료징수등에관한법률시행령', '제12조') },
+  employment2027: { title: '고용노동부 보도자료(2026.12.29.) — 「고용보험법 시행령」 등 시행령안 6건 국무회의 심의·의결: 2027.1.1.부터 실업급여 보험료율 1.8%→2.0%(노사 각 1.0%). 고용안정·직업능력개발사업 요율은 이 자료에 변경 내용이 없어 2026년 값을 유지', url: 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490' },
   comwel: { title: '근로복지공단 — 고용·산재보험료 및 업종별 산재보험료율 안내', url: 'https://www.comwel.or.kr/' },
   roundingAct: { title: '국고금 관리법 제47조 (국고금의 끝수 계산) — 10원 미만 끝수 버림', url: law('국고금관리법', '제47조') },
   incomeTaxRate: { title: '소득세법 제55조 (세율) — 과세표준 1,400만 원 이하 6% ~ 10억 원 초과 45%', url: law('소득세법', '제55조') },
@@ -140,11 +141,21 @@ export const YEARS = {
     },
     health: { rate: 0.0719, sources: ['health2027', 'healthAct'] },
     longTermCare: { rateOfIncome: 0.009994, sources: ['ltc2027'] },
-    employment: null,
+    employment: {
+      employeeRate: 0.010,
+      employerUnemploymentRate: 0.010,
+      // 사업주만 부담하는 고용안정·직업능력개발사업 보험료율: 이번 개정 보도자료에 변경이 없어 2026년 값 유지
+      employerStabilityRates: {
+        under150: 0.0025,
+        priority150: 0.0045,
+        under1000: 0.0065,
+        over1000: 0.0085,
+      },
+      sources: ['employment2027', 'employmentRate', 'comwel'],
+    },
     incomeTax: null,
     vat: { rate: 0.1, sources: ['vatAct', 'vatSupply', 'ntsVat'] },
     unavailable: {
-      employment: '2027년 고용보험료율은 인상안(실업급여 요율 합계 2.0%)이 발표되었지만 시행령 개정이 확정되기 전이라 계산에 쓰지 않습니다.',
       incomeTax: '2027년 귀속 소득세는 2026년 세법개정안이 2026.12.2. 국회에서 의결되었지만, 확정된 세부 내용을 공식 자료로 확인하기 전이라 계산에 쓰지 않습니다.',
       pensionLimitH2: '2027년 7월 이후 국민연금 기준소득월액 상·하한은 아직 고시되지 않았습니다.',
     },

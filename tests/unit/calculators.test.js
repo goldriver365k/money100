@@ -28,7 +28,9 @@ describe('기준 데이터', () => {
   });
   test('확인 전 값은 null + 사유, 없는 연도는 거부', () => {
     assert.equal(getRule(2027, 'incomeTax').ok, false);
-    assert.match(getRule(2027, 'employment').reason, /확정되기 전/);
+    // 2027 고용보험: 고용노동부 보도자료(2026.12.29.) — 실업급여 요율 2.0%(노사 각 1.0%), 2027.1.1. 시행
+    assert.equal(getRule(2027, 'employment').ok, true);
+    assert.equal(getRule(2027, 'employment').value.employeeRate, 0.01);
     assert.equal(getPensionLimit(2027, 7).ok, false);
     assert.equal(getPensionLimit(2027, 1).ok, true);
     assert.equal(getYear(2031).ok, false);
@@ -104,10 +106,12 @@ describe('4대보험 계산기', () => {
     assert.ok(si.calculate({ ...base, size: '' }).errors.size);
     assert.ok(si.calculate({ ...base, industrialRate: '-1' }).errors.industrialRate);
   });
-  test('연도 변경: 2027은 고용보험 미확정 → 계산 불가 사유', () => {
-    const r = si.calculate({ ...base, year: '2027' });
-    assert.equal(r.ok, false);
-    assert.match(r.unavailable, /고용보험/);
+  test('연도 변경: 2027 상반기는 고용보험 1.0% 적용, 하반기는 국민연금 상·하한 미고시 → 계산 불가', () => {
+    const h1 = si.calculate({ ...base, year: '2027', month: '3', pay: '3000000', nonTaxable: '0' });
+    assert.equal(h1.ok, true);
+    const h2 = si.calculate({ ...base, year: '2027', month: '9' });
+    assert.equal(h2.ok, false);
+    assert.match(h2.unavailable, /국민연금/);
   });
 });
 

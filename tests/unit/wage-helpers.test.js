@@ -51,9 +51,9 @@ describe('연간 4대보험료 (총급여 기준)', () => {
     assert.equal(kv['연금보험료공제'], '− 2,260,560원');
     assert.equal(kv['건강·장기요양·고용보험료 공제'], '− 2,364,240원');
   });
-  test('예외: 총급여 없음, 2027년(고용보험 미확정)은 사유', () => {
+  test('예외: 총급여 없음, 2027년(하반기 국민연금 상·하한 미고시)은 사유', () => {
     assert.ok(computeAnnualInsurance({ year: '2026', totalPay: '' }).errors.totalPay);
-    assert.match(computeAnnualInsurance({ year: '2027', totalPay: '40000000' }).errors.totalPay, /고용보험/);
+    assert.match(computeAnnualInsurance({ year: '2027', totalPay: '40000000' }).errors.totalPay, /국민연금/);
   });
 });
 
